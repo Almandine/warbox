@@ -7,9 +7,9 @@ export const SITE_OWNER = "Almandine's";
 export const SITE_NAME = 'Warbox';
 export const SITE_TITLE = `${SITE_OWNER} ${SITE_NAME}`;
 
-export const SITE_TAGLINE = 'Tools and companions for Wargame Design Studio games';
+export const SITE_TAGLINE = 'Tools for Wargame Design Studio games';
 export const SITE_DESCRIPTION =
-  'Home of the WDS Scenario Picker, a free scenario browser for Wargame Design Studio games — plus fan-made companion spreadsheets and reference material for Panzer Campaigns, Squad Battles, Sword & Siege and more.';
+  'Home of the WDS Scenario Picker, a free scenario browser for Wargame Design Studio games: every scenario in one sortable table, with the full briefing beside it.';
 
 /** The fixed legal line, shown in every page's footer (SPEC.md, "Legal line"). */
 export const LEGAL_LINE =
@@ -38,16 +38,14 @@ export interface NavItem {
 }
 
 /**
- * The series are not in here on purpose: they are the site's own content, and
- * reach the reader as cards under the header rather than as menu entries.
- * "Companions" (the old "Series" item, renamed 2026-11-06) is the one item that
- * leads to them; the How-to-use guide is reached from there and the footer.
- * Header.astro inserts Knowledge / Articles after the first three items.
+ * Since 2026-12-05 the site carries only the Scenario Picker; the Companions
+ * item is gone with the companion section (PUBLISH_COMPANIONS in
+ * src/lib/resources.ts). Header.astro inserts Knowledge / Articles after the
+ * first two items, once either has something published.
  */
 export const NAV: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Scenario Picker', href: '/picker/' },
-  { label: 'Companions', href: '/series/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];

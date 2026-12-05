@@ -12,8 +12,20 @@ export type Resource = CollectionEntry<'resources'>;
  */
 export const SHOW_UNFINISHED = import.meta.env.DEV;
 
+/**
+ * The companion section — series hubs, game hubs, the Excel companions and the
+ * resource pages under /series/ — is off the site since 2026-12-05: for now
+ * warbox.org carries only the Scenario Picker. With this false, getGames() and
+ * getResources() return nothing, in dev and production alike, so no series,
+ * game or resource page is built and nothing links to one. The content itself
+ * (src/data/games/, src/content/resources/, unpublished/downloads/) is kept.
+ * To bring the section back, see "Companions (unpublished)" in CLAUDE.md.
+ */
+export const PUBLISH_COMPANIONS = false;
+
 /** Every resource the build should publish. Use this, not getCollection. */
 export async function getResources(): Promise<Resource[]> {
+  if (!PUBLISH_COMPANIONS) return [];
   return getCollection('resources', ({ data }) => SHOW_UNFINISHED || !data.draft);
 }
 

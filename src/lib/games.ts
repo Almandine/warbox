@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { SHOW_UNFINISHED, countResourcesBySeries } from './resources';
+import { PUBLISH_COMPANIONS, SHOW_UNFINISHED, countResourcesBySeries } from './resources';
 import { gameUrl, seriesUrl } from './urls';
 
 export type Game = CollectionEntry<'games'>;
@@ -34,6 +34,7 @@ export function seriesMonogram(series: Series): string {
  * (see SHOW_UNFINISHED in resources.ts). Use this, not getCollection.
  */
 export async function getGames(): Promise<Game[]> {
+  if (!PUBLISH_COMPANIONS) return [];
   return getCollection('games', ({ data }) => SHOW_UNFINISHED || data.status === 'available');
 }
 
@@ -54,6 +55,7 @@ export async function getVisibleSeries(): Promise<Series[]> {
     getGames(),
     countResourcesBySeries(),
   ]);
+  if (!PUBLISH_COMPANIONS) return [];
   if (SHOW_UNFINISHED) return all;
   return all.filter(
     (series) =>

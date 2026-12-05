@@ -2,12 +2,9 @@
 import Icon from './Icon.astro';
 import { LEGAL_LINE, SITE_TAGLINE, SITE_TITLE, WDS_URL } from '../consts';
 import { getArticles } from '../lib/articles';
-import { getVisibleSeries, hrefOf } from '../lib/games';
 
 const year = new Date().getFullYear();
 
-// The series column follows the catalog, so it can never drift out of date.
-const series = await getVisibleSeries();
 const hasArticles = (await getArticles()).length > 0;
 
 const columns = [
@@ -16,7 +13,6 @@ const columns = [
     links: [
       { label: 'Home', href: '/' },
       { label: 'Scenario Picker', href: '/picker/' },
-      { label: 'Companions', href: '/series/' },
       ...(hasArticles ? [{ label: 'Articles', href: '/articles/' }] : []),
     ],
   },
@@ -24,17 +20,9 @@ const columns = [
     title: 'Getting started',
     links: [
       { label: 'Install the Picker', href: '/picker/#install' },
+      { label: 'Supported games', href: '/picker/#games' },
       { label: 'Picker feedback', href: '/contact/?about=picker' },
-      { label: 'How to use the companions', href: '/how-to-use/' },
-      { label: 'What is a Game Companion?', href: '/how-to-use/#what-is-it' },
     ],
-  },
-  {
-    title: 'Series',
-    links: series.map((entry) => ({
-      label: entry.data.name,
-      href: hrefOf.series(entry),
-    })),
   },
   {
     title: 'Site',
@@ -100,7 +88,7 @@ const columns = [
 
   @media (min-width: 768px) {
     .foot__cols {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 

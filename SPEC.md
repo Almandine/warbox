@@ -5,6 +5,13 @@ the site becomes the home of Norbi's WDS software, starting with the **WDS Scena
 Excel companions stay, but in second place. This file is the source of truth for what the site is;
 update it when decisions change. Sections marked *(2026-11-06)* are new or changed in that revision.
 
+> **2026-12-05: Picker only, for now.** Norbi asked for a simpler site that carries only the
+> Scenario Picker. The companion section (Excel companions, series and game hubs, resource pages,
+> the How-to-use guide) is unpublished, not deleted; the tagline is now *Tools for Wargame Design
+> Studio games*, and the navigation is **Home · Scenario Picker · About · Contact**. Where the
+> sections below describe companions, they describe the section as it will be when it returns.
+> How it is switched off and how to switch it back on: CLAUDE.md, "Companions (unpublished)".
+
 ## Name
 
 The site is called **Almandine's Warbox** (decided 2026-07-21, confirmed again 2026-11-06) — "Almandine" is Norbi's handle, and the domain stays `warbox.org`. The header sets it as a two-part wordmark; `SITE_OWNER` / `SITE_NAME` / `SITE_TITLE` in `src/consts.ts` are the single source for it.

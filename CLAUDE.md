@@ -97,6 +97,41 @@ disagrees with BLUEPRINT.md, SPEC wins (BLUEPRINT still describes the companion-
   page's picture. No code change.
 - The Picker page copy is a draft (visible DRAFT note) for Norbi to review.
 
+## Companions (unpublished) — 2026-12-05
+
+**The site carries only the WDS Scenario Picker for now** (Norbi, 2026-12-05). The companion section
+— the `/series/` tree, both Excel companions, the Panzer Campaigns manual cover and the How-to-use
+guide — is off the site: no page, nav item, footer link, home-page band, contact topic or download.
+Nothing was deleted; it is switched off:
+
+- `PUBLISH_COMPANIONS = false` in `src/lib/resources.ts` makes `getGames()`, `getResources()` and
+  `getVisibleSeries()` return nothing, in dev and production alike.
+- `src/pages/series/_index.astro` and `src/pages/_how-to-use.astro` carry a `_` prefix, so Astro
+  does not build them.
+- The `.xlsx` / PDF downloads moved from `public/downloads/` to `unpublished/downloads/`
+  (anything in `public/` ships whether linked or not).
+- Every formerly live companion URL redirects to `/` (`astro.config.mjs`).
+
+The home page's stat band now reads from the Picker's own data (version, games with scenario
+data, WDS series, release date). Open items 2, 3, 4, 6, 7 below concern the unpublished section
+and are dormant until it returns.
+
+To bring the section back:
+
+1. Set `PUBLISH_COMPANIONS = true` in `src/lib/resources.ts`.
+2. `git mv unpublished/downloads public/downloads`.
+3. Rename `src/pages/series/_index.astro` → `index.astro` and `src/pages/_how-to-use.astro` →
+   `how-to-use.astro`.
+4. In `astro.config.mjs`, delete the `/series/...` and `/how-to-use/` redirects (a redirect and a
+   page at the same URL collide) and point the older `/games/`, `/artwork/`, `/manual-cover/` ones
+   back at their `/series/` pages.
+5. Put the Companions item back into `NAV` (`src/consts.ts`, and `NAV.slice(0, 3)` in
+   `Header.astro`), the Companions / how-to / Series links into `Footer.astro`, the companion copy
+   into Home, About and Contact, and the old tagline / description. `git log` on 2026-12-05 has
+   the exact diff.
+
+The "Status" section above describes the site before this change.
+
 ## Open items
 
 Carried forward deliberately — do not quietly drop these.

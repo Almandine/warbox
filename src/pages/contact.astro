@@ -18,20 +18,19 @@ const live = Boolean(action);
  */
 const topics = [
   { value: 'picker', label: 'Scenario Picker', subject: 'Warbox: Scenario Picker feedback' },
-  { value: 'companions', label: 'Companions & material', subject: 'Warbox: companions' },
   { value: 'other', label: 'Other', subject: 'Warbox contact form' },
 ];
 ---
 
 <Base
   title="Contact"
-  description="Feedback on the WDS Scenario Picker, a correction to a companion, or anything else."
+  description="Feedback on the WDS Scenario Picker, or anything else."
 >
   <PageHeader
     eyebrow="Get in touch"
     title="Contact"
     icon="mail"
-    lead="Feedback on the Scenario Picker, corrections to a companion, and anything that looks wrong."
+    lead="Feedback on the Scenario Picker, and anything that looks wrong."
   />
 
   <div class="wrap section layout">
@@ -51,14 +50,6 @@ const topics = [
           <strong>Anything about the Scenario Picker.</strong> A bug, a scenario whose details look
           wrong, a game you would like scenario data for, or just how it works for you. If the Picker
           showed a “Something went wrong” window, paste its <em>Copy details</em> text in.
-        </li>
-        <li>
-          <strong>A value in a companion that does not match the game.</strong> The most useful message this site can
-          get. Say which game, which sheet and which row.
-        </li>
-        <li>
-          <strong>A game you would like a companion for.</strong> No promises about when, but it helps
-          to know what people actually want next.
         </li>
         <li><strong>Something broken on the site.</strong> A download that fails, a page that will not load.</li>
       </ul>

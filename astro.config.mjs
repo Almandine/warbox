@@ -8,17 +8,27 @@ export default defineConfig({
   // GitHub Pages serves /page/index.html — keep URLs and links consistent with that.
   trailingSlash: 'always',
   /**
-   * URLs that were live before the site was reorganised around series.
-   * /manual-cover/ → /artwork/ came first; the artwork section then became
-   * material belonging to the Panzer Campaigns series, and the flat game
-   * catalog became a level under its series.
+   * URLs that were once live and no longer are. The companion section (the
+   * /series/ tree, the Excel companions, the manual cover and the How-to
+   * guide) left the site on 2026-12-05 — it carries only the Scenario Picker
+   * for now — so every one of them, and the older /games/ and /artwork/ URLs
+   * that used to forward into it, lands on the home page. Remove the /series/
+   * entries if PUBLISH_COMPANIONS (src/lib/resources.ts) is turned back on:
+   * a redirect and a page at the same URL collide.
    */
   redirects: {
-    '/manual-cover/': '/series/panzer-campaigns/manual-cover/',
-    '/artwork/': '/series/panzer-campaigns/manual-cover/',
-    '/games/': '/series/',
-    '/games/mc-danube-front-85/': '/series/modern-campaigns/mc-danube-front-85/',
-    '/games/mc-middle-east-67/': '/series/modern-campaigns/mc-middle-east-67/',
+    '/manual-cover/': '/',
+    '/artwork/': '/',
+    '/games/': '/',
+    '/games/mc-danube-front-85/': '/',
+    '/games/mc-middle-east-67/': '/',
+    '/how-to-use/': '/',
+    '/series/': '/',
+    '/series/modern-campaigns/': '/',
+    '/series/panzer-campaigns/': '/',
+    '/series/modern-campaigns/mc-danube-front-85/': '/',
+    '/series/modern-campaigns/mc-middle-east-67/': '/',
+    '/series/panzer-campaigns/manual-cover/': '/',
   },
   integrations: [sitemap()],
 });

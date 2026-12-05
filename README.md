@@ -47,6 +47,10 @@ All commands are run from the repo root:
 | `npm run preview`         | Preview the build locally, before deploying      |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 
+> **The companion section is unpublished since 2026-12-05** — the site carries only the Scenario
+> Picker. The two runbooks below apply once it is switched back on; see CLAUDE.md, "Companions
+> (unpublished)". Until then the downloads live in `unpublished/downloads/`, not `public/`.
+
 ## Runbook: adding a game companion
 
 1. Copy the spreadsheet → `public/downloads/companions/<game-id>.xlsx`
