@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import logo from '../assets/brand/aw-logo.png';
 import { SITE_OWNER, SITE_NAME, SITE_TAGLINE } from '../consts';
 
 /**
@@ -30,6 +31,7 @@ const image = Object.keys(covers).sort().map((key) => covers[key]!.default)[0];
 
 <div class:list={['cover', { 'cover--image': image }]}>
   <div class="cover__title">
+    <Image src={logo} alt="" height={192} class="cover__logo" loading="eager" />
     <p class="cover__owner">{SITE_OWNER}</p>
     <p class="cover__name">{SITE_NAME}</p>
     <div class="cover__rule"></div>
@@ -78,6 +80,14 @@ const image = Object.keys(covers).sort().map((key) => covers[key]!.default)[0];
     padding: 2.5rem 1rem 2rem;
     /* The wordmark scales with its own column, so it can never run into the picture. */
     container-type: inline-size;
+  }
+
+  /* The AW logo crowns the wordmark: a stacked lockup, logo above the name. */
+  .cover__logo {
+    display: block;
+    height: clamp(3.5rem, 1rem + 6vw, 7rem);
+    width: auto;
+    margin-bottom: 1.25rem;
   }
 
   .cover__owner {

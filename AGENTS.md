@@ -29,7 +29,7 @@ Full spec agreed on 2026-07-19: see **[SPEC.md](SPEC.md)** — read it before an
 
 The repo root **is** the site — `npm run dev` (port 4321), `npm run build`.
 
-- **All colours come from `src/styles/global.css` `:root`.** Never write a literal `rgb()`/hex in a component; translucent variants use `rgb(from var(--token) r g b / <alpha>)`. Two documented exceptions: `public/favicon.svg` and the per-series `accent:` in `src/data/series.yaml`.
+- **All colours come from `src/styles/global.css` `:root`.** Never write a literal `rgb()`/hex in a component; translucent variants use `rgb(from var(--token) r g b / <alpha>)`. One documented exception: the per-series `accent:` in `src/data/series.yaml`.
 - Adding a game companion is a data edit, never a code edit — see the runbook in [BLUEPRINT.md](BLUEPRINT.md).
 - `samples/` holds two design references and is **not** part of the site: `sample_website.html` (structure and interaction language) and `ChatGPT_prototype/` (a separate full implementation, source of the colour palette). `samples/ChatGPT_prototype/node_modules/` is large and git-ignored.
 - Adding a page, route, or content collection: <https://docs.astro.build/en/guides/routing/>, <https://docs.astro.build/en/guides/content-collections/>

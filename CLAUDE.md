@@ -39,9 +39,15 @@ Full spec agreed on 2026-07-19: see **[SPEC.md](SPEC.md)** — read it before an
 
 The repo root **is** the site — `npm run dev` (port 4321), `npm run build`.
 
-- **All colours come from `src/styles/global.css` `:root`.** Never write a literal `rgb()`/hex in a component; translucent variants use `rgb(from var(--token) r g b / <alpha>)`. Two documented exceptions: `public/favicon.svg` and the per-series `accent:` in `src/data/series.yaml`.
+- **All colours come from `src/styles/global.css` `:root`.** Never write a literal `rgb()`/hex in a component; translucent variants use `rgb(from var(--token) r g b / <alpha>)`. One documented exception: the per-series `accent:` in `src/data/series.yaml`.
 - **The map texture is a hex lattice**, defined once as `--tex-hex` / `--tex-hex-size` in `global.css`. Use those tokens; never hand-roll a grid in a component. The tile is an inline SVG, so its line colour is spelled out there rather than read from `--wg-ink` — the one duplication inside `global.css`, commented in place.
 - Adding a game companion, a resource page, or a series is a data edit, never a code edit — see the runbooks in [README.md](README.md).
+- **The AW logo** (Norbi's artwork, 2026-12-06) is `src/assets/brand/aw-logo.png` (cropped to its
+  alpha box; the uncropped original lives in the WDS repo, `apps/picker/src/assets/aw_logo.png`). It is
+  the header brand mark, the footer mark, and sits above the wordmark in the home cover band. The favicons `public/favicon-32.png`, `favicon-48.png` and
+  `apple-touch-icon.png` (180 px, on the paper colour) are generated from it — regenerate all three if
+  the logo changes. Keep it in `src/assets/brand/`, never `src/assets/cover/` (Cover.astro picks up
+  anything there). The logo is steel blue on a green-accented palette; it is used as drawn, not recoloured.
 - The home page cover band (`src/components/Cover.astro`) draws the wordmark until an image is
   dropped into `src/assets/cover/` — no code change, no path to register.
 - `samples/` holds two design references and is **not** part of the site: `sample_website.html` (structure and interaction language) and `ChatGPT_prototype/` (a separate full implementation, source of the colour palette). `samples/ChatGPT_prototype/node_modules/` is large and git-ignored.

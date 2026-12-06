@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/aw-logo.png';
 import Icon from './Icon.astro';
 import { LEGAL_LINE, SITE_TAGLINE, SITE_TITLE, WDS_URL } from '../consts';
 import { getArticles } from '../lib/articles';
@@ -64,7 +66,7 @@ const columns = [
 
     <div class="foot__bar">
       <span class="foot__copy">
-        <Icon name="hexagon" size="1.1rem" />
+        <Image src={logo} alt="" height={40} class="foot__logo" loading="lazy" />
         © {year} {SITE_TITLE}. {SITE_TAGLINE}.
       </span>
       <span class="meta">STATUS: OPERATIONAL</span>
@@ -155,5 +157,10 @@ const columns = [
     gap: 0.5rem;
     font-size: 0.8125rem;
     color: var(--wg-faint);
+  }
+
+  .foot__logo {
+    height: 1.25rem;
+    width: auto;
   }
 </style>

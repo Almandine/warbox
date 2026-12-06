@@ -13,8 +13,7 @@
  * rgb() values, so changing a token here changes them too — there is nothing to
  * hunt down in the components.
  *
- * Two things live outside this file on purpose:
- *   - public/favicon.svg — a standalone file, CSS cannot reach it (3 hex values)
+ * One thing lives outside this file on purpose:
  *   - src/data/series.yaml `accent:` — per-series colours, data rather than theme
  */
 
@@ -54,8 +53,7 @@
      a whole hexagon plus the two half-edges that join it to its neighbours.
      A data URI cannot read a custom property, so the line colour is spelled
      out here — it is --wg-ink. Changing the palette means changing it in both
-     places; this is the only spot in the site where that is true, alongside
-     public/favicon.svg. */
+     places; this is the only spot in the site where that is true. */
   --tex-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='27.713' viewBox='0 0 48 27.713'%3E%3Cpath d='M16 0 L32 0 L40 13.856 L32 27.713 L16 27.713 L8 13.856 Z M0 13.856 L8 13.856 M40 13.856 L48 13.856' fill='none' stroke='%231c2228' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
   --tex-hex-size: 48px 27.713px;
   /* Half scale, for small panels where the full lattice reads as noise. */

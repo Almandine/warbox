@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import logo from '../assets/brand/aw-logo.png';
 import { NAV, SITE_OWNER, SITE_NAME, SITE_TITLE } from '../consts';
 import { getArticles } from '../lib/articles';
 import { getKnowledgeEntries } from '../lib/knowledge';
@@ -22,7 +24,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class="nav">
   <div class="wrap nav__inner">
     <a class="brand" href="/" aria-label={SITE_TITLE}>
-      <Icon name="hexagon" size="1.5rem" class="brand__mark" />
+      <Image src={logo} alt="" height={80} class="brand__mark" loading="eager" />
       <span class="brand__text">
         <span class="brand__owner">{SITE_OWNER}</span>
         <span class="brand__name">{SITE_NAME}</span>
@@ -95,10 +97,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     text-decoration: none;
   }
 
-  /* Icons are rendered by Icon.astro and carry its style scope, not this
-     file's, so rules aimed at them go through :global(). */
-  .brand :global(.brand__mark) {
-    color: var(--wg-highlight);
+  /* The AW logo (Norbi's artwork, src/assets/brand/). Rendered at 2x for
+     sharp edges; height is set here, the width follows the hexagon. */
+  .brand__mark {
+    height: 2.5rem;
+    width: auto;
   }
 
   /* Two-part wordmark: the owner reads as a small line of stencil above the
