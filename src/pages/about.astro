@@ -13,9 +13,8 @@ import { SITE_TITLE, WDS_URL } from '../consts';
 
   <div class="wrap section">
     <Note tone="draft">
-      Draft copy. The personal parts — who Norbi is, how he got into these games, which ones he
-      keeps coming back to — are his to write; this is scaffolding so the page exists and reads
-      sensibly in the meantime.
+      Draft copy. "How it started" is Norbi's own; the rest is scaffolding so the page reads
+      sensibly until he has reviewed it.
     </Note>
 
     <div class="prose">
@@ -27,6 +26,46 @@ import { SITE_TITLE, WDS_URL } from '../consts';
       </p>
       <p>
         For now there is one: the <a href="/picker/">WDS Scenario Picker</a>.
+      </p>
+
+      <h2>How it started</h2>
+      <p>
+        I've played wargames for a long time, but I only came across Wargame Design Studio's games at
+        the start of 2026. I liked them straight away. They rest on a huge amount of research, and
+        they let you play the actual battles as they were fought. The engine is a mature one that WDS
+        still updates, but there were things I wanted that it doesn't do. One was keeping a record
+        of the scenarios I'd played and how each one turned out. So I made a simple Excel
+        spreadsheet and wrote down which scenarios of which game I'd finished, and with what result.
+      </p>
+      <p>
+        The spreadsheets kept growing. I added each game's hotkeys, links to relevant books and
+        videos, and other reference material. Meanwhile I bought more WDS games, so there were more
+        spreadsheets. I shared a couple of them on the WDS forum and one on the Steam Workshop. Soon
+        there were too many games and scenarios to build them by hand. AI tools were good enough to
+        help with that, so I set up a separate AI project that collects what's needed from each
+        game's text files and builds the spreadsheet from it.
+      </p>
+      <p>
+        A spreadsheet has its limits, though. I wanted to launch a scenario straight from the table,
+        rather than starting the game, hunting the scenario down in its list and clicking on it. So I
+        decided to build a proper program: one that does everything the spreadsheets do, plus the
+        things they can't. That became the <a href="/picker/">WDS Scenario Picker</a>.
+      </p>
+      <p>
+        It also changed how I work: the code itself was written entirely by Claude AI. My part was
+        the design and the direction: the architecture, how the pieces fit together, the data format
+        it reads. I reviewed the work at every step and told Claude what to fix. I have decades
+        behind me as a software developer and designer, and I play a lot of wargames, so I know what
+        the result should look like and what players want. I built it for myself in the first place,
+        and I'm a player too. We spent several months on it, going back and forth: design, test,
+        redesign. It wasn't a rush job.
+      </p>
+      <p>
+        When I showed it on the WDS forum, players started asking when they could have it, so I
+        published it. Since then it has gone through several beta versions to the 1.0 release,
+        shaped a good deal by players' feedback, and I'll keep developing it. For me it's a hobby
+        project that brings together everything I enjoy doing: wargaming, software development, AI,
+        and helping other people.
       </p>
 
       <h2>Why the Scenario Picker</h2>
