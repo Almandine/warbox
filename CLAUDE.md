@@ -136,8 +136,10 @@ The "Status" section above describes the site before this change.
 
 Carried forward deliberately — do not quietly drop these.
 
-1. **Cover image — done 2026-11-21.** `src/assets/cover/hexes-units-of-different-eras.png` (Norbi's
-   artwork, also his Facebook-group image; no "War Room" wording) fills the home cover band, shown
+1. **Cover image — done 2026-11-21, replaced 2026-12-06.** `src/assets/cover/hexes-units-on-map.png`
+   (Norbi's artwork — the unit hexes laid over a blurred campaign map, from his
+   `inbox/WDS FB-background-3.png`; it replaced the plain-ground `hexes-units-of-different-eras.png`,
+   which stays in git history; no "War Room" wording) fills the home cover band, shown
    whole (`object-fit: contain`) on the paper-and-hex ground, and is every page's `og:image`
    (flattened onto the paper colour in `Base.astro`). The old `inbox/main_image.png` is retired.
 2. **The manual cover carries WDS branding.** `/series/panzer-campaigns/manual-cover/` publishes a
