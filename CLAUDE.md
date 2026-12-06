@@ -154,8 +154,8 @@ Carried forward deliberately — do not quietly drop these.
    with an English locale; replace the files in `src/assets/screenshots/<game-id>/` when he does.
 4. **Companion versions are unset.** Both game YAMLs omit `version:`. The Danube Front source file
    was named `v06`; Middle East had none. Left blank rather than guessed — ask Norbi.
-5. **Draft copy remains** on the Picker page, How to use and Contact, each carrying a visible DRAFT
-   note. About is final since 2026-12-06 (DRAFT note removed): "How it started" is Norbi's own
+5. **Draft copy remains** on the Picker page and How to use, each carrying a visible DRAFT note.
+   Contact's DRAFT note shows only if `FORMSPREE_ID` is unset, so it never renders on the live site. About is final since 2026-12-06 (DRAFT note removed): "How it started" is Norbi's own
    text; do not invent biography.
 6. **Series cards have no pictures.** All four draw the monogram placeholder. Norbi wants a picture
    per series (a German panzer on the Panzer Campaigns card, and so on) — one file into
