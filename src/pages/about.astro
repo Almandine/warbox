@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import Note from '../components/Note.astro';
 import { SITE_TITLE, WDS_URL } from '../consts';
 ---
 
@@ -12,11 +11,6 @@ import { SITE_TITLE, WDS_URL } from '../consts';
   <PageHeader eyebrow="Site" title="About" icon="shield" lead="What this site is, and why it exists." />
 
   <div class="wrap section">
-    <Note tone="draft">
-      Draft copy. "How it started" is Norbi's own; the rest is scaffolding so the page reads
-      sensibly until he has reviewed it.
-    </Note>
-
     <div class="prose">
       <h2>The short version</h2>
       <p>
@@ -70,31 +64,11 @@ import { SITE_TITLE, WDS_URL } from '../consts';
         and helping other people.
       </p>
 
-      <h2>Why the Scenario Picker</h2>
-      <p>
-        A WDS game ships with dozens of scenarios, often hundreds, and a Scenario Selector that is, in effect, a list
-        of file names. Finding a short evening scenario, or the one you played last spring, means
-        clicking through them one by one. The Picker puts them all in one sortable table with the full
-        briefing beside it, keeps your results and notes, and starts the scenario you pick.
-      </p>
-
-      <h2>What comes next</h2>
-      <p>
-        The Picker grows with each release, one game’s scenario data at a time. More tools for WDS
-        games may follow; each will get its own page next to the Picker.
-      </p>
-
       <h2>Not official</h2>
       <p>
         This is a fan site. It is not affiliated with Wargame Design Studio, not endorsed by them,
         and nothing here is official material. The games themselves are theirs, and they are worth
         buying — <a href={WDS_URL} target="_blank" rel="noopener">wargameds.com</a>.
-      </p>
-
-      <h2>Free, and staying that way</h2>
-      <p>
-        No account, no email, no donation button. Download it if it is useful to you. If you find a
-        mistake or have an idea, <a href="/contact/">tell me</a> — that is payment enough.
       </p>
     </div>
   </div>
