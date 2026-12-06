@@ -6,10 +6,18 @@ import { SITE_OWNER, SITE_NAME, SITE_TAGLINE } from '../consts';
  * The banner at the very top of the home page. It scrolls away; the nav bar
  * underneath it sticks.
  *
+ * Two columns: the wordmark on the paper-and-hex ground on the left, the cover
+ * artwork filling the rest of the width on the right. The wordmark has a column
+ * of its own, so it never sits on top of the picture.
+ *
  * To use a picture, drop one file into src/assets/cover/ — any name, any of the
  * usual formats. There is no code to change and no path to register. While the
- * folder is empty the band draws the wordmark on paper instead, so the page
- * still has a top edge and the scroll behaviour is unchanged.
+ * folder is empty the band draws the wordmark alone.
+ *
+ * The current artwork keeps its left quarter free of unit hexes (only the map
+ * shows there). The picture is anchored right and cropped from the left, and its
+ * left edge fades into the ground over that map-only strip — keep that in mind
+ * when swapping in a new picture.
  */
 const covers = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/cover/*.{png,jpg,jpeg,webp,avif}',
@@ -21,70 +29,36 @@ const image = Object.keys(covers).sort().map((key) => covers[key]!.default)[0];
 ---
 
 <div class:list={['cover', { 'cover--image': image }]}>
+  <div class="cover__title">
+    <p class="cover__owner">{SITE_OWNER}</p>
+    <p class="cover__name">{SITE_NAME}</p>
+    <div class="cover__rule"></div>
+    <p class="cover__tagline">{SITE_TAGLINE} — where history becomes playable.</p>
+  </div>
   {
     image ? (
-      <Image
-        src={image}
-        alt=""
-        widths={[900, 1600, 2400]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-    ) : (
-      <div class="cover__standin">
-        <p class="cover__owner">{SITE_OWNER}</p>
-        <p class="cover__name">{SITE_NAME}</p>
-        <p class="cover__tagline">{SITE_TAGLINE}</p>
+      <div class="cover__art">
+        <Image
+          src={image}
+          alt=""
+          widths={[900, 1400, 2000]}
+          sizes="(min-width: 860px) 65vw, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
-    )
+    ) : null
   }
 </div>
 
 <style>
   .cover {
-    height: clamp(11rem, 26vw, 22rem);
-    overflow: hidden;
-    background: var(--wg-surface);
-    border-bottom: 1px solid var(--wg-border);
-  }
-
-  /* The artwork (hexes of units across the eras, transparent PNG) is shown
-     whole, never cropped, on the same paper-and-hex ground as the stand-in. */
-  .cover--image {
-    padding-block: clamp(0.75rem, 2vw, 1.5rem);
-    background-image:
-      radial-gradient(
-        ellipse 70% 100% at 50% 120%,
-        rgb(from var(--wg-accent) r g b / 0.12),
-        transparent 70%
-      ),
-      var(--tex-hex);
-    background-size:
-      100% 100%,
-      var(--tex-hex-size);
-  }
-
-  .cover :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-  }
-
-  .cover__standin {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     align-items: center;
-    justify-content: center;
-    height: 100%;
-    text-align: center;
-    padding-inline: 1rem;
     background-color: var(--wg-surface);
     background-image:
       radial-gradient(
-        ellipse 70% 100% at 50% 120%,
+        ellipse 60% 90% at 15% 110%,
         rgb(from var(--wg-accent) r g b / 0.12),
         transparent 70%
       ),
@@ -92,29 +66,92 @@ const image = Object.keys(covers).sort().map((key) => covers[key]!.default)[0];
     background-size:
       100% 100%,
       var(--tex-hex-size);
+    border-bottom: 1px solid var(--wg-border);
+    overflow: hidden;
+  }
+
+  .cover:not(.cover--image) {
+    min-height: clamp(14rem, 30vw, 24rem);
+  }
+
+  .cover__title {
+    padding: 2.5rem 1rem 2rem;
+    /* The wordmark scales with its own column, so it can never run into the picture. */
+    container-type: inline-size;
   }
 
   .cover__owner {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: clamp(0.75rem, 0.6rem + 0.35vw, 0.9375rem);
     text-transform: uppercase;
-    letter-spacing: 0.32em;
+    letter-spacing: 0.42em;
     color: var(--wg-muted);
   }
 
   .cover__name {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(2.5rem, 9vw, 5rem);
-    line-height: 1;
-    letter-spacing: 0.08em;
+    font-size: clamp(3.5rem, 24cqi, 10rem);
+    line-height: 0.88;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--wg-ink);
-    margin-block: 0.25rem 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .cover__rule {
+    width: 6rem;
+    height: 4px;
+    background: var(--wg-alert);
+    margin-block: 1.25rem 1rem;
   }
 
   .cover__tagline {
-    font-size: 0.875rem;
-    color: var(--wg-muted);
+    font-size: clamp(1rem, 0.85rem + 0.45vw, 1.3125rem);
+    line-height: 1.5;
+    color: var(--wg-text);
+    max-width: 26rem;
+  }
+
+  /* Phones: the picture under the wordmark, shown whole. */
+  .cover__art :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 640px) {
+    .cover__title {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Wider screens: wordmark column, then the picture to the right edge. The
+     picture is anchored right, so any crop falls on its map-only left strip,
+     and that strip fades into the ground. */
+  @media (min-width: 860px) {
+    .cover--image {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 9fr);
+    }
+
+    .cover__title {
+      padding-block: 3rem;
+      /* Line the wordmark up with the content column (.wrap) below. */
+      padding-left: max(2rem, calc((100vw - var(--wrap)) / 2 + 2rem));
+      padding-right: 2rem;
+    }
+
+    .cover__art {
+      align-self: stretch;
+    }
+
+    .cover__art :global(img) {
+      height: 100%;
+      min-height: clamp(18rem, 36vw, 38rem);
+      max-height: 38rem;
+      object-fit: cover;
+      object-position: right center;
+      mask-image: linear-gradient(to right, transparent 0%, #000 16%);
+    }
   }
 </style>

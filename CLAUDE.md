@@ -139,8 +139,10 @@ Carried forward deliberately — do not quietly drop these.
 1. **Cover image — done 2026-11-21, replaced 2026-12-06.** `src/assets/cover/hexes-units-on-map.png`
    (Norbi's artwork — the unit hexes laid over a blurred campaign map, from his
    `inbox/WDS FB-background-3.png`; it replaced the plain-ground `hexes-units-of-different-eras.png`,
-   which stays in git history; no "War Room" wording) fills the home cover band, shown
-   whole (`object-fit: contain`) on the paper-and-hex ground, and is every page's `og:image`
+   which stays in git history; no "War Room" wording) fills the right of the home cover band
+   (redesign 2026-12-06, "option A": big WARBOX wordmark in its own left column, sized to that
+   column so it never overlaps the unit hexes; the picture is anchored right, cropped and faded
+   only on its map-only left strip; stacked on phones), and is every page's `og:image`
    (flattened onto the paper colour in `Base.astro`). The old `inbox/main_image.png` is retired.
 2. **The manual cover carries WDS branding.** `/series/panzer-campaigns/manual-cover/` publishes a
    cover headed "Wargame Design Studio · Panzer Campaigns · User Manual", set in their own styling.
