@@ -149,4 +149,26 @@ const knowledge = defineCollection({
   }),
 });
 
-export const collections = { games, series, articles, resources, knowledge };
+/**
+ * The Links page: groups of external links, sorted by `order`.
+ */
+const links = defineCollection({
+  loader: file('src/data/links.yaml'),
+  schema: z.object({
+    id: z.string(),
+    order: z.number(),
+    title: z.string(),
+    blurb: z.string().optional(),
+    links: z.array(
+      z.object({
+        name: z.string(),
+        url: z.string().url(),
+        /** Small label above the name. */
+        tag: z.string().optional(),
+        description: z.string().optional(),
+      }),
+    ),
+  }),
+});
+
+export const collections = { games, series, articles, resources, knowledge, links };

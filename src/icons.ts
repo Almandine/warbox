@@ -33,6 +33,9 @@ export const ICON_PATHS = {
   hourglass: '<path d="M6 3h12M6 21h12"/><path d="M17 3v3l-5 6 5 6v3H7v-3l5-6-5-6V3Z"/>',
   shield: '<path d="M12 3l8 3v6c0 5-3.4 8.3-8 9.4C7.4 20.3 4 17 4 12V6Z"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  users:
+    '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5c2 .4 3.4 2 4 4.5"/>',
+  link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/>',
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

@@ -1,0 +1,49 @@
+# The Links page (/links/). One entry per group, shown in `order`.
+# Adding a link is a data edit: add it under its group's `links:`.
+# `description` is optional — a card without one shows just name and address.
+# The Facebook group is not here: it is FACEBOOK_GROUP_URL in src/consts.ts,
+# shown as the featured band at the top of the page.
+
+- id: wds
+  order: 1
+  title: Wargame Design Studio
+  blurb: The publisher of every series the Picker supports.
+  links:
+    - name: wargameds.com
+      tag: Official site
+      url: https://wargameds.com/
+      description: Games, updates and the store for Panzer Campaigns, Modern Campaigns, Squad Battles and the rest.
+    - name: WDS Forum
+      tag: Community
+      url: https://forum.wargameds.com/
+      description: The official forum, for patches, support, AARs and scenario talk with the designers and other players.
+    - name: Resources & other downloads
+      tag: Downloads
+      url: https://wargameds.com/pages/resources-other-downloads
+      description: WDS's own page of extra files and resources for its games.
+
+- id: history
+  order: 2
+  title: Military history & maps
+  blurb: Documents, situation maps and symbols for the history behind the scenarios.
+  links:
+    - name: warhistory.org
+      tag: History
+      url: https://warhistory.org/
+    - name: Project '44
+      tag: Interactive map
+      url: https://map.project44.ca/
+      description: Unit positions on an interactive map of the 1944–45 campaign in North-West Europe.
+    - name: map.army
+      tag: Map tool
+      url: https://www.map.army/
+      description: Draw your own situation maps with military symbols, right in the browser.
+
+- id: wargaming
+  order: 3
+  title: Wargaming
+  blurb: Reading on the hobby itself.
+  links:
+    - name: Strategy & Wargaming
+      tag: Wargaming
+      url: https://strategyandwargaming.com/

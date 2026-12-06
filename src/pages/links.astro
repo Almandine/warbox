@@ -1,0 +1,241 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { FACEBOOK_GROUP_NAME, FACEBOOK_GROUP_URL } from '../consts';
+
+// Groups come from src/data/links.yaml, sorted by `order`. Adding a link is a
+// data edit there; this page never needs touching for it.
+const groups = (await getCollection('links')).sort((a, b) => a.data.order - b.data.order);
+
+/** Just the site, as a reader would recognise it: no scheme, no path. */
+const shortUrl = (url: string) => new URL(url).hostname;
+---
+
+<Base
+  title="Links"
+  description="Useful links for Wargame Design Studio players: the Almandine's Wargame Tools Facebook group, the WDS site and forum, military history maps and wargaming reading."
+>
+  <PageHeader
+    eyebrow="Field directory"
+    title="Links"
+    icon="link"
+    lead="Where to go next: my own community, the studio behind the games, and the reference sites I keep open while I play."
+  />
+
+  <div class="wrap section links">
+    <a class="fb" href={FACEBOOK_GROUP_URL} target="_blank" rel="noopener">
+      <span class="fb__mark"><Icon name="users" size="2rem" /></span>
+      <span class="fb__body">
+        <span class="fb__tag">My community · Facebook group</span>
+        <span class="fb__name">{FACEBOOK_GROUP_NAME}</span>
+        <span class="fb__text">
+          Release news for the Scenario Picker, questions, bug reports and requests: the quickest
+          way to reach me and other players.
+        </span>
+      </span>
+      <span class="fb__cta">Join the group <Icon name="external" size="1rem" /></span>
+    </a>
+
+    {
+      groups.map(({ data: group }) => (
+        <section class="group" aria-labelledby={`g-${group.id}`}>
+          <div class="group__head">
+            <h2 id={`g-${group.id}`} class="group__title">
+              {group.title}
+            </h2>
+            {group.blurb && <p class="group__blurb">{group.blurb}</p>}
+          </div>
+          <ul class="cards">
+            {group.links.map((link) => (
+              <li>
+                <a class="card" href={link.url} target="_blank" rel="noopener">
+                  {link.tag && <span class="card__tag">{link.tag}</span>}
+                  <span class="card__name">{link.name}</span>
+                  {link.description && <span class="card__text">{link.description}</span>}
+                  <span class="card__url">
+                    {shortUrl(link.url)} <Icon name="external" size="0.9em" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <p class="suggest">
+      Know a site that belongs here? Suggest it through the <a href="/contact/">contact form</a> or
+      in the <a href={FACEBOOK_GROUP_URL} target="_blank" rel="noopener">Facebook group</a>.
+    </p>
+    <p class="fine">
+      External sites open in a new tab. Warbox is not affiliated with any of them, Wargame Design
+      Studio included.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  /* --- Featured: the Facebook group --- */
+  .fb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: var(--wg-accent);
+    color: var(--wg-on-accent);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .fb:hover {
+    background: var(--wg-accent-strong);
+    color: var(--wg-on-accent);
+  }
+  .fb__mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-lg);
+    background: var(--wg-accent-strong);
+  }
+  .fb__body {
+    flex: 999 1 24rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .fb__tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(from var(--wg-on-accent) r g b / 0.85);
+  }
+  .fb__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  .fb__text {
+    line-height: 1.55;
+    color: rgb(from var(--wg-on-accent) r g b / 0.92);
+  }
+  .fb__cta {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 1.25rem;
+    box-sizing: border-box;
+    border-radius: var(--radius);
+    background: var(--wg-on-accent);
+    color: var(--wg-accent-strong);
+    font-weight: 600;
+  }
+
+  /* --- Groups of link cards --- */
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--wg-border);
+  }
+  .group__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    color: var(--wg-ink);
+  }
+  .group__blurb {
+    margin: 0;
+    color: var(--wg-muted);
+  }
+
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18.75rem, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    border: 1px solid var(--wg-border);
+    border-radius: var(--radius-lg);
+    background: var(--wg-surface);
+    color: var(--wg-text);
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .card:hover {
+    border-color: var(--wg-accent);
+    background: var(--wg-bg);
+  }
+  .card__tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--wg-highlight);
+  }
+  .card__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    color: var(--wg-ink);
+  }
+  .card__text {
+    line-height: 1.55;
+    color: var(--wg-muted);
+  }
+  .card__url {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--wg-accent);
+    overflow-wrap: anywhere;
+  }
+  .card:hover .card__url {
+    color: var(--wg-accent-strong);
+  }
+
+  .suggest {
+    margin: 0;
+    color: var(--wg-muted);
+  }
+  .fine {
+    margin: -2.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--wg-faint);
+  }
+</style>

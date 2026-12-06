@@ -32,6 +32,10 @@ export const CF_ANALYTICS_TOKEN: string | null = '2619cc29fa474f319ea7b50749e0c9
 
 export const WDS_URL = 'https://wargameds.com';
 
+/** Norbi's Facebook group — the featured band on /links/. */
+export const FACEBOOK_GROUP_NAME = "Almandine's Wargame Tools";
+export const FACEBOOK_GROUP_URL = 'https://www.facebook.com/groups/1028389660209751';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -46,6 +50,7 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Scenario Picker', href: '/picker/' },
+  { label: 'Links', href: '/links/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];

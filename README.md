@@ -110,6 +110,13 @@ symbols, NATO map symbols, order-of-battle structure across eras, terminology.
 The "Knowledge" nav item appears automatically once the first non-draft entry exists, same as
 Articles.
 
+## Adding a link
+
+The Links page (`/links/`) reads `src/data/links.yaml`. Add an entry under a group's `links:`
+(`name`, `url`, optional `tag` and `description`); a new group needs an `id`, an `order`, a
+`title` and optionally a `blurb`. The featured Facebook band reads `FACEBOOK_GROUP_NAME` /
+`FACEBOOK_GROUP_URL` in `src/consts.ts`. No code change.
+
 ## Want to learn more?
 
 [Astro documentation](https://docs.astro.build), [Astro Discord](https://astro.build/chat).

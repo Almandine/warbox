@@ -97,6 +97,15 @@ disagrees with BLUEPRINT.md, SPEC wins (BLUEPRINT still describes the companion-
   page's picture. No code change.
 - The Picker page copy is final (DRAFT note removed 2026-12-06).
 
+## Links page — 2026-12-06
+
+`/links/` (`src/pages/links.astro`) lists external links in groups from `src/data/links.yaml`
+(sorted by `order`), opened by a featured band for Norbi's Facebook group, *Almandine's Wargame
+Tools* (`FACEBOOK_GROUP_URL` in `src/consts.ts`). It sits in the nav between Scenario Picker and
+About, and in the footer. Adding a link is a data edit (README runbook). warhistory.org and
+strategyandwargaming.com have no `description:` yet — Norbi will write those lines himself; do
+not invent them.
+
 ## Companions (unpublished) — 2026-12-05
 
 **The site carries only the WDS Scenario Picker for now** (Norbi, 2026-12-05). The companion section
