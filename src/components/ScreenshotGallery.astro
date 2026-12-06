@@ -39,13 +39,21 @@ const { shots, title } = Astro.props;
         ))}
       </div>
 
-      {/* One dialog for the whole gallery; the active slide is toggled with [hidden]. */}
+      {/* One dialog for the whole gallery; the active slide is toggled with [hidden].
+          Screenshots are full of small print, so the lightbox shows the original file,
+          pixel for pixel (no resize, no re-encode), and scrolls when it is bigger than
+          the window. "Fit to screen" is a toggle (button or click on the picture). */}
       <dialog class="lightbox" data-lightbox>
         <div class="lightbox__bar">
           <span class="lightbox__count" data-count />
-          <button class="lightbox__close" type="button" data-close aria-label="Close">
-            <Icon name="close" size="1.25rem" />
-          </button>
+          <div class="lightbox__tools">
+            <button class="lightbox__mode" type="button" data-fit-toggle aria-pressed="false">
+              Fit to screen
+            </button>
+            <button class="lightbox__close" type="button" data-close aria-label="Close">
+              <Icon name="close" size="1.25rem" />
+            </button>
+          </div>
         </div>
 
         <div class="lightbox__stage">
@@ -55,13 +63,16 @@ const { shots, title } = Astro.props;
 
           {shots.map((shot, i) => (
             <figure class="slide" data-slide={i} hidden={i !== 0}>
-              <Image
-                src={shot.image}
-                alt={`${title}, screenshot ${i + 1} of ${shots.length}`}
-                widths={[900, 1600]}
-                sizes="90vw"
-                loading="lazy"
-              />
+              <div class="slide__viewport" data-viewport>
+                <img
+                  src={shot.image.src}
+                  width={shot.image.width}
+                  height={shot.image.height}
+                  alt={`${title}, screenshot ${i + 1} of ${shots.length}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
               {shot.caption && <figcaption>{shot.caption}</figcaption>}
             </figure>
           ))}
@@ -82,13 +93,31 @@ const { shots, title } = Astro.props;
     const count = gallery.querySelector<HTMLElement>('[data-count]');
     if (!dialog || slides.length === 0) continue;
 
+    const fitToggle = gallery.querySelector<HTMLButtonElement>('[data-fit-toggle]');
     let current = 0;
+
+    // Default is actual size (1 image pixel = 1 CSS pixel); "fit" shrinks to the window.
+    const setFit = (fit: boolean) => {
+      dialog.toggleAttribute('data-fit', fit);
+      if (fitToggle) {
+        fitToggle.setAttribute('aria-pressed', String(fit));
+        fitToggle.textContent = fit ? 'Actual size' : 'Fit to screen';
+      }
+    };
 
     const show = (index: number) => {
       current = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => (slide.hidden = i !== current));
+      slides[current].querySelector('[data-viewport]')?.scrollTo(0, 0);
       if (count) count.textContent = `${current + 1} / ${slides.length}`;
     };
+
+    fitToggle?.addEventListener('click', () => setFit(!dialog.hasAttribute('data-fit')));
+    slides.forEach((slide) =>
+      slide
+        .querySelector('img')
+        ?.addEventListener('click', () => setFit(!dialog.hasAttribute('data-fit'))),
+    );
 
     gallery.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -107,7 +136,10 @@ const { shots, title } = Astro.props;
     });
 
     // Clicking the backdrop closes; clicks inside the dialog box do not.
+    // A keyboard-activated button reports clientX/Y = 0, so the target check comes
+    // first: only a click on the dialog element itself can be a backdrop click.
     dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
       const box = dialog.getBoundingClientRect();
       const outside =
         event.clientX < box.left ||
@@ -189,14 +221,22 @@ const { shots, title } = Astro.props;
 
   /* --- Lightbox --- */
 
+  /* Near full-window, so a full-resolution screenshot has room. */
   .lightbox {
-    width: min(72rem, 94vw);
+    width: 98vw;
+    height: 96vh;
     max-width: none;
+    max-height: none;
     padding: 0.75rem;
     border: 1px solid var(--wg-border);
     border-radius: var(--radius-lg);
     background: var(--wg-bg);
     color: var(--wg-text);
+  }
+
+  .lightbox[open] {
+    display: flex;
+    flex-direction: column;
   }
 
   .lightbox::backdrop {
@@ -218,6 +258,29 @@ const { shots, title } = Astro.props;
     color: var(--wg-muted);
   }
 
+  .lightbox__tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lightbox__mode {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--wg-border);
+    border-radius: var(--radius);
+    background: var(--wg-surface);
+    color: var(--wg-ink);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+  }
+
+  .lightbox__mode:hover {
+    background: var(--wg-border);
+  }
+
   .lightbox__close,
   .lightbox__nav {
     display: inline-flex;
@@ -237,6 +300,8 @@ const { shots, title } = Astro.props;
   }
 
   .lightbox__stage {
+    flex: 1;
+    min-height: 0;
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -266,6 +331,9 @@ const { shots, title } = Astro.props;
   .slide {
     flex: 1;
     min-width: 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
     margin: 0;
   }
 
@@ -273,13 +341,33 @@ const { shots, title } = Astro.props;
     display: none;
   }
 
-  .slide :global(img) {
-    display: block;
-    width: 100%;
-    max-height: 72vh;
-    object-fit: contain;
+  /* Scrolls when the picture is larger than the window. margin: auto on the
+     image centres a small one without clipping the top/left of a big one. */
+  .slide__viewport {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: auto;
     border-radius: var(--radius);
     background: var(--wg-surface);
+  }
+
+  .slide__viewport img {
+    display: block;
+    margin: auto;
+    width: auto;
+    height: auto;
+    max-width: none;
+    flex-shrink: 0;
+    cursor: zoom-out;
+  }
+
+  .lightbox[data-fit] .slide__viewport img {
+    max-width: 100%;
+    max-height: 100%;
+    flex-shrink: 1;
+    object-fit: contain;
+    cursor: zoom-in;
   }
 
   .slide figcaption {
