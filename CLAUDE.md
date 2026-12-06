@@ -95,7 +95,7 @@ disagrees with BLUEPRINT.md, SPEC wins (BLUEPRINT still describes the companion-
 - Screenshots: a file named after a slot in `SCREENSHOT_SLOTS` (`src/lib/picker.ts`) dropped into
   `src/assets/picker/screenshots/` replaces that placeholder; `scenario-table` is also the home
   page's picture. No code change.
-- The Picker page copy is a draft (visible DRAFT note) for Norbi to review.
+- The Picker page copy is final (DRAFT note removed 2026-12-06).
 
 ## Companions (unpublished) — 2026-12-05
 
@@ -154,9 +154,10 @@ Carried forward deliberately — do not quietly drop these.
    with an English locale; replace the files in `src/assets/screenshots/<game-id>/` when he does.
 4. **Companion versions are unset.** Both game YAMLs omit `version:`. The Danube Front source file
    was named `v06`; Middle East had none. Left blank rather than guessed — ask Norbi.
-5. **Draft copy remains** on the Picker page and How to use, each carrying a visible DRAFT note.
-   Contact's DRAFT note shows only if `FORMSPREE_ID` is unset, so it never renders on the live site. About is final since 2026-12-06 (DRAFT note removed): "How it started" is Norbi's own
-   text; do not invent biography.
+5. **No DRAFT note on the live site** since 2026-12-06 (Norbi's call): Picker, About and Contact
+   are final copy. Contact's note shows only if `FORMSPREE_ID` is unset. The unpublished
+   How-to-use page keeps its note. About's "How it started" is Norbi's own text; do not invent
+   biography.
 6. **Series cards have no pictures.** All four draw the monogram placeholder. Norbi wants a picture
    per series (a German panzer on the Panzer Campaigns card, and so on) — one file into
    `src/assets/series/<id>/`, named in `image:` in `src/data/series.yaml`.
@@ -173,12 +174,9 @@ Carried forward deliberately — do not quietly drop these.
 
 From the review of 2026-11-14 (checked on the live site that day). Norbi's decision: do all three.
 
-11. **`/picker/` and the home hero are live as a draft.** The product page shows a DRAFT banner and
-    six "Screenshot to come" boxes, the home Picker block a seventh. This is where the in-app
-    update button and both 1.0 release posts send people. Needs Norbi's six screenshots (item 9)
-    and his read of the copy (item 5); then remove the DRAFT note. Until the images arrive, do not
-    render empty placeholder boxes on the live build: hide the gallery section and the home
-    picture slot when no image exists.
+11. **`/picker/` and the home hero — done 2026-12-06.** Screenshots arrived (item 9) and the DRAFT
+    note is gone. Rule kept: never render an empty placeholder box on the live build; hide a
+    gallery or picture slot that has no image.
 12. **Companion-only wording — done 2026-11-21.** About rewritten (what Warbox is, the Picker
     first; the biography is still Norbi's to write, DRAFT note kept). Home "What you will find"
     cards now list only what is published (Picker, companions, printable material), and the

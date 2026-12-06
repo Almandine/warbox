@@ -6,13 +6,10 @@
  * Content rule: the distribution build only. Nothing behind the Picker's
  * Developer Mode, and no mention of the Adjutant (SPEC.md). Install facts
  * follow the Picker's packaging/README.txt.
- *
- * DRAFT copy, written for Norbi to review and rewrite.
  */
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import Note from '../../components/Note.astro';
 import PickerDownload from '../../components/PickerDownload.astro';
 import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
 import {
@@ -124,12 +121,6 @@ const faq = [
       </p>
     </div>
   </section>
-
-  <div class="wrap">
-    <Note tone="draft">
-      This page’s text is a first draft, to be reviewed.
-    </Note>
-  </div>
 
   <section class="wrap section" id="what">
     <h2 class="section-title"><Icon name="target" size="1em" class="ic" /> What it does</h2>
