@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-06",
+  "generated": "2026-12-06",
   "games": [
     {
       "id": "Civil War Battles - Campaign Gettysburg",
@@ -95,7 +95,7 @@
       "title": "Vienna 1683",
       "is_demo": true,
       "is_mod": false,
-      "cover": null
+      "cover": "musket-and-pike-vienna-1683.png"
     },
     {
       "id": "Musket & Pike - War of the Austrian Succession",
@@ -119,7 +119,7 @@
       "title": "The Final Struggle",
       "is_demo": true,
       "is_mod": false,
-      "cover": null
+      "cover": "napoleonic-battles-the-final-struggle.png"
     },
     {
       "id": "Naval Campaigns - Spanish-American War Naval Battles",
@@ -127,7 +127,7 @@
       "title": "Spanish-American War Naval Battles",
       "is_demo": true,
       "is_mod": false,
-      "cover": null
+      "cover": "naval-campaigns-spanish-american-war-naval-battles.png"
     },
     {
       "id": "Panzer Battles - Battles of Normandy",
@@ -312,7 +312,7 @@
       "is_demo": false,
       "is_mod": true,
       "base_game": "Eagles Strike",
-      "cover": null
+      "cover": "squad-battles-sbww2-west-front.png"
     },
     {
       "id": "Squad Battles - The Proud and the Few",
