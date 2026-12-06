@@ -25,25 +25,13 @@
 - id: history
   order: 2
   title: Military history & maps
-  blurb: Documents, situation maps and symbols for the history behind the scenarios.
+  blurb: Articles and situation maps for the history behind the scenarios.
   links:
     - name: warhistory.org
       tag: History
       url: https://warhistory.org/
+      description: Military history since 2008. Browse from 11,080 unique articles, 225 tags, and 130 categories.
     - name: Project '44
       tag: Interactive map
       url: https://map.project44.ca/
       description: Unit positions on an interactive map of the 1944–45 campaign in North-West Europe.
-    - name: map.army
-      tag: Map tool
-      url: https://www.map.army/
-      description: Draw your own situation maps with military symbols, right in the browser.
-
-- id: wargaming
-  order: 3
-  title: Wargaming
-  blurb: Reading on the hobby itself.
-  links:
-    - name: Strategy & Wargaming
-      tag: Wargaming
-      url: https://strategyandwargaming.com/
