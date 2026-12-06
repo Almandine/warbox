@@ -7,7 +7,7 @@ export const SITE_OWNER = "Almandine's";
 export const SITE_NAME = 'Warbox';
 export const SITE_TITLE = `${SITE_OWNER} ${SITE_NAME}`;
 
-export const SITE_TAGLINE = 'Tools for Wargame Design Studio games';
+export const SITE_TAGLINE = 'Tools for wargames';
 export const SITE_DESCRIPTION =
   'Home of the WDS Scenario Picker, a free scenario browser for Wargame Design Studio games: every scenario in one sortable table, with the full briefing beside it.';
 
