@@ -19,6 +19,7 @@ import {
   coverOf,
   pickerGamesBySeries,
   screenshotOf,
+  storeUrlOf,
 } from '../../lib/picker';
 
 const found = SCREENSHOT_SLOTS.flatMap((slot) => {
@@ -234,14 +235,29 @@ const faq = [
           <ul class="games">
             {group.games.map((game) => {
               const cover = coverOf(game);
+              const store = storeUrlOf(game);
+              const art = cover ? (
+                <Image src={cover} alt="" width={100} class="game__cover" loading="lazy" />
+              ) : (
+                <span class="game__cover game__cover--none">
+                  <Icon name="hexagon" size="1.5rem" />
+                </span>
+              );
               return (
                 <li class="game">
-                  {cover ? (
-                    <Image src={cover} alt="" width={100} class="game__cover" loading="lazy" />
+                  {store ? (
+                    <a
+                      href={store}
+                      class="game__link"
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`${game.is_mod && game.base_game ? game.base_game : game.title} on the WDS store`}
+                      title="View on the WDS store"
+                    >
+                      {art}
+                    </a>
                   ) : (
-                    <span class="game__cover game__cover--none">
-                      <Icon name="hexagon" size="1.5rem" />
-                    </span>
+                    art
                   )}
                   <span class="game__title">{game.title}</span>
                   {game.is_demo && <span class="tag">Free demo</span>}
@@ -449,6 +465,22 @@ const faq = [
     border: 1px solid var(--wg-border);
     border-radius: var(--radius);
     background: var(--wg-surface);
+  }
+
+  .game__link {
+    display: block;
+    border-radius: var(--radius);
+  }
+
+  .game__link .game__cover {
+    display: block;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .game__link:hover .game__cover,
+  .game__link:focus-visible .game__cover {
+    border-color: var(--wg-accent);
+    box-shadow: 0 0 0 1px var(--wg-accent);
   }
 
   .game__cover--none {
