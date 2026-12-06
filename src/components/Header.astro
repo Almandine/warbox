@@ -95,7 +95,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     text-decoration: none;
   }
 
-  .brand__mark {
+  /* Icons are rendered by Icon.astro and carry its style scope, not this
+     file's, so rules aimed at them go through :global(). */
+  .brand :global(.brand__mark) {
     color: var(--wg-highlight);
   }
 
@@ -167,12 +169,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     color: var(--wg-emphasis);
   }
 
-  .nav__toggle-close,
-  .nav__toggle[aria-expanded='true'] .nav__toggle-open {
+  /* The two icons are rendered by Icon.astro, so they carry its scope, not
+     this component's: reach them with :global() or these rules never match. */
+  .nav__toggle :global(.nav__toggle-close),
+  .nav__toggle[aria-expanded='true'] :global(.nav__toggle-open) {
     display: none;
   }
 
-  .nav__toggle[aria-expanded='true'] .nav__toggle-close {
+  .nav__toggle[aria-expanded='true'] :global(.nav__toggle-close) {
     display: inline-block;
   }
 

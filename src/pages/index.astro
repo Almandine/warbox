@@ -188,7 +188,9 @@ const stats = [
     align-items: baseline;
   }
 
-  .picker__tick {
+  /* Icons are rendered by Icon.astro and carry its style scope, not this
+     file's, so rules aimed at them go through :global(). */
+  :global(.picker__tick) {
     flex-shrink: 0;
     color: var(--wg-accent-strong);
   }
@@ -293,22 +295,22 @@ const stats = [
     }
   }
 
-  .stats__icon {
+  :global(.stats__icon) {
     margin-bottom: 0.5rem;
     transition: transform 0.2s ease;
   }
 
-  .stats__cell:hover .stats__icon {
+  .stats__cell:hover :global(.stats__icon) {
     transform: scale(1.12);
   }
 
-  .stats__icon--olive {
+  :global(.stats__icon--olive) {
     color: var(--wg-accent-strong);
   }
-  .stats__icon--amber {
+  :global(.stats__icon--amber) {
     color: var(--wg-highlight);
   }
-  .stats__icon--red {
+  :global(.stats__icon--red) {
     color: var(--wg-alert);
   }
 
@@ -330,7 +332,7 @@ const stats = [
 
   /* --- Mission: what the site is for, and what it hands you --- */
 
-  .mission__icon {
+  :global(.mission__icon) {
     color: var(--wg-accent-strong);
   }
 

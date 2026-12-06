@@ -300,7 +300,9 @@ const faq = [
 </Base>
 
 <style>
-  .ic {
+  /* Icons are rendered by Icon.astro and carry its style scope, not this
+     file's, so rules aimed at them go through :global(). */
+  .section-title :global(.ic) {
     color: var(--wg-accent-strong);
   }
 

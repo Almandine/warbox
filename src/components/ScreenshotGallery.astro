@@ -257,7 +257,9 @@ const { shots, title } = Astro.props;
     }
   }
 
-  .flip {
+  /* Icons are rendered by Icon.astro and carry its style scope, not this
+     file's, so rules aimed at them go through :global(). */
+  .lightbox__nav :global(.flip) {
     transform: rotate(180deg);
   }
 

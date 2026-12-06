@@ -34,7 +34,9 @@ const { title, eyebrow, icon, lead } = Astro.props;
     background-size: var(--tex-hex-size);
   }
 
-  .ph__icon {
+  /* Icons are rendered by Icon.astro and carry its style scope, not this
+     file's, so rules aimed at them go through :global(). */
+  :global(.ph__icon) {
     color: var(--wg-accent-strong);
   }
 

@@ -70,7 +70,9 @@ const { items } = Astro.props;
     overflow: hidden;
   }
 
-  .strip__icon {
+  /* Icons are rendered by Icon.astro and carry its style scope, not this
+     file's, so rules aimed at them go through :global(). */
+  :global(.strip__icon) {
     color: var(--wg-accent);
   }
 

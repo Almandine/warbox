@@ -22,7 +22,9 @@ import Icon from '../../components/Icon.astro';
     max-width: 42rem;
   }
 
-  .thanks__icon {
+  /* Icons are rendered by Icon.astro and carry its style scope, not this
+     file's, so rules aimed at them go through :global(). */
+  :global(.thanks__icon) {
     color: var(--wg-accent-strong);
   }
 
