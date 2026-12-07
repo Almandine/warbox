@@ -1,6 +1,54 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "games": [
+    {
+      "id": "Civil War Battles - Campaign Antietam",
+      "series": "Civil War Battles",
+      "title": "Campaign Antietam",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-antietam.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Atlanta",
+      "series": "Civil War Battles",
+      "title": "Campaign Atlanta",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-atlanta.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Chancellorsville",
+      "series": "Civil War Battles",
+      "title": "Campaign Chancellorsville",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-chancellorsville.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Chickamauga",
+      "series": "Civil War Battles",
+      "title": "Campaign Chickamauga",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-chickamauga.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Corinth",
+      "series": "Civil War Battles",
+      "title": "Campaign Corinth",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-corinth.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Franklin",
+      "series": "Civil War Battles",
+      "title": "Campaign Franklin",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-franklin.png"
+    },
     {
       "id": "Civil War Battles - Campaign Gettysburg",
       "series": "Civil War Battles",
@@ -10,12 +58,76 @@
       "cover": "civil-war-battles-campaign-gettysburg.png"
     },
     {
+      "id": "Civil War Battles - Campaign Overland",
+      "series": "Civil War Battles",
+      "title": "Campaign Overland",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-overland.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Ozark",
+      "series": "Civil War Battles",
+      "title": "Campaign Ozark",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-ozark.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Peninsula",
+      "series": "Civil War Battles",
+      "title": "Campaign Peninsula",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-peninsula.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Petersburg",
+      "series": "Civil War Battles",
+      "title": "Campaign Petersburg",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-petersburg.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Shenandoah",
+      "series": "Civil War Battles",
+      "title": "Campaign Shenandoah",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-shenandoah.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Shiloh",
+      "series": "Civil War Battles",
+      "title": "Campaign Shiloh",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-shiloh.png"
+    },
+    {
+      "id": "Civil War Battles - Campaign Vicksburg",
+      "series": "Civil War Battles",
+      "title": "Campaign Vicksburg",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-campaign-vicksburg.png"
+    },
+    {
       "id": "Civil War Battles - Civil War Battles Demo",
       "series": "Civil War Battles",
       "title": "Civil War Battles Demo",
       "is_demo": true,
       "is_mod": false,
       "cover": "civil-war-battles-civil-war-battles-demo.png"
+    },
+    {
+      "id": "Civil War Battles - Forgotten Campaigns",
+      "series": "Civil War Battles",
+      "title": "Forgotten Campaigns",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "civil-war-battles-forgotten-campaigns.png"
     },
     {
       "id": "First World War Campaigns - France '14",
@@ -72,6 +184,14 @@
       "is_demo": false,
       "is_mod": false,
       "cover": "musket-and-pike-american-revolutionary-war.png"
+    },
+    {
+      "id": "Musket & Pike - Great Northern War",
+      "series": "Musket & Pike",
+      "title": "Great Northern War",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "musket-and-pike-great-northern-war.png"
     },
     {
       "id": "Musket & Pike - Renaissance",
