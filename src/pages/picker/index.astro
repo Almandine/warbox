@@ -10,7 +10,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import PickerDownload from '../../components/PickerDownload.astro';
+import ReleaseDownload from '../../components/ReleaseDownload.astro';
 import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
 import {
   PICKER,
@@ -113,7 +113,7 @@ const faq = [
         beside it. Pick one, and the Picker starts it in the game for you.
       </p>
       <div class="hero__actions">
-        <PickerDownload />
+        <ReleaseDownload release={PICKER} label="Download the Picker" />
         <a class="btn btn--ghost" href="#install">How to install</a>
       </div>
       <p class="meta hero__fine">

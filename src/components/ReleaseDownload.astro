@@ -1,26 +1,41 @@
 ---
 /**
- * The Picker's Download button. Version, date, size and link all come from
- * public/picker/latest.json via src/lib/picker.ts — nothing to edit here at
- * a release.
+ * A product's Download button (Picker, Adjutant). Version, date, size and
+ * link come from that product's public/<product>/latest.json via its
+ * src/lib/<product>.ts - nothing to edit here at a release.
  */
 import Icon from './Icon.astro';
-import { PICKER } from '../lib/picker';
 import { formatDate } from '../lib/games';
 
+interface Release {
+  version: string;
+  released: Date;
+  downloadHref?: string;
+  size?: string;
+  platform: string;
+}
+
+interface Props {
+  release: Release;
+  /** Button text before the version, e.g. "Download the Picker". */
+  label: string;
+}
+
+const { release, label } = Astro.props;
+
 const meta = [
-  `Released ${formatDate(PICKER.released)}`,
-  ...(PICKER.size ? [`ZIP · ${PICKER.size}`] : []),
-  PICKER.platform,
+  `Released ${formatDate(release.released)}`,
+  ...(release.size ? [`ZIP · ${release.size}`] : []),
+  release.platform,
 ].join(' · ');
 ---
 
 {
-  PICKER.downloadHref ? (
-    <a class="pdl" href={PICKER.downloadHref}>
+  release.downloadHref ? (
+    <a class="pdl" href={release.downloadHref}>
       <Icon name="download" size="1.5rem" />
       <span>
-        <strong>Download the Picker {PICKER.version}</strong>
+        <strong>{label} {release.version}</strong>
         <span class="pdl__meta">{meta}</span>
       </span>
     </a>

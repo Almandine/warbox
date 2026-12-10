@@ -35,8 +35,10 @@ Later it grows in two directions, without a redesign:
 - **More material.** The companion spreadsheets, resources (manual cover), articles and the
   knowledge base. All are kept, and all are secondary to the software.
 
-**The WDS Adjutant is left out of the site completely for now** (no page, no "coming soon", no
-mention). That includes the Picker pages, which must not mention the Picker's Adjutant checkbox.
+**The WDS Adjutant has its own page, `/adjutant/`, since 2026-12-10** (built locally, not yet
+pushed - see "Adjutant download and update feed" below). It is a nav item next to the Picker. The
+Picker pages still say nothing about it, and must not mention the Picker's Adjutant checkbox
+(developer-only).
 
 ## Audience
 
@@ -167,6 +169,23 @@ Kept as built: hidden from the nav until their first published entry. The knowle
   URLs baked in. The `/picker/` page lives beside them without disturbing them.
 - Download counts: GitHub counts downloads per asset, and Cloudflare Web Analytics counts visits to
   the page. bit.ly's click count is no longer needed.
+
+## Adjutant download and update feed *(2026-12-10)*
+
+The Picker's rules, applied to the Adjutant:
+
+- **`public/adjutant/latest.json`** is the single source of truth for the current version, same shape
+  as the Picker's (`version`, `released`, `download_url` = `https://warbox.org/adjutant/`, `zip_url`,
+  `zip_bytes`). `src/lib/adjutant.ts` reads it; the page never carries a version by hand.
+- **No Adjutant build reads the feed yet.** Once one does, `/adjutant/latest.json` is baked into it
+  and must never move or be renamed.
+- The zip goes to a GitHub Release `adjutant-v<version>` on `Almandine/warbox`, asset name
+  `WDS-Adjutant-<version>-x64.zip` (no spaces). Only the newest version is offered.
+- Content: the release build's features only (the Adjutant's `BETA_KEYS`), nothing behind its
+  developer token. It is labelled a beta while its version is 0.x.
+- Feedback: `/contact/?about=adjutant`.
+- The Download button is `src/components/ReleaseDownload.astro`, shared with the Picker (it was
+  `PickerDownload.astro` until 2026-12-10).
 
 ## Supported-games data *(2026-11-06)*
 
