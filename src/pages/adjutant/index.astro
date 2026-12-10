@@ -1,8 +1,8 @@
 ---
 /**
  * The WDS Adjutant's product page (2026-12-10). The download sits at the top,
- * as on /picker/, so a future in-app update notice (latest.json's
- * download_url) can land here.
+ * as on /picker/, because the Adjutant's in-app update notice (from 0.4.0;
+ * latest.json's download_url) lands here.
  *
  * Content rule: the release build only - the features in the Adjutant's
  * BETA_KEYS (apps/adjutant/src/wds_adjutant/features.py in the WDS repo),
@@ -57,7 +57,7 @@ const faq = [
   },
   {
     q: 'Does it go online?',
-    a: 'No. The Adjutant makes no network connections at all; the website button in its About box only opens your browser.',
+    a: 'Only to check, once at start, whether a newer Adjutant is out (from version 0.4.0). Nothing about you is sent and nothing is downloaded for you. Settings > Updates turns the check off; with it off, the Adjutant makes no network connections at all.',
   },
   {
     q: 'Scenario Info and Reference say there is no data.',
@@ -159,6 +159,10 @@ const faq = [
       <div id="updating">
         <h2 class="section-title"><Icon name="clock" size="1em" class="ic" /> Updating</h2>
         <div class="section-rule"></div>
+        <p>
+          From version 0.4.0 the Adjutant tells you when a newer version is out: its menu strip reads
+          <strong>Adjutant ↑</strong>, and the first menu entry opens this page.
+        </p>
         <ol class="steps">
           <li>Close the Adjutant.</li>
           <li>Delete your old <code>WDS Adjutant</code> folder.</li>

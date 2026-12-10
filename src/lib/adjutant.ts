@@ -5,7 +5,7 @@
  * Same shape and rule as public/picker/latest.json (src/lib/picker.ts):
  * `version`, `released`, `download_url` (always this product page, never the
  * zip) for an in-app update notice, `zip_url` and `zip_bytes` for this site.
- * No Adjutant build reads the feed yet (2026-12-10); once one does, the URL
+ * Adjutant 0.4.0 and later read the feed (their app_update.py), so the URL
  * https://warbox.org/adjutant/latest.json is baked in and must never move.
  */
 import latest from '../../public/adjutant/latest.json';

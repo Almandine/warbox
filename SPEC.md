@@ -177,8 +177,9 @@ The Picker's rules, applied to the Adjutant:
 - **`public/adjutant/latest.json`** is the single source of truth for the current version, same shape
   as the Picker's (`version`, `released`, `download_url` = `https://warbox.org/adjutant/`, `zip_url`,
   `zip_bytes`). `src/lib/adjutant.ts` reads it; the page never carries a version by hand.
-- **No Adjutant build reads the feed yet.** Once one does, `/adjutant/latest.json` is baked into it
-  and must never move or be renamed.
+- **Adjutant 0.4.0 and later read the feed** (once at start, switchable in its Settings > Updates),
+  so `/adjutant/latest.json` is baked into them and must never move or be renamed. The page's FAQ
+  "Does it go online?" says so; 0.3.0 had no check.
 - The zip goes to a GitHub Release `adjutant-v<version>` on `Almandine/warbox`, asset name
   `WDS-Adjutant-<version>-x64.zip` (no spaces). Only the newest version is offered.
 - Content: the release build's features only (the Adjutant's `BETA_KEYS`), nothing behind its
