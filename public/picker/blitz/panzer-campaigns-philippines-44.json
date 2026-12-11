@@ -3,8 +3,21 @@
   "game_json": "Panzer Campaigns - Philippines '44.json",
   "faction_a": "Allied",
   "faction_b": "Axis",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
+    "1": {
+      "file_name": "#00_Started",
+      "blitz_title": "!#Getting Started - Philippines '44 Tutorial",
+      "blitz_url": "https://www.theblitz.club/scenarios/pzc-27-philippines-44/getting-started-philippines-44-tutorial/b-15.htm?action=scenario&id=14385",
+      "rating": "0 (0)",
+      "games_played": 0,
+      "draws": null,
+      "wins_a": null,
+      "wins_b": null,
+      "balance_gap_pct": null,
+      "balance_rating": null,
+      "sample_size_flag": "small"
+    },
     "2": {
       "file_name": "#44_1020_01_Leyte-Operation",
       "blitz_title": "#44_1020_01: The Leyte Operation",
@@ -629,8 +642,8 @@
       "balance_rating": null,
       "sample_size_flag": "small"
     },
-    "50": {
-      "file_name": "#45_0222_01_Shimbu-Group-Left-P1-SOLO",
+    "51": {
+      "file_name": "#45_0222_02_Shimbu-Group-Left-P1-HTH",
       "blitz_title": "#45_0222_02: The Shimbu Group Left - Part 1 (HTH)",
       "blitz_url": "https://www.theblitz.club/scenarios/pzc-27-philippines-44/45-0222-02-the-shimbu-group-left-part-1-hth/b-15.htm?action=scenario&id=14434",
       "rating": "0 (0)",
@@ -694,8 +707,8 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
-    "56": {
-      "file_name": "#45_0308_01_Shimbu-Group-Left-P2-SOLO",
+    "57": {
+      "file_name": "#45_0308_02_Shimbu-Group-Left-P2-HTH",
       "blitz_title": "#45_0308_02: The Shimbu Group Left - Part 2 (HTH)",
       "blitz_url": "https://www.theblitz.club/scenarios/pzc-27-philippines-44/45-0308-02-the-shimbu-group-left-part-2-hth/b-15.htm?action=scenario&id=14439",
       "rating": "0 (0)",
@@ -902,8 +915,8 @@
       "balance_rating": null,
       "sample_size_flag": "small"
     },
-    "74": {
-      "file_name": "#45_0616_01_Advance-to-Kiangan-SOLO",
+    "75": {
+      "file_name": "#45_0616_02_Advance-to-Kiangan-HTH",
       "blitz_title": "#45_0616_02: The Advance to Kiangan (HTH)",
       "blitz_url": "https://www.theblitz.club/scenarios/pzc-27-philippines-44/45-0616-02-the-advance-to-kiangan-hth/b-15.htm?action=scenario&id=14455",
       "rating": "0 (0)",

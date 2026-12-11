@@ -1,0 +1,61 @@
+{
+  "source": "theblitz.club",
+  "game_json": "Napoleonic Battles - Napoleon's Russian Campaign.json",
+  "faction_a": "French",
+  "faction_b": "Allied",
+  "fetched": "2026-12-11",
+  "scenarios": {
+    "17": {
+      "file_name": "016_Smolensk1h",
+      "blitz_title": "The Battle of Smolensk, The First Day, August 16, 1812",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-napoleon-s-russian-campaign/the-battle-of-smolensk-the-first-day-august-16-1812/b-15.htm?action=scenario&id=14995",
+      "rating": "1.9 (1)",
+      "games_played": 1,
+      "draws": 0,
+      "wins_a": 0,
+      "wins_b": 1,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "25": {
+      "file_name": "024_Lubina",
+      "blitz_title": "024. The Battle of Lubina (Valutino-Gora), August 19, 1812",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-napoleon-s-russian-campaign/024-the-battle-of-lubina-valutino-gora-august-19-1812/b-15.htm?action=scenario&id=14852",
+      "rating": "9 (3)",
+      "games_played": 2,
+      "draws": 0,
+      "wins_a": 1,
+      "wins_b": 1,
+      "balance_gap_pct": 0.0,
+      "balance_rating": "balanced",
+      "sample_size_flag": "small"
+    },
+    "32": {
+      "file_name": "031_BorodinoH",
+      "blitz_title": "031 The Battle of Borodino Historical, September 7, 1812",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-napoleon-s-russian-campaign/031-the-battle-of-borodino-historical-september-7-1812/b-15.htm?action=scenario&id=15606",
+      "rating": "9.7 (1)",
+      "games_played": 1,
+      "draws": 0,
+      "wins_a": 1,
+      "wins_b": 0,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "60": {
+      "file_name": "059_Meeting",
+      "blitz_title": "059 Meeting Engagement",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-napoleon-s-russian-campaign/059-meeting-engagement/b-15.htm?action=scenario&id=14587",
+      "rating": "8.07 (6)",
+      "games_played": 4,
+      "draws": 1,
+      "wins_a": 1,
+      "wins_b": 2,
+      "balance_gap_pct": 33.3,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    }
+  }
+}

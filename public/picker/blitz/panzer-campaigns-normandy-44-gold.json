@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - Normandy '44 Gold.json",
   "faction_a": "Allied",
   "faction_b": "Axis",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "#00-Intro",
@@ -368,19 +368,6 @@
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
-    },
-    "29": {
-      "file_name": "#08-Omaha-2",
-      "blitz_title": "#08 - Conquering the Bessin (6-7 June)",
-      "blitz_url": "https://www.theblitz.club/scenarios/pzc-02-normandy-44/08-conquering-the-bessin-6-7-june/b-15.htm?action=scenario&id=5741",
-      "rating": "5.65 (10)",
-      "games_played": 11,
-      "draws": 1,
-      "wins_a": 8,
-      "wins_b": 2,
-      "balance_gap_pct": 60.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "ok"
     },
     "31": {
       "file_name": "#08-Omaha-2a",

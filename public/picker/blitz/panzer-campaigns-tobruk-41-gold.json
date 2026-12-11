@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - Tobruk '41 Gold.json",
   "faction_a": "Allied",
   "faction_b": "Axis",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "#00_Started",
@@ -1257,13 +1257,13 @@
       "file_name": "#36_Campaign_19Nov_Alt",
       "blitz_title": "#36 - Operation Crusader (19 Nov - 7 Dec 1941)_Alt",
       "blitz_url": "https://www.theblitz.club/scenarios/pzc-04-tobruk-41/36-operation-crusader-19-nov-7-dec-1941-alt/b-15.htm?action=scenario&id=5956",
-      "rating": "6.27 (3)",
-      "games_played": 5,
+      "rating": "7.05 (4)",
+      "games_played": 6,
       "draws": 1,
-      "wins_a": 2,
+      "wins_a": 3,
       "wins_b": 2,
-      "balance_gap_pct": 0.0,
-      "balance_rating": "balanced",
+      "balance_gap_pct": 20.0,
+      "balance_rating": "lean",
       "sample_size_flag": "small"
     },
     "100": {

@@ -1,0 +1,87 @@
+{
+  "source": "theblitz.club",
+  "game_json": "Civil War Battles - Campaign Vicksburg.json",
+  "faction_a": "Union",
+  "faction_b": "Confederate",
+  "fetched": "2026-12-11",
+  "scenarios": {
+    "1": {
+      "file_name": "00_Started",
+      "blitz_title": "Getting Started Scenario",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-vicksburg/getting-started-scenario/b-15.htm?action=scenario&id=1763",
+      "rating": "0 (0)",
+      "games_played": 0,
+      "draws": null,
+      "wins_a": null,
+      "wins_b": null,
+      "balance_gap_pct": null,
+      "balance_rating": null,
+      "sample_size_flag": "small"
+    },
+    "5": {
+      "file_name": "01h_a. 27th Chickasaw Bayou",
+      "blitz_title": "01h_a. 27th Chickasaw Bayou",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-vicksburg/01h-a-27th-chickasaw-bayou/b-15.htm?action=scenario&id=13630",
+      "rating": "1.9 (1)",
+      "games_played": 1,
+      "draws": 0,
+      "wins_a": 0,
+      "wins_b": 1,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "19": {
+      "file_name": "02h. Port Gibson",
+      "blitz_title": "02h. Port Gibson",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-vicksburg/02h-port-gibson/b-15.htm?action=scenario&id=862",
+      "rating": "4.57 (3)",
+      "games_played": 2,
+      "draws": 0,
+      "wins_a": 2,
+      "wins_b": 0,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "65": {
+      "file_name": "cbp2_c2u1",
+      "blitz_title": "May 12, 1863 - The Battle of Raymond",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-vicksburg/may-12-1863-the-battle-of-raymond/b-15.htm?action=scenario&id=14197",
+      "rating": "6.15 (2)",
+      "games_played": 1,
+      "draws": 0,
+      "wins_a": 1,
+      "wins_b": 0,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "67": {
+      "file_name": "cbp2_c2u2",
+      "blitz_title": "cbp2_c2u2. May 3, 1863 - Redbone Church",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-vicksburg/cbp2-c2u2-may-3-1863-redbone-church/b-15.htm?action=scenario&id=1048",
+      "rating": "9.1 (2)",
+      "games_played": 2,
+      "draws": 0,
+      "wins_a": 0,
+      "wins_b": 2,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "109": {
+      "file_name": "thc_c1u1",
+      "blitz_title": "May 19, 1863 - Breakout to the northeast",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-vicksburg/may-19-1863-breakout-to-the-northeast/b-15.htm?action=scenario&id=14308",
+      "rating": "7.6 (1)",
+      "games_played": 1,
+      "draws": 0,
+      "wins_a": 1,
+      "wins_b": 0,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    }
+  }
+}

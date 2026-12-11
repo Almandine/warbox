@@ -3,21 +3,8 @@
   "game_json": "Panzer Campaigns - Mius '43.json",
   "faction_a": "Soviet",
   "faction_b": "Axis",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
-    "1": {
-      "file_name": "#00_Getting_Started",
-      "blitz_title": "#00 Rumbling on the Mius",
-      "blitz_url": "https://www.theblitz.club/scenarios/pzc-00-mius-43/00-rumbling-on-the-mius/b-15.htm?action=scenario&id=7225",
-      "rating": "6.7 (1)",
-      "games_played": 0,
-      "draws": null,
-      "wins_a": null,
-      "wins_b": null,
-      "balance_gap_pct": null,
-      "balance_rating": null,
-      "sample_size_flag": "small"
-    },
     "2": {
       "file_name": "#0717_01_Mius_Campaign",
       "blitz_title": "#0717_01 The Mius Front is Penetrated",

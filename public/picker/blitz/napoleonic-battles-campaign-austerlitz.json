@@ -3,7 +3,7 @@
   "game_json": "Napoleonic Battles - Campaign Austerlitz.json",
   "faction_a": "French",
   "faction_b": "Allied",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "!M15-#00_Started",
@@ -18,44 +18,18 @@
       "balance_rating": null,
       "sample_size_flag": "small"
     },
-    "33": {
-      "file_name": "#01H-HTH-Wertingen",
-      "blitz_title": "#01H. The Action at Wertingen (HTH)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/01h-the-action-at-wertingen-hth/b-15.htm?action=scenario&id=10836",
-      "rating": "4.8 (4)",
-      "games_played": 2,
-      "draws": 0,
-      "wins_a": 1,
-      "wins_b": 1,
-      "balance_gap_pct": 0.0,
-      "balance_rating": "balanced",
-      "sample_size_flag": "small"
-    },
-    "36": {
-      "file_name": "#02H-HTH-Gunzburg",
-      "blitz_title": "#02H. The Action at Gunzburg (HTH)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/02h-the-action-at-gunzburg-hth/b-15.htm?action=scenario&id=1029",
-      "rating": "6.64 (8)",
-      "games_played": 7,
-      "draws": 0,
-      "wins_a": 1,
-      "wins_b": 6,
-      "balance_gap_pct": 71.4,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
-    "38": {
-      "file_name": "#03A1-HTH-Haslach-Jungingen",
-      "blitz_title": "#03A1. Haslach-Jungingen (HTH)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/03a1-haslach-jungingen-hth/b-15.htm?action=scenario&id=1412",
-      "rating": "3.9 (2)",
-      "games_played": 2,
-      "draws": 0,
-      "wins_a": 2,
-      "wins_b": 0,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
+    "25": {
+      "file_name": "!M15-#22H-Cav-HTH-Austerlitz",
+      "blitz_title": "#22H. The Battle of Austerlitz (HTH)",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/22h-the-battle-of-austerlitz-hth/b-15.htm?action=scenario&id=1041",
+      "rating": "8.5 (4)",
+      "games_played": 15,
+      "draws": 1,
+      "wins_a": 6,
+      "wins_b": 8,
+      "balance_gap_pct": 14.3,
+      "balance_rating": "lean",
+      "sample_size_flag": "ok"
     },
     "40": {
       "file_name": "#03A2-HTH-Haslach-Jungingen",
@@ -70,21 +44,8 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
-    "41": {
-      "file_name": "#03H-HTH-Haslach-Jungingen",
-      "blitz_title": "#03H. Haslach-Jungingen (HTH)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/03h-haslach-jungingen-hth/b-15.htm?action=scenario&id=10837",
-      "rating": "5.25 (4)",
-      "games_played": 2,
-      "draws": 1,
-      "wins_a": 1,
-      "wins_b": 0,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
-    "43": {
-      "file_name": "#04A-Both-Memmingen",
+    "44": {
+      "file_name": "#04A-HTH-Memmingen",
       "blitz_title": "#04A. Encounter at Memmingen (HTH)",
       "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/04a-encounter-at-memmingen-hth/b-15.htm?action=scenario&id=1047",
       "rating": "6.7 (1)",
@@ -109,19 +70,6 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
-    "47": {
-      "file_name": "#05H-HTH-Elchingen",
-      "blitz_title": "#05H. The Battle of Elchingen (HTH)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/05h-the-battle-of-elchingen-hth/b-15.htm?action=scenario&id=10838",
-      "rating": "3.68 (4)",
-      "games_played": 2,
-      "draws": 0,
-      "wins_a": 0,
-      "wins_b": 2,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
     "49": {
       "file_name": "#06A-HTH-Ulm",
       "blitz_title": "#06A_1. The Battle of Ulm (HTH)",
@@ -133,19 +81,6 @@
       "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
-    "51": {
-      "file_name": "#06H-HTH-Ulm_Campaign",
-      "blitz_title": "#06H. Historical Ulm Campaign - HTH",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/06h-historical-ulm-campaign-hth/b-15.htm?action=scenario&id=10839",
-      "rating": "9.4 (1)",
-      "games_played": 1,
-      "draws": 1,
-      "wins_a": 0,
-      "wins_b": 0,
-      "balance_gap_pct": null,
-      "balance_rating": null,
       "sample_size_flag": "small"
     },
     "52": {
@@ -187,32 +122,6 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
-    "61": {
-      "file_name": "#08H1-HTH-Caldiero",
-      "blitz_title": "#08H1 First day of Caldiero historical",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/08h1-first-day-of-caldiero-historical/b-15.htm?action=scenario&id=14696",
-      "rating": "7.9 (2)",
-      "games_played": 1,
-      "draws": 1,
-      "wins_a": 0,
-      "wins_b": 0,
-      "balance_gap_pct": null,
-      "balance_rating": null,
-      "sample_size_flag": "small"
-    },
-    "63": {
-      "file_name": "#08H2-HTH-Caldiero",
-      "blitz_title": "#08H2. The Second Day at Caldiero - Historical (HTH)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/08h2-the-second-day-at-caldiero-historical-hth/b-15.htm?action=scenario&id=1299",
-      "rating": "9.4 (1)",
-      "games_played": 2,
-      "draws": 0,
-      "wins_a": 0,
-      "wins_b": 2,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
     "65": {
       "file_name": "#08H3-HTH-Caldiero",
       "blitz_title": "#08H3. The Full Battle of Caldiero - Historical (HTH)",
@@ -224,19 +133,6 @@
       "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
-    "67": {
-      "file_name": "#09H-HTH-Amstetten",
-      "blitz_title": "#09H. Rearguard Action at Amstetten (HTH)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/09h-rearguard-action-at-amstetten-hth/b-15.htm?action=scenario&id=10842",
-      "rating": "0 (0)",
-      "games_played": 0,
-      "draws": null,
-      "wins_a": null,
-      "wins_b": null,
-      "balance_gap_pct": null,
-      "balance_rating": null,
       "sample_size_flag": "small"
     },
     "70": {
@@ -304,45 +200,6 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
-    "95": {
-      "file_name": "#16H1-HTH-Bosenitz_Blaziowitz",
-      "blitz_title": "#16H1. Lannes vs. Bagration Part 1 (HTH)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/16h1-lannes-vs-bagration-part-1-hth/b-15.htm?action=scenario&id=14537",
-      "rating": "9.25 (2)",
-      "games_played": 1,
-      "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
-    "97": {
-      "file_name": "#16H2_HTH-Bosenitz_Blaziowitz",
-      "blitz_title": "#16H2 Lannes v Bagration Part 2",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/16h2-lannes-v-bagration-part-2/b-15.htm?action=scenario&id=14473",
-      "rating": "8.65 (2)",
-      "games_played": 1,
-      "draws": 1,
-      "wins_a": 0,
-      "wins_b": 0,
-      "balance_gap_pct": null,
-      "balance_rating": null,
-      "sample_size_flag": "small"
-    },
-    "113": {
-      "file_name": "#22H-Cav-HTH-Austerlitz",
-      "blitz_title": "#22H. The Battle of Austerlitz (HTH)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/22h-the-battle-of-austerlitz-hth/b-15.htm?action=scenario&id=1041",
-      "rating": "8.5 (4)",
-      "games_played": 15,
-      "draws": 1,
-      "wins_a": 6,
-      "wins_b": 8,
-      "balance_gap_pct": 14.3,
-      "balance_rating": "lean",
-      "sample_size_flag": "ok"
-    },
     "117": {
       "file_name": "#24A-HTH-Moravia",
       "blitz_title": "#24A. Campaign in Moravia (HTH)",
@@ -354,19 +211,6 @@
       "wins_b": 0,
       "balance_gap_pct": null,
       "balance_rating": null,
-      "sample_size_flag": "small"
-    },
-    "122": {
-      "file_name": "1805_OB",
-      "blitz_title": "1805-HTH\\1a\\a2-f2 Ulm Campaign",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-austerlitz/1805-hth1aa2-f2-ulm-campaign/b-15.htm?action=scenario&id=11080",
-      "rating": "8.73 (3)",
-      "games_played": 2,
-      "draws": 0,
-      "wins_a": 1,
-      "wins_b": 1,
-      "balance_gap_pct": 0.0,
-      "balance_rating": "balanced",
       "sample_size_flag": "small"
     }
   }

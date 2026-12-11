@@ -3,7 +3,7 @@
   "game_json": "Squad Battles - Winter War.json",
   "faction_a": "Finnish",
   "faction_b": "Russian",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "001.Getting Started",
@@ -95,6 +95,19 @@
       "balance_gap_pct": 66.7,
       "balance_rating": "imbalanced",
       "sample_size_flag": "ok"
+    },
+    "10": {
+      "file_name": "010.Tolvajarvi-B",
+      "blitz_title": "Hevossalmi-The Drive on the Center",
+      "blitz_url": "https://www.theblitz.club/scenarios/winter-war/hevossalmi-the-drive-on-the-center/b-15.htm?action=scenario&id=9204",
+      "rating": "0 (0)",
+      "games_played": 1,
+      "draws": 0,
+      "wins_a": 0,
+      "wins_b": 1,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
     },
     "11": {
       "file_name": "011.Uomaa",
@@ -236,6 +249,19 @@
       "wins_a": 4,
       "wins_b": 1,
       "balance_gap_pct": 60.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "27": {
+      "file_name": "027.Sisu",
+      "blitz_title": "Soumis,Satchel Charges and Sisu",
+      "blitz_url": "https://www.theblitz.club/scenarios/winter-war/soumis-satchel-charges-and-sisu/b-15.htm?action=scenario&id=9221",
+      "rating": "7 (1)",
+      "games_played": 3,
+      "draws": 1,
+      "wins_a": 0,
+      "wins_b": 2,
+      "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },

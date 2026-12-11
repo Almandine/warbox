@@ -3,7 +3,7 @@
   "game_json": "Modern Campaigns - Korea '85.json",
   "faction_a": "Allied",
   "faction_b": "North Korean",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "#00_Started",
@@ -31,19 +31,6 @@
       "balance_rating": "lean",
       "sample_size_flag": "small"
     },
-    "3": {
-      "file_name": "#0615_01_Campaign_1_VARIANT",
-      "blitz_title": "0615_01: The Frontier of Freedom (Chinese Intervention)",
-      "blitz_url": "https://www.theblitz.club/scenarios/mc-03-korea-85/0615-01-the-frontier-of-freedom-chinese-intervention/b-15.htm?action=scenario&id=6271",
-      "rating": "3.1 (1)",
-      "games_played": 2,
-      "draws": 0,
-      "wins_a": 0,
-      "wins_b": 2,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
     "4": {
       "file_name": "#0615_01_Campaign_Alt",
       "blitz_title": "0615_01: The Frontier of Freedom_Alt",
@@ -53,6 +40,19 @@
       "draws": 2,
       "wins_a": 0,
       "wins_b": 6,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "5": {
+      "file_name": "#0615_01_Campaign_Chinese",
+      "blitz_title": "0615_01: The Frontier of Freedom (Chinese Intervention)",
+      "blitz_url": "https://www.theblitz.club/scenarios/mc-03-korea-85/0615-01-the-frontier-of-freedom-chinese-intervention/b-15.htm?action=scenario&id=6271",
+      "rating": "3.1 (1)",
+      "games_played": 2,
+      "draws": 0,
+      "wins_a": 0,
+      "wins_b": 2,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

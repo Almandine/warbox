@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - Tunisia '43 Gold.json",
   "faction_a": "Allied",
   "faction_b": "Axis",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "#00_Started",
@@ -87,9 +87,9 @@
       "file_name": "#421206_01a_Jebel el Guessa",
       "blitz_title": "#421206_01a Clearing Jebel el Guessa [HTH]",
       "blitz_url": "https://www.theblitz.club/scenarios/pzc-20-tunisia-43/421206-01a-clearing-jebel-el-guessa-hth/b-15.htm?action=scenario&id=7234",
-      "rating": "8.38 (10)",
-      "games_played": 12,
-      "draws": 8,
+      "rating": "8.42 (11)",
+      "games_played": 13,
+      "draws": 9,
       "wins_a": 1,
       "wins_b": 3,
       "balance_gap_pct": 50.0,
@@ -432,19 +432,6 @@
       "wins_b": null,
       "balance_gap_pct": null,
       "balance_rating": null,
-      "sample_size_flag": "small"
-    },
-    "34": {
-      "file_name": "#430422_01_End_in_Africa_VARIANT_1 Operation Vulcan",
-      "blitz_title": "#430422_01_VARIANT 1_End_in_Africa (Operation Vulcan)",
-      "blitz_url": "https://www.theblitz.club/scenarios/pzc-20-tunisia-43/430422-01-variant-1-end-in-africa-operation-vulcan/b-15.htm?action=scenario&id=15058",
-      "rating": "7.95 (2)",
-      "games_played": 1,
-      "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
     "35": {

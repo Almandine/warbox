@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - France '40 Gold.json",
   "faction_a": "Allied",
   "faction_b": "Axis",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "#00_Started",
@@ -29,19 +29,6 @@
       "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
-    "3": {
-      "file_name": "#0510_01B_Campaign_WDS",
-      "blitz_title": "0510_01B1: Fall Gelb",
-      "blitz_url": "https://www.theblitz.club/scenarios/pzc-12-france-40/0510-01b1-fall-gelb/b-15.htm?action=scenario&id=13560",
-      "rating": "0 (0)",
-      "games_played": 0,
-      "draws": null,
-      "wins_a": null,
-      "wins_b": null,
-      "balance_gap_pct": null,
-      "balance_rating": null,
       "sample_size_flag": "small"
     },
     "6": {
@@ -315,19 +302,6 @@
       "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
-    "29": {
-      "file_name": "#0510_10A_Netherlands_WDS",
-      "blitz_title": "0510_10A WDS: The Five Days War",
-      "blitz_url": "https://www.theblitz.club/scenarios/pzc-12-france-40/0510-10a-wds-the-five-days-war/b-15.htm?action=scenario&id=15138",
-      "rating": "9.7 (1)",
-      "games_played": 1,
-      "draws": 1,
-      "wins_a": 0,
-      "wins_b": 0,
-      "balance_gap_pct": null,
-      "balance_rating": null,
       "sample_size_flag": "small"
     },
     "30": {
@@ -967,32 +941,6 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
-    "83": {
-      "file_name": "#0523_01A_Dunkerque_Pocket_WDS",
-      "blitz_title": "0523_01A1: The Miracle of Dunkirk",
-      "blitz_url": "https://www.theblitz.club/scenarios/pzc-12-france-40/0523-01a1-the-miracle-of-dunkirk/b-15.htm?action=scenario&id=13586",
-      "rating": "0 (0)",
-      "games_played": 0,
-      "draws": null,
-      "wins_a": null,
-      "wins_b": null,
-      "balance_gap_pct": null,
-      "balance_rating": null,
-      "sample_size_flag": "small"
-    },
-    "84": {
-      "file_name": "#0523_01B_Dunkerque_Pocket_WDS",
-      "blitz_title": "0523_01B1: The Miracle of Dunkirk",
-      "blitz_url": "https://www.theblitz.club/scenarios/pzc-12-france-40/0523-01b1-the-miracle-of-dunkirk/b-15.htm?action=scenario&id=13588",
-      "rating": "9.1 (1)",
-      "games_played": 1,
-      "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
     "87": {
       "file_name": "#0523_02_Lys_WDS",
       "blitz_title": "0523_02: The Trial of the Belgian Army",
@@ -1062,19 +1010,6 @@
       "file_name": "#0524_03B_Courtrai_WDS",
       "blitz_title": "0524_03B: Defeat on the Lys",
       "blitz_url": "https://www.theblitz.club/scenarios/pzc-12-france-40/0524-03b-defeat-on-the-lys/b-15.htm?action=scenario&id=13593",
-      "rating": "0 (0)",
-      "games_played": 0,
-      "draws": null,
-      "wins_a": null,
-      "wins_b": null,
-      "balance_gap_pct": null,
-      "balance_rating": null,
-      "sample_size_flag": "small"
-    },
-    "96": {
-      "file_name": "#0527_01_Abbeville",
-      "blitz_title": "0527_01: 1st Armoured Division Attacks (Prucha)",
-      "blitz_url": "https://www.theblitz.club/scenarios/pzc-12-france-40/0527-01-1st-armoured-division-attacks-prucha/b-15.htm?action=scenario&id=13068",
       "rating": "0 (0)",
       "games_played": 0,
       "draws": null,
@@ -1164,13 +1099,13 @@
     },
     "103": {
       "file_name": "#0528_01_Abbeville_2ndDay",
-      "blitz_title": "0528_01: Panzerpanik",
-      "blitz_url": "https://www.theblitz.club/scenarios/pzc-12-france-40/0528-01-panzerpanik/b-15.htm?action=scenario&id=13069",
-      "rating": "9.4 (2)",
-      "games_played": 1,
-      "draws": 1,
-      "wins_a": 0,
-      "wins_b": 0,
+      "blitz_title": "0528_01: The Battle of Abbeville, the Second day",
+      "blitz_url": "https://www.theblitz.club/scenarios/pzc-12-france-40/0528-01-the-battle-of-abbeville-the-second-day/b-15.htm?action=scenario&id=6514",
+      "rating": "0 (0)",
+      "games_played": 0,
+      "draws": null,
+      "wins_a": null,
+      "wins_b": null,
       "balance_gap_pct": null,
       "balance_rating": null,
       "sample_size_flag": "small"
@@ -1190,13 +1125,13 @@
     },
     "105": {
       "file_name": "#0528_01_Abbeville_WDS",
-      "blitz_title": "0528_01: The Battle of Abbeville, the Second day",
-      "blitz_url": "https://www.theblitz.club/scenarios/pzc-12-france-40/0528-01-the-battle-of-abbeville-the-second-day/b-15.htm?action=scenario&id=6514",
-      "rating": "0 (0)",
-      "games_played": 0,
-      "draws": null,
-      "wins_a": null,
-      "wins_b": null,
+      "blitz_title": "0528_01: Panzerpanik",
+      "blitz_url": "https://www.theblitz.club/scenarios/pzc-12-france-40/0528-01-panzerpanik/b-15.htm?action=scenario&id=13069",
+      "rating": "9.4 (2)",
+      "games_played": 1,
+      "draws": 1,
+      "wins_a": 0,
+      "wins_b": 0,
       "balance_gap_pct": null,
       "balance_rating": null,
       "sample_size_flag": "small"

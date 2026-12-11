@@ -3,7 +3,7 @@
   "game_json": "First World War Campaigns - France '14.json",
   "faction_a": "Allied Powers",
   "faction_b": "Central Powers",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "#00_Started",
@@ -22,13 +22,13 @@
       "file_name": "#1914_0804_01s_Liege",
       "blitz_title": "1914_0804_01s: The Assault on Liege",
       "blitz_url": "https://www.theblitz.club/scenarios/fwwc-01-france-14/1914-0804-01s-the-assault-on-liege/b-15.htm?action=scenario&id=6764",
-      "rating": "8.11 (25)",
-      "games_played": 24,
+      "rating": "8.18 (26)",
+      "games_played": 25,
       "draws": 1,
       "wins_a": 14,
-      "wins_b": 9,
-      "balance_gap_pct": 21.7,
-      "balance_rating": "imbalanced",
+      "wins_b": 10,
+      "balance_gap_pct": 16.7,
+      "balance_rating": "lean",
       "sample_size_flag": "ok"
     },
     "3": {

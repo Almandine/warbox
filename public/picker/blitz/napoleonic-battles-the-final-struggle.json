@@ -3,6 +3,59 @@
   "game_json": "Napoleonic Battles - The Final Struggle.json",
   "faction_a": "French",
   "faction_b": "Allied",
-  "fetched": "2026-08-24",
-  "scenarios": {}
+  "fetched": "2026-12-11",
+  "scenarios": {
+    "1": {
+      "file_name": "000.Started",
+      "blitz_title": "000 Getting Started",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-waterloo/000-getting-started/b-15.htm?action=scenario&id=805",
+      "rating": "9.4 (2)",
+      "games_played": 5,
+      "draws": 3,
+      "wins_a": 1,
+      "wins_b": 1,
+      "balance_gap_pct": 0.0,
+      "balance_rating": "balanced",
+      "sample_size_flag": "small"
+    },
+    "2": {
+      "file_name": "001.The_Ridge_v1",
+      "blitz_title": "032 The Ridge- D'Erlons Attack Phase 1",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-waterloo/032-the-ridge-d-erlons-attack-phase-1/b-15.htm?action=scenario&id=804",
+      "rating": "8.28 (14)",
+      "games_played": 12,
+      "draws": 1,
+      "wins_a": 3,
+      "wins_b": 2,
+      "balance_gap_pct": 20.0,
+      "balance_rating": "lean",
+      "sample_size_flag": "ok"
+    },
+    "3": {
+      "file_name": "002.The_Ridge_v2",
+      "blitz_title": "033 The Ridge - D'Erlon's Attack - Phase 2",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-waterloo/033-the-ridge-d-erlon-s-attack-phase-2/b-15.htm?action=scenario&id=1086",
+      "rating": "7.63 (3)",
+      "games_played": 3,
+      "draws": 1,
+      "wins_a": 0,
+      "wins_b": 2,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "4": {
+      "file_name": "003.The_Ridge_v3",
+      "blitz_title": "034 The Ridge - D'Erlon's Attack - Phase 2, alt",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-waterloo/034-the-ridge-d-erlon-s-attack-phase-2-alt/b-15.htm?action=scenario&id=818",
+      "rating": "7.93 (4)",
+      "games_played": 3,
+      "draws": 0,
+      "wins_a": 1,
+      "wins_b": 2,
+      "balance_gap_pct": 33.3,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    }
+  }
 }

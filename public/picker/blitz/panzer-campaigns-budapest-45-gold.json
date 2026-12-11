@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - Budapest '45 Gold.json",
   "faction_a": "Soviet",
   "faction_b": "Axis",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "#00_ Started",
@@ -282,14 +282,14 @@
       "file_name": "#441231_02a_Konrad_I_Alt",
       "blitz_title": "441231_02a: Konrad I - The Reich Strikes Back - [HTH]_Alt",
       "blitz_url": "https://www.theblitz.club/scenarios/pzc-17-budapest-45/441231-02a-konrad-i-the-reich-strikes-back-hth-alt/b-15.htm?action=scenario&id=7052",
-      "rating": "6.99 (11)",
-      "games_played": 9,
-      "draws": 2,
+      "rating": "7.07 (13)",
+      "games_played": 10,
+      "draws": 3,
       "wins_a": 4,
       "wins_b": 3,
       "balance_gap_pct": 14.3,
       "balance_rating": "lean",
-      "sample_size_flag": "small"
+      "sample_size_flag": "ok"
     },
     "25": {
       "file_name": "#441231_03_Konrad_I_Alt_1",

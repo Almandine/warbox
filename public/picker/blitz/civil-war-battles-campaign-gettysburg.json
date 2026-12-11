@@ -3,7 +3,7 @@
   "game_json": "Civil War Battles - Campaign Gettysburg.json",
   "faction_a": "Union",
   "faction_b": "Confederate",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "23": {
       "file_name": "!historical 1.1 gettysburg - july 1, 1863",
@@ -174,19 +174,6 @@
       "balance_rating": null,
       "sample_size_flag": "small"
     },
-    "54": {
-      "file_name": "007. the battle of gettysburg, july 1, 1863 (var. 1)",
-      "blitz_title": "007. The Battle of Gettysburg, July 1 1863 (var. 1)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-gettysburg/007-the-battle-of-gettysburg-july-1-1863-var-1/b-15.htm?action=scenario&id=1530",
-      "rating": "8.23 (4)",
-      "games_played": 4,
-      "draws": 0,
-      "wins_a": 1,
-      "wins_b": 3,
-      "balance_gap_pct": 50.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
     "244": {
       "file_name": "102. skirmish near gettysburg (var. 5)",
       "blitz_title": "102. Skirmish near Gettysburg (var. 5)",
@@ -196,19 +183,6 @@
       "draws": 0,
       "wins_a": 3,
       "wins_b": 0,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
-    "245": {
-      "file_name": "102. Skirmish near Gettysburg (var. 5)_W",
-      "blitz_title": "102. Skirmish Near Gettysburg (var. 6)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-gettysburg/102-skirmish-near-gettysburg-var-6/b-15.htm?action=scenario&id=797",
-      "rating": "0 (0)",
-      "games_played": 1,
-      "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -252,32 +226,6 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
-    "390": {
-      "file_name": "175. go deep and roll 'em up i (var. 5)",
-      "blitz_title": "175 Go deep and roll'em up l (var.5)",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-gettysburg/175-go-deep-and-roll-em-up-l-var5/b-15.htm?action=scenario&id=788",
-      "rating": "8.5 (1)",
-      "games_played": 1,
-      "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
-    "428": {
-      "file_name": "194. crush the union left! iii (var. 40)",
-      "blitz_title": "194. Crush the Union Left",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-gettysburg/194-crush-the-union-left/b-15.htm?action=scenario&id=773",
-      "rating": "9.1 (1)",
-      "games_played": 3,
-      "draws": 0,
-      "wins_a": 1,
-      "wins_b": 2,
-      "balance_gap_pct": 33.3,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
     "614": {
       "file_name": "287. the whole army moves north (var. 17)",
       "blitz_title": "287. The whole army moves north (var. 17)",
@@ -288,19 +236,6 @@
       "wins_a": 0,
       "wins_b": 1,
       "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
-    },
-    "616": {
-      "file_name": "288. probing westward (var. 13)",
-      "blitz_title": "288 Probing westward var.13",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-gettysburg/288-probing-westward-var13/b-15.htm?action=scenario&id=783",
-      "rating": "6.73 (4)",
-      "games_played": 7,
-      "draws": 0,
-      "wins_a": 5,
-      "wins_b": 2,
-      "balance_gap_pct": 42.9,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
@@ -329,19 +264,6 @@
       "balance_gap_pct": 14.3,
       "balance_rating": "lean",
       "sample_size_flag": "ok"
-    },
-    "628": {
-      "file_name": "294. collision in maryland (var. 2)",
-      "blitz_title": "294. Collision in Maryland",
-      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-gettysburg/294-collision-in-maryland/b-15.htm?action=scenario&id=13653",
-      "rating": "8.4 (3)",
-      "games_played": 3,
-      "draws": 0,
-      "wins_a": 0,
-      "wins_b": 3,
-      "balance_gap_pct": 100.0,
-      "balance_rating": "imbalanced",
-      "sample_size_flag": "small"
     }
   }
 }

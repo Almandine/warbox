@@ -3,7 +3,7 @@
   "game_json": "Squad Battles - Tour of Duty.json",
   "faction_a": "American",
   "faction_b": "Viet-Cong / North Vietnamese",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "#Started",
@@ -122,6 +122,32 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "ok"
     },
+    "11": {
+      "file_name": "Hill 724-1",
+      "blitz_title": "The Attack on Hill 724- Part 1",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/the-attack-on-hill-724-part-1/b-15.htm?action=scenario&id=8596",
+      "rating": "8.29 (11)",
+      "games_played": 16,
+      "draws": 5,
+      "wins_a": 5,
+      "wins_b": 6,
+      "balance_gap_pct": 9.1,
+      "balance_rating": "balanced",
+      "sample_size_flag": "ok"
+    },
+    "12": {
+      "file_name": "Hill 724-2",
+      "blitz_title": "The Attack on Hill 724- Part 2",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/the-attack-on-hill-724-part-2/b-15.htm?action=scenario&id=8597",
+      "rating": "8.22 (6)",
+      "games_played": 10,
+      "draws": 5,
+      "wins_a": 3,
+      "wins_b": 2,
+      "balance_gap_pct": 20.0,
+      "balance_rating": "lean",
+      "sample_size_flag": "ok"
+    },
     "13": {
       "file_name": "Hill 830",
       "blitz_title": "The Attack on Hill 830",
@@ -134,6 +160,32 @@
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
+    },
+    "14": {
+      "file_name": "Hoa Hoi-1",
+      "blitz_title": "The Battle of Hoa Hoi- Part 1",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/the-battle-of-hoa-hoi-part-1/b-15.htm?action=scenario&id=8599",
+      "rating": "8.1 (14)",
+      "games_played": 17,
+      "draws": 7,
+      "wins_a": 2,
+      "wins_b": 8,
+      "balance_gap_pct": 60.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "ok"
+    },
+    "15": {
+      "file_name": "Hoa Hoi-2",
+      "blitz_title": "The Battle of Hoa Hoi- Part 2",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/the-battle-of-hoa-hoi-part-2/b-15.htm?action=scenario&id=8600",
+      "rating": "7.73 (9)",
+      "games_played": 12,
+      "draws": 2,
+      "wins_a": 1,
+      "wins_b": 9,
+      "balance_gap_pct": 80.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "ok"
     },
     "16": {
       "file_name": "Kim Son",
@@ -226,6 +278,32 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "ok"
     },
+    "24": {
+      "file_name": "My Loc-1",
+      "blitz_title": "Clash at My Loc- Part 1",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/clash-at-my-loc-part-1/b-15.htm?action=scenario&id=8609",
+      "rating": "7.63 (3)",
+      "games_played": 7,
+      "draws": 0,
+      "wins_a": 3,
+      "wins_b": 4,
+      "balance_gap_pct": 14.3,
+      "balance_rating": "lean",
+      "sample_size_flag": "small"
+    },
+    "25": {
+      "file_name": "My Loc-2",
+      "blitz_title": "Clash at My Loc- Part 2",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/clash-at-my-loc-part-2/b-15.htm?action=scenario&id=8610",
+      "rating": "7.23 (3)",
+      "games_played": 5,
+      "draws": 1,
+      "wins_a": 4,
+      "wins_b": 0,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
     "26": {
       "file_name": "Nui Ba Den",
       "blitz_title": "The Battle for Nui Ba Den",
@@ -265,6 +343,32 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
+    "29": {
+      "file_name": "Rach Ba Rai-1",
+      "blitz_title": "The Battle at Rach Ba Rai- Part 1",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/the-battle-at-rach-ba-rai-part-1/b-15.htm?action=scenario&id=8614",
+      "rating": "3.5 (3)",
+      "games_played": 5,
+      "draws": 0,
+      "wins_a": 1,
+      "wins_b": 4,
+      "balance_gap_pct": 60.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "30": {
+      "file_name": "Rach Ba Rai-2",
+      "blitz_title": "The Battle at Rach Ba Rai- Part 2",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/the-battle-at-rach-ba-rai-part-2/b-15.htm?action=scenario&id=8615",
+      "rating": "6.43 (4)",
+      "games_played": 7,
+      "draws": 1,
+      "wins_a": 6,
+      "wins_b": 0,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
     "31": {
       "file_name": "Recon Zone Alpha",
       "blitz_title": "Attack on Recon Zone Alpha",
@@ -291,6 +395,19 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
+    "33": {
+      "file_name": "Tan Son Nhut-1",
+      "blitz_title": "The Battle for Tan Son Nhut- Part 1",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/the-battle-for-tan-son-nhut-part-1/b-15.htm?action=scenario&id=8618",
+      "rating": "6.07 (6)",
+      "games_played": 7,
+      "draws": 2,
+      "wins_a": 0,
+      "wins_b": 5,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
     "36": {
       "file_name": "Thanh Son",
       "blitz_title": "The Battle at Thanh Son",
@@ -303,6 +420,45 @@
       "balance_gap_pct": 71.4,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
+    },
+    "37": {
+      "file_name": "Thon Que Chu-1",
+      "blitz_title": "The Battle for Thon Que Chu- Part 1",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/the-battle-for-thon-que-chu-part-1/b-15.htm?action=scenario&id=8622",
+      "rating": "9.1 (1)",
+      "games_played": 4,
+      "draws": 1,
+      "wins_a": 1,
+      "wins_b": 2,
+      "balance_gap_pct": 33.3,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "38": {
+      "file_name": "Thon Que Chu-2",
+      "blitz_title": "The Battle for Thon Que Chu- Part 2",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/the-battle-for-thon-que-chu-part-2/b-15.htm?action=scenario&id=8623",
+      "rating": "9.3 (3)",
+      "games_played": 3,
+      "draws": 2,
+      "wins_a": 0,
+      "wins_b": 1,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "39": {
+      "file_name": "Trung Luong-1",
+      "blitz_title": "The Battle at Trung Luong-Part 1",
+      "blitz_url": "https://www.theblitz.club/scenarios/tour-of-duty/the-battle-at-trung-luong-part-1/b-15.htm?action=scenario&id=8624",
+      "rating": "6.73 (13)",
+      "games_played": 16,
+      "draws": 5,
+      "wins_a": 3,
+      "wins_b": 8,
+      "balance_gap_pct": 45.5,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "ok"
     },
     "45": {
       "file_name": "West Saigon",

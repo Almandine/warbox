@@ -3,7 +3,7 @@
   "game_json": "Panzer Battles - Panzer Battles Demo.json",
   "faction_a": "Allied",
   "faction_b": "Axis",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "#01_Getting_Started",
@@ -96,8 +96,8 @@
       "balance_rating": null,
       "sample_size_flag": "small"
     },
-    "13": {
-      "file_name": "#410924_01v_Perekop_Strongpoint_Chaban",
+    "12": {
+      "file_name": "#410924_01_Perekop_Strongpoint_Chaban",
       "blitz_title": "410924_01v \"Perekop-Strongpoint Chaban\"",
       "blitz_url": "https://www.theblitz.club/scenarios/pzb-demo/410924-01v-perekop-strongpoint-chaban/b-15.htm?action=scenario&id=13095",
       "rating": "4.4 (1)",

@@ -3,7 +3,7 @@
   "game_json": "Squad Battles - Modern War.json",
   "faction_a": "US",
   "faction_b": "Iraqi/Insurgent (incl. Taliban)",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "2": {
       "file_name": "001.Al Kut",
@@ -28,6 +28,19 @@
       "wins_a": 4,
       "wins_b": 1,
       "balance_gap_pct": 60.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "4": {
+      "file_name": "003.Tigris",
+      "blitz_title": "Onwards and Forwards",
+      "blitz_url": "https://www.theblitz.club/scenarios/modern-war/onwards-and-forwards/b-15.htm?action=scenario&id=9610",
+      "rating": "7.6 (1)",
+      "games_played": 7,
+      "draws": 0,
+      "wins_a": 6,
+      "wins_b": 1,
+      "balance_gap_pct": 71.4,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },

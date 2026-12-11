@@ -3,7 +3,7 @@
   "game_json": "Musket & Pike - War of the Austrian Succession.json",
   "faction_a": "Pragmatic Alliance",
   "faction_b": "Anti-Pragmatic",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "2": {
       "file_name": "001.Mollwitz_a",
@@ -1023,13 +1023,13 @@
       "file_name": "079.Lauffeld_a",
       "blitz_title": "079 The Battle of Lauffeld",
       "blitz_url": "https://www.theblitz.club/scenarios/wds-war-of-the-austrian-succession/079-the-battle-of-lauffeld/b-15.htm?action=scenario&id=14980",
-      "rating": "0 (0)",
-      "games_played": 0,
-      "draws": null,
-      "wins_a": null,
-      "wins_b": null,
-      "balance_gap_pct": null,
-      "balance_rating": null,
+      "rating": "8.05 (2)",
+      "games_played": 1,
+      "draws": 0,
+      "wins_a": 1,
+      "wins_b": 0,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
     "81": {

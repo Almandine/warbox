@@ -3,7 +3,7 @@
   "game_json": "Squad Battles - Advance of the Reich.json",
   "faction_a": "Axis",
   "faction_b": "Russian",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "000000-Started",
@@ -198,6 +198,19 @@
       "wins_b": 12,
       "balance_gap_pct": 50.0,
       "balance_rating": "imbalanced",
+      "sample_size_flag": "ok"
+    },
+    "19": {
+      "file_name": "420915-Railway Station",
+      "blitz_title": "The Battle for Stalingrad Station #1",
+      "blitz_url": "https://www.theblitz.club/scenarios/advance-of-the-reich/the-battle-for-stalingrad-station-1/b-15.htm?action=scenario&id=8969",
+      "rating": "6.42 (22)",
+      "games_played": 27,
+      "draws": 3,
+      "wins_a": 12,
+      "wins_b": 12,
+      "balance_gap_pct": 0.0,
+      "balance_rating": "balanced",
       "sample_size_flag": "ok"
     },
     "21": {
@@ -704,6 +717,19 @@
       "wins_a": 1,
       "wins_b": 2,
       "balance_gap_pct": 33.3,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "109": {
+      "file_name": "Cust_State Farm 79#2",
+      "blitz_title": "State Farm#2 Northern Thrust",
+      "blitz_url": "https://www.theblitz.club/scenarios/advance-of-the-reich/state-farm2-northern-thrust/b-15.htm?action=scenario&id=9046",
+      "rating": "7.9 (1)",
+      "games_played": 4,
+      "draws": 0,
+      "wins_a": 4,
+      "wins_b": 0,
+      "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },

@@ -1,0 +1,61 @@
+{
+  "source": "theblitz.club",
+  "game_json": "Civil War Battles - Campaign Corinth.json",
+  "faction_a": "Union",
+  "faction_b": "Confederate",
+  "fetched": "2026-12-11",
+  "scenarios": {
+    "7": {
+      "file_name": "00bhist_Britton's Lane",
+      "blitz_title": "00b. Armstrong's Raid: Britton's Lane, Sept. 1, 1862",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-corinth/00b-armstrong-s-raid-britton-s-lane-sept-1-1862/b-15.htm?action=scenario&id=578",
+      "rating": "6.62 (14)",
+      "games_played": 11,
+      "draws": 4,
+      "wins_a": 1,
+      "wins_b": 6,
+      "balance_gap_pct": 71.4,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "ok"
+    },
+    "8": {
+      "file_name": "00bhist_Britton's Lane_W",
+      "blitz_title": "00b. Armstrong's Raid: Britton's Lane, Sept. 1, 1862",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-corinth/00b-armstrong-s-raid-britton-s-lane-sept-1-1862/b-15.htm?action=scenario&id=579",
+      "rating": "7.6 (1)",
+      "games_played": 1,
+      "draws": 0,
+      "wins_a": 1,
+      "wins_b": 0,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "55": {
+      "file_name": "cf_c12u4",
+      "blitz_title": "The Battle of Purdy, November 10, 1862",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-corinth/the-battle-of-purdy-november-10-1862/b-15.htm?action=scenario&id=601",
+      "rating": "5 (1)",
+      "games_played": 1,
+      "draws": 0,
+      "wins_a": 0,
+      "wins_b": 1,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "73": {
+      "file_name": "cf_c3u1",
+      "blitz_title": "Battle of Grand Junction, Nov. 13, 1862",
+      "blitz_url": "https://www.theblitz.club/scenarios/wds-campaign-corinth/battle-of-grand-junction-nov-13-1862/b-15.htm?action=scenario&id=603",
+      "rating": "8.68 (4)",
+      "games_played": 3,
+      "draws": 0,
+      "wins_a": 1,
+      "wins_b": 2,
+      "balance_gap_pct": 33.3,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    }
+  }
+}

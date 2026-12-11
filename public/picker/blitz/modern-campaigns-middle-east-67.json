@@ -3,7 +3,7 @@
   "game_json": "Modern Campaigns - Middle East '67.json",
   "faction_a": "Israeli",
   "faction_b": "Arab",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "#00_73_Started",
@@ -135,6 +135,19 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
+    "30": {
+      "file_name": "#67_05_Tal_Div_Div_ALT",
+      "blitz_title": "'67_05: Gaza and Beyond: (Improved Arab Quality)",
+      "blitz_url": "https://www.theblitz.club/scenarios/mc-01-middle-east-67/67-05-gaza-and-beyond-improved-arab-quality/b-15.htm?action=scenario&id=6031",
+      "rating": "5.87 (7)",
+      "games_played": 10,
+      "draws": 2,
+      "wins_a": 4,
+      "wins_b": 4,
+      "balance_gap_pct": 0.0,
+      "balance_rating": "balanced",
+      "sample_size_flag": "ok"
+    },
     "32": {
       "file_name": "#67_05_Tal_Division",
       "blitz_title": "'67_05: Gaza and Beyond",
@@ -145,6 +158,19 @@
       "wins_a": 6,
       "wins_b": 1,
       "balance_gap_pct": 71.4,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "34": {
+      "file_name": "#67_06_Yoffe_Div_ALT",
+      "blitz_title": "'67_06: Crossing Wadi Haradin: (Improved Arab Quality)",
+      "blitz_url": "https://www.theblitz.club/scenarios/mc-01-middle-east-67/67-06-crossing-wadi-haradin-improved-arab-quality/b-15.htm?action=scenario&id=6033",
+      "rating": "0 (0)",
+      "games_played": 2,
+      "draws": 0,
+      "wins_a": 0,
+      "wins_b": 2,
+      "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
@@ -159,6 +185,19 @@
       "wins_b": null,
       "balance_gap_pct": null,
       "balance_rating": null,
+      "sample_size_flag": "small"
+    },
+    "38": {
+      "file_name": "#67_07_Sharon_Div_ALT",
+      "blitz_title": "'67_07: A Plan Comes Together: (Improved Arab Quality)",
+      "blitz_url": "https://www.theblitz.club/scenarios/mc-01-middle-east-67/67-07-a-plan-comes-together-improved-arab-quality/b-15.htm?action=scenario&id=6053",
+      "rating": "9.4 (1)",
+      "games_played": 1,
+      "draws": 0,
+      "wins_a": 0,
+      "wins_b": 1,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
     "40": {
@@ -182,6 +221,19 @@
       "games_played": 1,
       "draws": 0,
       "wins_a": 1,
+      "wins_b": 0,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
+    },
+    "48": {
+      "file_name": "#67_11_Gifgafa",
+      "blitz_title": "'67_11: Clash of Armour (PBEM",
+      "blitz_url": "https://www.theblitz.club/scenarios/mc-01-middle-east-67/67-11-clash-of-armour-pbem/b-15.htm?action=scenario&id=6048",
+      "rating": "4.05 (2)",
+      "games_played": 3,
+      "draws": 0,
+      "wins_a": 3,
       "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
@@ -434,6 +486,19 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
+    "94": {
+      "file_name": "#h04_1_Campaign",
+      "blitz_title": "'04_01: Jihad!",
+      "blitz_url": "https://www.theblitz.club/scenarios/mc-01-middle-east-67/04-01-jihad/b-15.htm?action=scenario&id=6068",
+      "rating": "8.53 (7)",
+      "games_played": 8,
+      "draws": 0,
+      "wins_a": 4,
+      "wins_b": 4,
+      "balance_gap_pct": 0.0,
+      "balance_rating": "balanced",
+      "sample_size_flag": "small"
+    },
     "95": {
       "file_name": "#h04_1a_Campaign",
       "blitz_title": "'04_01a: Jihad (Iraqi and US involvement)",
@@ -451,9 +516,9 @@
       "file_name": "#h04_2_Khan Arnaba",
       "blitz_title": "'04_2: Arch Rivals",
       "blitz_url": "https://www.theblitz.club/scenarios/mc-01-middle-east-67/04-2-arch-rivals/b-15.htm?action=scenario&id=13554",
-      "rating": "0 (0)",
-      "games_played": 1,
-      "draws": 0,
+      "rating": "8.8 (1)",
+      "games_played": 2,
+      "draws": 1,
       "wins_a": 1,
       "wins_b": 0,
       "balance_gap_pct": 100.0,

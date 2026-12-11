@@ -3,7 +3,7 @@
   "game_json": "Squad Battles - Eagles Strike.json",
   "faction_a": "American",
   "faction_b": "German",
-  "fetched": "2026-10-20",
+  "fetched": "2026-12-11",
   "scenarios": {
     "1": {
       "file_name": "001.Getting Started",
@@ -447,6 +447,19 @@
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
     },
+    "61": {
+      "file_name": "061.Cust_ASL24- The Mad Minute",
+      "blitz_title": "ASL24-The Mad Minute",
+      "blitz_url": "https://www.theblitz.club/scenarios/eagles-strike/asl24-the-mad-minute/b-15.htm?action=scenario&id=9462",
+      "rating": "8.59 (8)",
+      "games_played": 17,
+      "draws": 1,
+      "wins_a": 11,
+      "wins_b": 5,
+      "balance_gap_pct": 37.5,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "ok"
+    },
     "62": {
       "file_name": "062.Cust_ASL307- Point D'Appui",
       "blitz_title": "ASL307- Point D'Appui",
@@ -602,6 +615,19 @@
       "balance_gap_pct": 33.3,
       "balance_rating": "imbalanced",
       "sample_size_flag": "ok"
+    },
+    "75": {
+      "file_name": "075.Cust_ASLV-ES#13",
+      "blitz_title": "Let's Go",
+      "blitz_url": "https://www.theblitz.club/scenarios/eagles-strike/let-s-go/b-15.htm?action=scenario&id=8813",
+      "rating": "8.95 (4)",
+      "games_played": 7,
+      "draws": 4,
+      "wins_a": 0,
+      "wins_b": 3,
+      "balance_gap_pct": 100.0,
+      "balance_rating": "imbalanced",
+      "sample_size_flag": "small"
     },
     "77": {
       "file_name": "077.Cust_ASLV-ES#15",
