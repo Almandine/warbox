@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-11",
   "games": [
     {
       "id": "Civil War Battles - Campaign Antietam",
@@ -130,12 +130,28 @@
       "cover": "civil-war-battles-forgotten-campaigns.png"
     },
     {
+      "id": "First World War Campaigns - East Prussia '14",
+      "series": "First World War Campaigns",
+      "title": "East Prussia '14",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "first-world-war-campaigns-east-prussia-14.png"
+    },
+    {
       "id": "First World War Campaigns - France '14",
       "series": "First World War Campaigns",
       "title": "France '14",
       "is_demo": false,
       "is_mod": false,
       "cover": "first-world-war-campaigns-france-14.png"
+    },
+    {
+      "id": "First World War Campaigns - Serbia '14",
+      "series": "First World War Campaigns",
+      "title": "Serbia '14",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "first-world-war-campaigns-serbia-14.png"
     },
     {
       "id": "Modern Air Power - Modern Air Power Demo",
@@ -146,12 +162,36 @@
       "cover": "modern-air-power-modern-air-power-demo.png"
     },
     {
+      "id": "Modern Air Power - War Over The Mideast",
+      "series": "Modern Air Power",
+      "title": "War Over The Mideast",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "modern-air-power-war-over-the-mideast.png"
+    },
+    {
+      "id": "Modern Air Power - War Over Vietnam",
+      "series": "Modern Air Power",
+      "title": "War Over Vietnam",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "modern-air-power-war-over-vietnam.png"
+    },
+    {
       "id": "Modern Campaigns - Danube Front '85",
       "series": "Modern Campaigns",
       "title": "Danube Front '85",
       "is_demo": false,
       "is_mod": false,
       "cover": "modern-campaigns-danube-front-85.png"
+    },
+    {
+      "id": "Modern Campaigns - Fulda Gap '85",
+      "series": "Modern Campaigns",
+      "title": "Fulda Gap '85",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "modern-campaigns-fulda-gap-85.png"
     },
     {
       "id": "Modern Campaigns - Korea '85",
@@ -168,6 +208,14 @@
       "is_demo": false,
       "is_mod": false,
       "cover": "modern-campaigns-middle-east-67.png"
+    },
+    {
+      "id": "Modern Campaigns - North German Plain '85",
+      "series": "Modern Campaigns",
+      "title": "North German Plain '85",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "modern-campaigns-north-german-plain-85.png"
     },
     {
       "id": "Modern Campaigns - Quang Tri '72",
@@ -202,6 +250,14 @@
       "cover": "musket-and-pike-renaissance.png"
     },
     {
+      "id": "Musket & Pike - Seven Years War",
+      "series": "Musket & Pike",
+      "title": "Seven Years War",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "musket-and-pike-seven-years-war.png"
+    },
+    {
       "id": "Musket & Pike - Thirty Years War",
       "series": "Musket & Pike",
       "title": "Thirty Years War",
@@ -226,12 +282,108 @@
       "cover": "musket-and-pike-war-of-the-austrian-succession.png"
     },
     {
+      "id": "Napoleonic Battles - Bonaparte's Peninsular War",
+      "series": "Napoleonic Battles",
+      "title": "Bonaparte's Peninsular War",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-bonapartes-peninsular-war.png"
+    },
+    {
+      "id": "Napoleonic Battles - Campaign 1814",
+      "series": "Napoleonic Battles",
+      "title": "Campaign 1814",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-campaign-1814.png"
+    },
+    {
       "id": "Napoleonic Battles - Campaign Austerlitz",
       "series": "Napoleonic Battles",
       "title": "Campaign Austerlitz",
       "is_demo": false,
       "is_mod": false,
       "cover": "napoleonic-battles-campaign-austerlitz.png"
+    },
+    {
+      "id": "Napoleonic Battles - Campaign Bautzen",
+      "series": "Napoleonic Battles",
+      "title": "Campaign Bautzen",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-campaign-bautzen.png"
+    },
+    {
+      "id": "Napoleonic Battles - Campaign Eckmuhl",
+      "series": "Napoleonic Battles",
+      "title": "Campaign Eckmuhl",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-campaign-eckmuhl.png"
+    },
+    {
+      "id": "Napoleonic Battles - Campaign Eylau-Friedland",
+      "series": "Napoleonic Battles",
+      "title": "Campaign Eylau-Friedland",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-campaign-eylau-friedland.png"
+    },
+    {
+      "id": "Napoleonic Battles - Campaign Jena-Auerstedt",
+      "series": "Napoleonic Battles",
+      "title": "Campaign Jena-Auerstedt",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-campaign-jena-auerstedt.png"
+    },
+    {
+      "id": "Napoleonic Battles - Campaign Leipzig",
+      "series": "Napoleonic Battles",
+      "title": "Campaign Leipzig",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-campaign-leipzig.png"
+    },
+    {
+      "id": "Napoleonic Battles - Campaign Marengo",
+      "series": "Napoleonic Battles",
+      "title": "Campaign Marengo",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-campaign-marengo.png"
+    },
+    {
+      "id": "Napoleonic Battles - Campaign Wagram",
+      "series": "Napoleonic Battles",
+      "title": "Campaign Wagram",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-campaign-wagram.png"
+    },
+    {
+      "id": "Napoleonic Battles - Campaign Waterloo",
+      "series": "Napoleonic Battles",
+      "title": "Campaign Waterloo",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-campaign-waterloo.png"
+    },
+    {
+      "id": "Napoleonic Battles - Napoleon's Russian Campaign",
+      "series": "Napoleonic Battles",
+      "title": "Napoleon's Russian Campaign",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-napoleons-russian-campaign.png"
+    },
+    {
+      "id": "Napoleonic Battles - Republican Bayonets on the Rhine",
+      "series": "Napoleonic Battles",
+      "title": "Republican Bayonets on the Rhine",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-republican-bayonets-on-the-rhine.png"
     },
     {
       "id": "Napoleonic Battles - The Final Struggle",
@@ -242,12 +394,76 @@
       "cover": "napoleonic-battles-the-final-struggle.png"
     },
     {
+      "id": "Napoleonic Battles - Wellington's Peninsular War",
+      "series": "Napoleonic Battles",
+      "title": "Wellington's Peninsular War",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "napoleonic-battles-wellingtons-peninsular-war.png"
+    },
+    {
+      "id": "Naval Campaigns - Guadalcanal Naval Battles",
+      "series": "Naval Campaigns",
+      "title": "Guadalcanal Naval Battles",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "naval-campaigns-guadalcanal-naval-battles.png"
+    },
+    {
+      "id": "Naval Campaigns - Jutland",
+      "series": "Naval Campaigns",
+      "title": "Jutland",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "naval-campaigns-jutland.png"
+    },
+    {
+      "id": "Naval Campaigns - Kriegsmarine",
+      "series": "Naval Campaigns",
+      "title": "Kriegsmarine",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "naval-campaigns-kriegsmarine.png"
+    },
+    {
+      "id": "Naval Campaigns - Midway",
+      "series": "Naval Campaigns",
+      "title": "Midway",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "naval-campaigns-midway.png"
+    },
+    {
       "id": "Naval Campaigns - Spanish-American War Naval Battles",
       "series": "Naval Campaigns",
       "title": "Spanish-American War Naval Battles",
       "is_demo": true,
       "is_mod": false,
       "cover": "naval-campaigns-spanish-american-war-naval-battles.png"
+    },
+    {
+      "id": "Naval Campaigns - Tsushima",
+      "series": "Naval Campaigns",
+      "title": "Tsushima",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "naval-campaigns-tsushima.png"
+    },
+    {
+      "id": "Naval Campaigns - Wolfpack",
+      "series": "Naval Campaigns",
+      "title": "Wolfpack",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "naval-campaigns-wolfpack.png"
+    },
+    {
+      "id": "Panzer Battles - Battles of Kursk - Southern Flank",
+      "series": "Panzer Battles",
+      "title": "Battles of Kursk - Southern Flank",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-battles-battles-of-kursk-southern-flank.png"
     },
     {
       "id": "Panzer Battles - Battles of Normandy",
@@ -290,12 +506,84 @@
       "cover": "panzer-campaigns-bulge-44-gold.png"
     },
     {
+      "id": "Panzer Campaigns - Donbas '43",
+      "series": "Panzer Campaigns",
+      "title": "Donbas '43",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-donbas-43.png"
+    },
+    {
+      "id": "Panzer Campaigns - El Alamein '42 Gold",
+      "series": "Panzer Campaigns",
+      "title": "El Alamein '42 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-el-alamein-42-gold.png"
+    },
+    {
       "id": "Panzer Campaigns - France '40 Gold",
       "series": "Panzer Campaigns",
       "title": "France '40 Gold",
       "is_demo": false,
       "is_mod": false,
       "cover": "panzer-campaigns-france-40-gold.png"
+    },
+    {
+      "id": "Panzer Campaigns - Japan '45",
+      "series": "Panzer Campaigns",
+      "title": "Japan '45",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-japan-45.png"
+    },
+    {
+      "id": "Panzer Campaigns - Japan '46",
+      "series": "Panzer Campaigns",
+      "title": "Japan '46",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-japan-46.png"
+    },
+    {
+      "id": "Panzer Campaigns - Kharkov '42 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Kharkov '42 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-kharkov-42-gold.png"
+    },
+    {
+      "id": "Panzer Campaigns - Kharkov '43 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Kharkov '43 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-kharkov-43-gold.png"
+    },
+    {
+      "id": "Panzer Campaigns - Kiev '43",
+      "series": "Panzer Campaigns",
+      "title": "Kiev '43",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-kiev-43.png"
+    },
+    {
+      "id": "Panzer Campaigns - Korsun '44 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Korsun '44 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-korsun-44-gold.png"
+    },
+    {
+      "id": "Panzer Campaigns - Kursk '43 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Kursk '43 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-kursk-43-gold.png"
     },
     {
       "id": "Panzer Campaigns - Market-Garden '44 Gold",
@@ -306,6 +594,14 @@
       "cover": "panzer-campaigns-market-garden-44-gold.png"
     },
     {
+      "id": "Panzer Campaigns - Minsk '44 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Minsk '44 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-minsk-44-gold.png"
+    },
+    {
       "id": "Panzer Campaigns - Mius '43",
       "series": "Panzer Campaigns",
       "title": "Mius '43",
@@ -314,12 +610,36 @@
       "cover": "panzer-campaigns-mius-43.png"
     },
     {
+      "id": "Panzer Campaigns - Moscow '41 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Moscow '41 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-moscow-41-gold.png"
+    },
+    {
+      "id": "Panzer Campaigns - Moscow '42 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Moscow '42 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-moscow-42-gold.png"
+    },
+    {
       "id": "Panzer Campaigns - Normandy '44 Gold",
       "series": "Panzer Campaigns",
       "title": "Normandy '44 Gold",
       "is_demo": false,
       "is_mod": false,
       "cover": "panzer-campaigns-normandy-44-gold.png"
+    },
+    {
+      "id": "Panzer Campaigns - Orel '43",
+      "series": "Panzer Campaigns",
+      "title": "Orel '43",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-orel-43.png"
     },
     {
       "id": "Panzer Campaigns - Philippines '44",
@@ -338,12 +658,44 @@
       "cover": "panzer-campaigns-poland-39.png"
     },
     {
+      "id": "Panzer Campaigns - Rumyantsev '43",
+      "series": "Panzer Campaigns",
+      "title": "Rumyantsev '43",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-rumyantsev-43.png"
+    },
+    {
+      "id": "Panzer Campaigns - Rzhev '42 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Rzhev '42 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-rzhev-42-gold.png"
+    },
+    {
       "id": "Panzer Campaigns - Salerno '43 Gold",
       "series": "Panzer Campaigns",
       "title": "Salerno '43 Gold",
       "is_demo": false,
       "is_mod": false,
       "cover": "panzer-campaigns-salerno-43-gold.png"
+    },
+    {
+      "id": "Panzer Campaigns - Scheldt '44",
+      "series": "Panzer Campaigns",
+      "title": "Scheldt '44",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-scheldt-44.png"
+    },
+    {
+      "id": "Panzer Campaigns - Sealion '40 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Sealion '40 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-sealion-40-gold.png"
     },
     {
       "id": "Panzer Campaigns - Sicily '43 Gold",
@@ -354,12 +706,36 @@
       "cover": "panzer-campaigns-sicily-43-gold.png"
     },
     {
+      "id": "Panzer Campaigns - Smolensk '41 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Smolensk '41 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-smolensk-41-gold.png"
+    },
+    {
+      "id": "Panzer Campaigns - Smolensk '43",
+      "series": "Panzer Campaigns",
+      "title": "Smolensk '43",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-smolensk-43.png"
+    },
+    {
       "id": "Panzer Campaigns - Spring Awakening '45",
       "series": "Panzer Campaigns",
       "title": "Spring Awakening '45",
       "is_demo": false,
       "is_mod": false,
       "cover": "panzer-campaigns-spring-awakening-45.png"
+    },
+    {
+      "id": "Panzer Campaigns - Stalingrad '42 Gold",
+      "series": "Panzer Campaigns",
+      "title": "Stalingrad '42 Gold",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "panzer-campaigns-stalingrad-42-gold.png"
     },
     {
       "id": "Panzer Campaigns - Tobruk '41 Gold",
@@ -392,6 +768,14 @@
       "is_demo": false,
       "is_mod": false,
       "cover": "squad-battles-eagles-strike.png"
+    },
+    {
+      "id": "Squad Battles - Falklands",
+      "series": "Squad Battles",
+      "title": "Falklands",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "squad-battles-falklands.png"
     },
     {
       "id": "Squad Battles - First World War",
@@ -457,6 +841,22 @@
       "is_demo": false,
       "is_mod": false,
       "cover": "squad-battles-winter-war.png"
+    },
+    {
+      "id": "Strategic War - The First Blitzkrieg",
+      "series": "Strategic War",
+      "title": "The First Blitzkrieg",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "strategic-war-the-first-blitzkrieg.png"
+    },
+    {
+      "id": "Strategic War - War on the Southern Front",
+      "series": "Strategic War",
+      "title": "War on the Southern Front",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "strategic-war-war-on-the-southern-front.png"
     },
     {
       "id": "Sword & Siege - Age of Longbow Volume I",
