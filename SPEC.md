@@ -35,8 +35,9 @@ Later it grows in two directions, without a redesign:
 - **More material.** The companion spreadsheets, resources (manual cover), articles and the
   knowledge base. All are kept, and all are secondary to the software.
 
-**The WDS Adjutant has its own page, `/adjutant/`, since 2026-12-10** (built locally, not yet
-pushed - see "Adjutant download and update feed" below). It is a nav item next to the Picker. The
+**The WDS Adjutant's page, `/adjutant/`, is built but unpublished** (2026-12-11; parked in
+`unpublished/adjutant/`, see CLAUDE.md - the Adjutant is not released yet). When published it is a
+nav item next to the Picker. The
 Picker pages still say nothing about it, and must not mention the Picker's Adjutant checkbox
 (developer-only).
 

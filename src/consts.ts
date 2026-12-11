@@ -45,12 +45,11 @@ export interface NavItem {
  * Since 2026-12-05 the site carries only the Scenario Picker; the Companions
  * item is gone with the companion section (PUBLISH_COMPANIONS in
  * src/lib/resources.ts). Header.astro inserts Knowledge / Articles after the
- * first three items, once either has something published.
+ * first two items, once either has something published.
  */
 export const NAV: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Scenario Picker', href: '/picker/' },
-  { label: 'Adjutant', href: '/adjutant/' },
   { label: 'Links', href: '/links/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
