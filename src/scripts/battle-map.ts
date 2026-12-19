@@ -7,8 +7,8 @@
  *   labels.json   river and lake label anchors
  *   map-*.svg     the map: a base layer plus three river layers that appear as you zoom in
  *
- * Map space is equirectangular: a view is {x0 (west lon), y0 (north lat), w (degrees wide)},
- * always 2:1, so its height is w / 2.
+ * Map space is equirectangular: a view is {x0 (west lon), y0 (north lat), w (degrees wide)}.
+ * Its height in degrees follows the map box's own shape: w * ar, where ar = box height / width.
  */
 
 type Row = [number, string, string, string | null, number | null, string | null];
@@ -142,10 +142,15 @@ class BattleMap {
     if (!this.frame) this.frame = requestAnimationFrame(() => { this.frame = 0; this.render(); });
   }
 
+  /** Height / width of the map box; the view's height in degrees is w * ar. */
+  private ar = 0.5;
+  private maxW() { return Math.min(360, 180 / this.ar); }
+  private vh(w: number) { return w * this.ar; }
+
   private setView(v: View) {
-    const w = Math.min(360, Math.max(MIN_W, v.w));
+    const w = Math.min(this.maxW(), Math.max(MIN_W, v.w));
     const x0 = Math.max(-180, Math.min(180 - w, v.x0));
-    const y0 = Math.min(90, Math.max(-90 + w / 2, v.y0));
+    const y0 = Math.min(90, Math.max(-90 + this.vh(w), v.y0));
     this.view = { x0, y0, w };
     this.schedule();
   }
@@ -153,12 +158,12 @@ class BattleMap {
   private zoom(f: number, lon?: number, lat?: number) {
     const v = this.view;
     const cx = lon ?? v.x0 + v.w / 2;
-    const cy = lat ?? v.y0 - v.w / 4;
-    const nw = Math.min(360, Math.max(MIN_W, v.w * f));
+    const cy = lat ?? v.y0 - this.vh(v.w) / 2;
+    const nw = Math.min(this.maxW(), Math.max(MIN_W, v.w * f));
     // keep the point under the cursor where it is
     const kx = (cx - v.x0) / v.w;
-    const ky = (v.y0 - cy) / (v.w / 2);
-    this.setView({ x0: cx - kx * nw, y0: cy + ky * (nw / 2), w: nw });
+    const ky = (v.y0 - cy) / this.vh(v.w);
+    this.setView({ x0: cx - kx * nw, y0: cy + ky * this.vh(nw), w: nw });
   }
 
   private fitTo(list: Battle[]) {
@@ -166,8 +171,8 @@ class BattleMap {
     const lons = list.map((b) => b.lon);
     const lats = list.map((b) => b.lat);
     const [a, b, c, d] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
-    const w = Math.max(6, (b - a) * 1.25, (d - c) * 2 * 1.3);
-    this.setView({ x0: (a + b) / 2 - w / 2, y0: (c + d) / 2 + w / 4, w });
+    const w = Math.max(6, (b - a) * 1.25, ((d - c) / this.ar) * 1.3);
+    this.setView({ x0: (a + b) / 2 - w / 2, y0: (c + d) / 2 + this.vh(w) / 2, w });
   }
 
   private select(id: string | null, quiet = false) {
@@ -185,7 +190,7 @@ class BattleMap {
       const p = this.pos(b);
       if (p.l < 3 || p.l > 97 || p.t < 3 || p.t > 97) {
         const v = this.view;
-        this.setView({ x0: b.lon - v.w / 2, y0: b.lat + v.w / 4, w: v.w });
+        this.setView({ x0: b.lon - v.w / 2, y0: b.lat + this.vh(v.w) / 2, w: v.w });
       }
     }
     this.schedule();
@@ -200,7 +205,7 @@ class BattleMap {
 
   private pos(b: { lon: number; lat: number }) {
     const v = this.view;
-    return { l: ((b.lon - v.x0) / v.w) * 100, t: ((v.y0 - b.lat) / (v.w / 2)) * 100 };
+    return { l: ((b.lon - v.x0) / v.w) * 100, t: ((v.y0 - b.lat) / this.vh(v.w)) * 100 };
   }
 
   /** Battles passing the war, games and search filters — the timeline shows these. */
@@ -254,7 +259,7 @@ class BattleMap {
       const r = map.getBoundingClientRect();
       const v = this.view;
       const lon = v.x0 + ((e.clientX - r.left) / r.width) * v.w;
-      const lat = v.y0 - ((e.clientY - r.top) / r.height) * (v.w / 2);
+      const lat = v.y0 - ((e.clientY - r.top) / r.height) * this.vh(v.w);
       this.zoom(e.deltaY > 0 ? 1.25 : 1 / 1.25, lon, lat);
     }, { passive: false });
     map.addEventListener('keydown', (e) => {
@@ -300,6 +305,8 @@ class BattleMap {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
       if (!btn) return;
       this.war = btn.dataset.war || null;
+      // a war and a game selection override each other: a war shows every game's scenarios
+      if (this.war) { this.games.clear(); this.renderTree(); }
       const r = this.range();
       this.y0 = r.lo;
       this.y1 = r.hi;
@@ -318,6 +325,7 @@ class BattleMap {
         const all = ids.every((id) => this.games.has(id));
         ids.forEach((id) => (all ? this.games.delete(id) : this.games.add(id)));
       }
+      this.dropWar();
       this.renderTree();
       this.schedule();
     });
@@ -359,10 +367,25 @@ class BattleMap {
       } else if (btn.dataset.close !== undefined) this.select(null);
     });
 
-    new ResizeObserver(() => this.schedule()).observe(map);
+    // The map box's shape sets how many degrees of latitude are in view.
+    const measure = () => {
+      const ar = map.clientWidth ? map.clientHeight / map.clientWidth : 0.5;
+      if (Math.abs(ar - this.ar) > 0.001) { this.ar = ar; this.setView(this.view); }
+      this.schedule();
+    };
+    measure();
+    new ResizeObserver(measure).observe(map);
   }
 
   // ------------------------------------------------------------ rendering
+
+  /** Picking games overrides the war filter: every war of those games shows, over all years. */
+  private dropWar() {
+    if (!this.war || !this.games.size) return;
+    this.war = null;
+    this.y0 = this.yMin;
+    this.y1 = this.yMax;
+  }
 
   private gamesOf(series: string) {
     return Object.keys(this.data.games).filter((id) => this.data.games[id].series === series);
@@ -434,15 +457,15 @@ class BattleMap {
     const v = this.view;
     const { map, markers, rivers, presets, note } = this.el;
     const W = map.clientWidth || 800;
-    const H = W / 2;
+    const H = map.clientHeight || W / 2;
     // layers
-    const style = `width:${(360 / v.w) * 100}%;left:${(-(v.x0 + 180) / v.w) * 100}%;top:${(-(90 - v.y0) / (v.w / 2)) * 100}%`;
+    const style = `width:${(360 / v.w) * 100}%;left:${(-(v.x0 + 180) / v.w) * 100}%;top:${(-(90 - v.y0) / this.vh(v.w)) * 100}%`;
     const show = [true, v.w <= 120, v.w <= 60, v.w <= 28];
     this.layers.forEach((img, i) => { img.setAttribute('style', style); img.hidden = !show[i]; });
     rivers.innerHTML = this.riverLabels();
     presets.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => {
       const p = VIEWS[b.dataset.view!];
-      b.setAttribute('aria-pressed', String(Math.abs(p.w - v.w) < 0.01 && Math.abs(p.x0 - v.x0) < 0.01));
+      b.setAttribute('aria-pressed', String(Math.abs(Math.min(p.w, this.maxW()) - v.w) < 0.01 && Math.abs(p.x0 - v.x0) < 0.01));
     });
 
     // markers: greedy pixel clustering of what is in view
@@ -468,7 +491,7 @@ class BattleMap {
       if (c.items.length > 1) {
         const sameSpot = c.items.every((b) => Math.abs(b.lat - first.lat) < 0.05 && Math.abs(b.lon - first.lon) < 0.05);
         const lon = v.x0 + (l / 100) * v.w;
-        const lat = v.y0 - (t / 100) * (v.w / 2);
+        const lat = v.y0 - (t / 100) * this.vh(v.w);
         const canZoom = !sameSpot && v.w > MIN_W * 1.5;
         const size = Math.min(40, 24 + Math.log2(c.items.length) * 4);
         const names = c.items.slice(0, 6).map((b) => `${b.name} ${b.year}`).join(', ') + (c.items.length > 6 ? ', …' : '');
@@ -501,7 +524,7 @@ class BattleMap {
     for (const r of this.labels.anchors) {
       if (v.w > RIVER_MAXW[r[4]]) continue;
       const l = ((r[1] - v.x0) / v.w) * 100;
-      const t = ((v.y0 - r[2]) / (v.w / 2)) * 100;
+      const t = ((v.y0 - r[2]) / this.vh(v.w)) * 100;
       if (l < 3 || l > 97 || t < 3 || t > 97) continue;
       if (placed.some((p) => Math.abs(p[0] - l) < 8 && Math.abs(p[1] - t) < 4.5)) continue;
       if (placed.some((p) => p[2] === r[0] && Math.hypot(p[0] - l, (p[1] - t) / 2) < 22)) continue;
