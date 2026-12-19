@@ -437,9 +437,23 @@ import Base from '../../layouts/Base.astro';
     background: rgb(from var(--wg-bg) r g b / 0.88);
     font-size: 12px;
     font-weight: 600;
+    border: none;
+    font-family: inherit;
     color: var(--wg-ink);
     white-space: nowrap;
-    pointer-events: none;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .bm-mk__label:hover {
+    background: var(--wg-bg);
+    text-decoration: underline;
+  }
+  .bm-mk::before {
+    /* a larger hit area than the 16px dot */
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
   }
   .bm-presets,
   .bm-zoom {

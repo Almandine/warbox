@@ -482,7 +482,7 @@ class BattleMap {
         const clash = placed.some(([x, y, w]) => c.x + 12 < x + w && x < c.x + 12 + lw && Math.abs(y - c.y) < 16);
         if (!clash || isSel) {
           placed.push([c.x + 12, c.y, lw]);
-          label = `<span class="bm-mk__label" style="left:${l}%;top:${t}%">${esc(first.name)}</span>`;
+          label = `<button type="button" class="bm-mk__label" style="left:${l}%;top:${t}%" data-battle="${first.id}" tabindex="-1">${esc(first.name)}</button>`;
         }
       }
       return `<button type="button" class="bm-mk${isSel ? ' is-sel' : ''}${first.hypothetical ? ' is-hyp' : ''}" style="left:${l}%;top:${t}%;--war:${this.wars.get(first.war)!.color}"
