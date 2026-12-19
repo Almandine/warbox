@@ -1,0 +1,605 @@
+/**
+ * Battle Map — client side. Browse-only: every WDS scenario that could be tied to a real battle,
+ * on a world map and a timeline, filtered by war, years and games.
+ *
+ * Data (all static, under public/battle-map/, produced in the WDS repo by tools/battle_map/):
+ *   battles.json  wars, games and battles with their scenarios
+ *   labels.json   river and lake label anchors
+ *   map-*.svg     the map: a base layer plus three river layers that appear as you zoom in
+ *
+ * Map space is equirectangular: a view is {x0 (west lon), y0 (north lat), w (degrees wide)},
+ * always 2:1, so its height is w / 2.
+ */
+
+type Row = [number, string, string, string | null, number | null, string | null];
+interface War { id: string; name: string; short: string; start: number; end: number; color: string }
+interface Battle {
+  id: string; name: string; place: string; lat: number; lon: number; start: string; end: string;
+  war: string; naval: boolean; hypothetical: boolean; games: [string, Row[]][];
+  year: number; n: number; hay: string;
+}
+interface Game { title: string; series: string; is_demo: boolean; is_mod: boolean }
+interface Data { generated: string; wars: War[]; games: Record<string, Game>; battles: Battle[] }
+interface Labels { names: string[]; anchors: [number, number, number, number, number, number][] }
+interface View { x0: number; y0: number; w: number }
+
+const root = document.querySelector<HTMLElement>('[data-battle-map]');
+if (root) start(root);
+
+async function start(root: HTMLElement) {
+  const base = root.dataset.base ?? '/battle-map/';
+  let data: Data;
+  let labels: Labels = { names: [], anchors: [] };
+  try {
+    const [d, l] = await Promise.all([
+      fetch(base + 'battles.json').then((r) => r.json()),
+      fetch(base + 'labels.json').then((r) => (r.ok ? r.json() : labels)).catch(() => labels),
+    ]);
+    data = d;
+    labels = l;
+  } catch {
+    root.querySelector('[data-status]')!.textContent = 'The battle data could not be loaded.';
+    return;
+  }
+  new BattleMap(root, base, data, labels);
+}
+
+const esc = (s: unknown) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const fold = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDay = (d: string) => `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+function fmtRange(a: string, b: string) {
+  if (a === b) return fmtDay(a);
+  if (a.slice(0, 7) === b.slice(0, 7)) return `${+a.slice(8, 10)}–${fmtDay(b)}`;
+  if (a.slice(0, 4) === b.slice(0, 4)) return `${+a.slice(8, 10)} ${MONTHS[+a.slice(5, 7) - 1]} – ${fmtDay(b)}`;
+  return `${fmtDay(a)} – ${fmtDay(b)}`;
+}
+const yearFrac = (d: string) => +d.slice(0, 4) + (+d.slice(5, 7) - 1 + (+d.slice(8, 10) - 1) / 31) / 12;
+
+/** Display name of a game inside its series group: the series prefix is already the heading. */
+const SERIES_ORDER = [
+  'Sword & Siege', 'Musket & Pike', 'Napoleonic Battles', 'Civil War Battles', 'First World War Campaigns',
+  'Panzer Campaigns', 'Panzer Battles', 'Squad Battles', 'Naval Campaigns', 'Modern Campaigns',
+  'Modern Air Power', 'Strategic War',
+];
+
+const VIEWS: Record<string, View & { label: string }> = {
+  world: { x0: -180, y0: 84, w: 360, label: 'World' },
+  europe: { x0: -14, y0: 64, w: 64, label: 'Europe' },
+  america: { x0: -104, y0: 50, w: 42, label: 'N. America' },
+  mideast: { x0: 14, y0: 42, w: 36, label: 'Middle East' },
+  pacific: { x0: 100, y0: 50, w: 100, label: 'Asia-Pacific' },
+};
+const RIVER_MAXW = [150, 90, 50, 25, 14];
+const MIN_W = 1.5;
+const PAGE = 12; // scenarios shown per game before "Show all"
+
+class BattleMap {
+  private wars: Map<string, War>;
+  private battles: Battle[];
+  private byId: Map<string, Battle>;
+  private view: View = { ...VIEWS.europe };
+  private war: string | null = null;
+  private y0: number;
+  private y1: number;
+  private yMin: number;
+  private yMax: number;
+  private games = new Set<string>();
+  private openSeries = new Set<string>();
+  private q = '';
+  private sel: string | null = null;
+  private expanded = new Set<string>();
+  private frame = 0;
+  private el: Record<string, HTMLElement>;
+  private layers: HTMLImageElement[];
+
+  constructor(private root: HTMLElement, base: string, private data: Data, private labels: Labels) {
+    this.wars = new Map(data.wars.map((w) => [w.id, w]));
+    this.battles = data.battles.map((b) => ({
+      ...b,
+      year: +b.start.slice(0, 4),
+      n: b.games.reduce((a, g) => a + g[1].length, 0),
+      hay: fold(`${b.name} ${b.place} ${b.games.map((g) => data.games[g[0]]?.title ?? '').join(' ')}`),
+    }));
+    this.byId = new Map(this.battles.map((b) => [b.id, b]));
+    this.yMin = Math.floor(Math.min(...this.battles.map((b) => b.year)) / 10) * 10;
+    this.yMax = Math.ceil((Math.max(...this.battles.map((b) => b.year)) + 1) / 10) * 10;
+    this.y0 = this.yMin;
+    this.y1 = this.yMax;
+
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(`[data-${s}]`)!;
+    this.el = {
+      status: q('status'), search: q('search'), results: q('results'), tree: q('tree'), chips: q('chips'),
+      map: q('map'), markers: q('markers'), rivers: q('rivers'), presets: q('presets'), note: q('note'),
+      tlTitle: q('tl-title'), tlHint: q('tl-hint'), track: q('track'), from: q('from'), to: q('to'),
+      fromOut: q('from-out'), toOut: q('to-out'), panel: q('panel'),
+    };
+    this.layers = ['base', 'r1', 'r2', 'r3'].map((n) => {
+      const img = document.createElement('img');
+      img.src = `${base}map-${n}.svg`;
+      img.alt = '';
+      img.className = 'bm-layer';
+      img.draggable = false;
+      img.decoding = 'async';
+      this.el.map.insertBefore(img, this.el.rivers);
+      return img;
+    });
+
+    const fromUrl = new URLSearchParams(location.search).get('battle');
+    if (fromUrl && this.byId.has(fromUrl)) {
+      this.select(fromUrl, true);
+    }
+    this.wire();
+    this.renderTree();
+    this.render();
+    this.el.status.textContent = '';
+  }
+
+  // ------------------------------------------------------------ state helpers
+
+  private schedule() {
+    if (!this.frame) this.frame = requestAnimationFrame(() => { this.frame = 0; this.render(); });
+  }
+
+  private setView(v: View) {
+    const w = Math.min(360, Math.max(MIN_W, v.w));
+    const x0 = Math.max(-180, Math.min(180 - w, v.x0));
+    const y0 = Math.min(90, Math.max(-90 + w / 2, v.y0));
+    this.view = { x0, y0, w };
+    this.schedule();
+  }
+
+  private zoom(f: number, lon?: number, lat?: number) {
+    const v = this.view;
+    const cx = lon ?? v.x0 + v.w / 2;
+    const cy = lat ?? v.y0 - v.w / 4;
+    const nw = Math.min(360, Math.max(MIN_W, v.w * f));
+    // keep the point under the cursor where it is
+    const kx = (cx - v.x0) / v.w;
+    const ky = (v.y0 - cy) / (v.w / 2);
+    this.setView({ x0: cx - kx * nw, y0: cy + ky * (nw / 2), w: nw });
+  }
+
+  private fitTo(list: Battle[]) {
+    if (!list.length) return;
+    const lons = list.map((b) => b.lon);
+    const lats = list.map((b) => b.lat);
+    const [a, b, c, d] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
+    const w = Math.max(6, (b - a) * 1.25, (d - c) * 2 * 1.3);
+    this.setView({ x0: (a + b) / 2 - w / 2, y0: (c + d) / 2 + w / 4, w });
+  }
+
+  private select(id: string | null, quiet = false) {
+    this.sel = id;
+    const url = new URL(location.href);
+    if (id) url.searchParams.set('battle', id);
+    else url.searchParams.delete('battle');
+    history.replaceState(null, '', url);
+    if (id && !quiet) {
+      const b = this.byId.get(id)!;
+      // bring it into the filter and the view if it is outside them
+      if (this.war && this.war !== b.war) this.war = null;
+      if (b.year < this.y0) this.y0 = Math.floor(b.year / 10) * 10;
+      if (b.year >= this.y1) this.y1 = b.year + 1;
+      const p = this.pos(b);
+      if (p.l < 3 || p.l > 97 || p.t < 3 || p.t > 97) {
+        const v = this.view;
+        this.setView({ x0: b.lon - v.w / 2, y0: b.lat + v.w / 4, w: v.w });
+      }
+    }
+    this.schedule();
+    if (id && !quiet) {
+      // In the narrow layouts the panel sits under the map: show it.
+      requestAnimationFrame(() => {
+        const r = this.el.panel.getBoundingClientRect();
+        if (r.top > innerHeight - 80) this.el.panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  private pos(b: { lon: number; lat: number }) {
+    const v = this.view;
+    return { l: ((b.lon - v.x0) / v.w) * 100, t: ((v.y0 - b.lat) / (v.w / 2)) * 100 };
+  }
+
+  /** Battles passing the war, games and search filters — the timeline shows these. */
+  private base(): Battle[] {
+    const q = fold(this.q.trim());
+    return this.battles.filter(
+      (b) =>
+        (!this.war || b.war === this.war) &&
+        (!this.games.size || b.games.some((g) => this.games.has(g[0]))) &&
+        (!q || b.hay.includes(q)),
+    );
+  }
+
+  /** …and inside the year range: the map shows these. */
+  private visible(list: Battle[]) {
+    return list.filter((b) => b.year >= this.y0 && b.year < this.y1);
+  }
+
+  private range() {
+    const w = this.war ? this.wars.get(this.war)! : null;
+    return w ? { lo: w.start, hi: w.end + 1 } : { lo: this.yMin, hi: this.yMax };
+  }
+
+  // ------------------------------------------------------------ events
+
+  private wire() {
+    const { map, search, results, chips, presets, tree, track, from, to, panel } = this.el;
+    // pan
+    let drag: { x: number; y: number; v: View; W: number; moved: boolean } | null = null;
+    map.addEventListener('pointerdown', (e) => {
+      if ((e.target as HTMLElement).closest('button')) return;
+      drag = { x: e.clientX, y: e.clientY, v: { ...this.view }, W: map.clientWidth || 1, moved: false };
+      map.setPointerCapture(e.pointerId);
+    });
+    map.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+      drag.moved = true;
+      map.classList.add('is-dragging');
+      const k = drag.v.w / drag.W;
+      this.setView({ x0: drag.v.x0 - dx * k, y0: drag.v.y0 + dy * k, w: drag.v.w });
+    });
+    const end = () => { drag = null; map.classList.remove('is-dragging'); };
+    map.addEventListener('pointerup', end);
+    map.addEventListener('pointercancel', end);
+    // wheel zoom around the cursor
+    map.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const r = map.getBoundingClientRect();
+      const v = this.view;
+      const lon = v.x0 + ((e.clientX - r.left) / r.width) * v.w;
+      const lat = v.y0 - ((e.clientY - r.top) / r.height) * (v.w / 2);
+      this.zoom(e.deltaY > 0 ? 1.25 : 1 / 1.25, lon, lat);
+    }, { passive: false });
+    map.addEventListener('keydown', (e) => {
+      const v = this.view;
+      const step = v.w / 8;
+      const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+      if (moves[e.key]) { e.preventDefault(); this.setView({ x0: v.x0 + moves[e.key][0], y0: v.y0 + moves[e.key][1], w: v.w }); }
+      if (e.key === '+' || e.key === '=') this.zoom(1 / 1.6);
+      if (e.key === '-') this.zoom(1.6);
+    });
+    map.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!btn) return;
+      if (btn.dataset.zoom === 'in') this.zoom(1 / 1.8);
+      else if (btn.dataset.zoom === 'out') this.zoom(1.8);
+      else if (btn.dataset.fit !== undefined) this.fitTo(this.visible(this.base()));
+      else if (btn.dataset.view) this.setView(VIEWS[btn.dataset.view]);
+      else if (btn.dataset.cluster) {
+        const [lon, lat] = btn.dataset.cluster.split(',').map(Number);
+        this.zoom(1 / 3, lon, lat);
+      } else if (btn.dataset.battle) this.select(btn.dataset.battle);
+    });
+    presets.innerHTML =
+      Object.entries(VIEWS).map(([k, v]) => `<button type="button" data-view="${k}">${esc(v.label)}</button>`).join('') +
+      '<button type="button" data-fit>Fit to filter</button>';
+
+    // search: filters the map and lists matching battles
+    search.addEventListener('input', () => { this.q = (search as HTMLInputElement).value; this.schedule(); });
+    search.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') results.querySelector<HTMLButtonElement>('button')?.click();
+      if (e.key === 'Escape') { (search as HTMLInputElement).value = ''; this.q = ''; this.schedule(); }
+    });
+    results.addEventListener('click', (e) => {
+      const id = (e.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.battle;
+      if (!id) return;
+      const b = this.byId.get(id)!;
+      this.select(id);
+      this.setView({ x0: b.lon - 6, y0: b.lat + 3, w: 12 });
+    });
+
+    // wars
+    chips.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!btn) return;
+      this.war = btn.dataset.war || null;
+      const r = this.range();
+      this.y0 = r.lo;
+      this.y1 = r.hi;
+      this.fitTo(this.visible(this.base()));
+      this.schedule();
+    });
+
+    // games tree
+    tree.addEventListener('change', (e) => {
+      const box = e.target as HTMLInputElement;
+      if (box.dataset.game) {
+        if (box.checked) this.games.add(box.dataset.game);
+        else this.games.delete(box.dataset.game);
+      } else if (box.dataset.series) {
+        const ids = this.gamesOf(box.dataset.series);
+        const all = ids.every((id) => this.games.has(id));
+        ids.forEach((id) => (all ? this.games.delete(id) : this.games.add(id)));
+      }
+      this.renderTree();
+      this.schedule();
+    });
+    tree.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!btn) return;
+      if (btn.dataset.clear !== undefined) this.games.clear();
+      else if (btn.dataset.open) {
+        const s = btn.dataset.open;
+        if (this.openSeries.has(s)) this.openSeries.delete(s);
+        else this.openSeries.add(s);
+      }
+      this.renderTree();
+      this.schedule();
+    });
+
+    // timeline
+    track.addEventListener('click', (e) => {
+      const id = (e.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.battle;
+      if (id) this.select(id);
+    });
+    from.addEventListener('input', () => { this.y0 = Math.min(+(from as HTMLInputElement).value, this.y1 - 1); this.schedule(); });
+    to.addEventListener('input', () => { this.y1 = Math.max(+(to as HTMLInputElement).value, this.y0 + 1); this.schedule(); });
+    this.root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      const r = this.range();
+      this.y0 = r.lo;
+      this.y1 = r.hi;
+      this.schedule();
+    });
+
+    // panel
+    panel.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!btn) return;
+      if (btn.dataset.battle) this.select(btn.dataset.battle);
+      else if (btn.dataset.more) {
+        this.expanded.add(btn.dataset.more);
+        this.schedule();
+      } else if (btn.dataset.close !== undefined) this.select(null);
+    });
+
+    new ResizeObserver(() => this.schedule()).observe(map);
+  }
+
+  // ------------------------------------------------------------ rendering
+
+  private gamesOf(series: string) {
+    return Object.keys(this.data.games).filter((id) => this.data.games[id].series === series);
+  }
+
+  private renderTree() {
+    const series = [...new Set(Object.values(this.data.games).map((g) => g.series))].sort(
+      (a, b) => (SERIES_ORDER.indexOf(a) + 99) % 99 - (SERIES_ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b),
+    );
+    const html = series.map((s) => {
+      const ids = this.gamesOf(s).sort((a, b) => this.data.games[a].title.localeCompare(this.data.games[b].title));
+      const on = ids.filter((id) => this.games.has(id)).length;
+      const open = this.openSeries.has(s);
+      const rows = open
+        ? ids.map((id) => `<label class="bm-tree__game"><input type="checkbox" data-game="${esc(id)}" ${this.games.has(id) ? 'checked' : ''}> <span>${esc(this.data.games[id].title)}</span></label>`).join('')
+        : '';
+      return `<div class="bm-tree__series">
+        <div class="bm-tree__head">
+          <button type="button" class="bm-tree__toggle" data-open="${esc(s)}" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${esc(s)}">${open ? '▾' : '▸'}</button>
+          <label><input type="checkbox" data-series="${esc(s)}" ${on && on === ids.length ? 'checked' : ''} ${on && on < ids.length ? 'data-mixed' : ''}> <span class="bm-tree__name">${esc(s)}</span></label>
+          <span class="bm-tree__count">${on ? `${on} of ${ids.length}` : ids.length}</span>
+        </div>${rows}</div>`;
+    }).join('');
+    this.el.tree.innerHTML =
+      `<div class="bm-side__head"><h2 class="bm-h">Games</h2><button type="button" class="bm-link" data-clear ${this.games.size ? '' : 'hidden'}>Clear</button></div>` +
+      `<p class="bm-fine">${this.games.size ? `${this.games.size} selected` : 'All games'}</p>` + html;
+    this.el.tree.querySelectorAll<HTMLInputElement>('[data-mixed]').forEach((b) => (b.indeterminate = true));
+  }
+
+  private render() {
+    const all = this.base();
+    const vis = this.visible(all);
+    const nScen = vis.reduce((a, b) => a + b.n, 0);
+    this.root.querySelector('[data-count]')!.textContent =
+      `${vis.length.toLocaleString('en')} of ${this.battles.length.toLocaleString('en')} battles · ${nScen.toLocaleString('en')} scenarios`;
+    this.renderChips();
+    this.renderResults(all);
+    this.renderMap(vis);
+    this.renderTimeline(all);
+    this.renderPanel();
+  }
+
+  private renderChips() {
+    const counts = new Map<string, number>();
+    this.battles.forEach((b) => counts.set(b.war, (counts.get(b.war) ?? 0) + 1));
+    const chip = (id: string, name: string, years: string, color: string | null) =>
+      `<button type="button" class="bm-chip" data-war="${id}" aria-pressed="${(this.war ?? '') === id}" ${color ? `style="--war:${color}"` : ''}>
+        <span class="bm-chip__name">${esc(name)}</span><span class="bm-chip__years">${years}</span></button>`;
+    this.el.chips.innerHTML =
+      chip('', 'All history', `${this.yMin}–${this.yMax}`, null) +
+      this.data.wars.filter((w) => counts.get(w.id)).map((w) => chip(w.id, w.short, `${w.start}–${w.end}`, w.color)).join('');
+  }
+
+  private renderResults(all: Battle[]) {
+    const q = this.q.trim();
+    if (!q) { this.el.results.hidden = true; return; }
+    // names that match first, then the battles with the most scenarios
+    const fq = fold(q);
+    const rank = (b: Battle) => (fold(b.name).startsWith(fq) ? 0 : fold(b.name).includes(fq) ? 1 : 2);
+    const hits = all.slice().sort((a, b) => rank(a) - rank(b) || b.n - a.n).slice(0, 8);
+    this.el.results.hidden = false;
+    this.el.results.innerHTML = hits.length
+      ? hits.map((b) => `<li><button type="button" data-battle="${b.id}"><span class="bm-dot" style="--war:${this.wars.get(b.war)!.color}"></span>${esc(b.name)} <span class="bm-fine">${b.year} · ${esc(b.place)}</span></button></li>`).join('') +
+        (all.length > hits.length ? `<li class="bm-fine">…and ${all.length - hits.length} more on the map</li>` : '')
+      : '<li class="bm-fine">No battle matches.</li>';
+  }
+
+  private renderMap(vis: Battle[]) {
+    const v = this.view;
+    const { map, markers, rivers, presets, note } = this.el;
+    const W = map.clientWidth || 800;
+    const H = W / 2;
+    // layers
+    const style = `width:${(360 / v.w) * 100}%;left:${(-(v.x0 + 180) / v.w) * 100}%;top:${(-(90 - v.y0) / (v.w / 2)) * 100}%`;
+    const show = [true, v.w <= 120, v.w <= 60, v.w <= 28];
+    this.layers.forEach((img, i) => { img.setAttribute('style', style); img.hidden = !show[i]; });
+    rivers.innerHTML = this.riverLabels();
+    presets.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => {
+      const p = VIEWS[b.dataset.view!];
+      b.setAttribute('aria-pressed', String(Math.abs(p.w - v.w) < 0.01 && Math.abs(p.x0 - v.x0) < 0.01));
+    });
+
+    // markers: greedy pixel clustering of what is in view
+    const R = 16;
+    const inView = vis
+      .map((b) => ({ b, ...this.pos(b) }))
+      .filter((p) => p.l > -1 && p.l < 101 && p.t > -1 && p.t < 101)
+      .sort((a, b) => (b.b.id === this.sel ? 1 : 0) - (a.b.id === this.sel ? 1 : 0) || b.b.n - a.b.n);
+    const cl: { x: number; y: number; items: Battle[] }[] = [];
+    for (const p of inView) {
+      const x = (p.l / 100) * W;
+      const y = (p.t / 100) * H;
+      const c = cl.find((c) => Math.hypot(c.x - x, c.y - y) < R * 2.2);
+      if (c) c.items.push(p.b);
+      else cl.push({ x, y, items: [p.b] });
+    }
+    const placed: [number, number, number][] = [];
+    const html = cl.map((c) => {
+      const l = (c.x / W) * 100;
+      const t = (c.y / H) * 100;
+      const first = c.items[0];
+      const isSel = c.items.some((b) => b.id === this.sel);
+      if (c.items.length > 1) {
+        const sameSpot = c.items.every((b) => Math.abs(b.lat - first.lat) < 0.05 && Math.abs(b.lon - first.lon) < 0.05);
+        const lon = v.x0 + (l / 100) * v.w;
+        const lat = v.y0 - (t / 100) * (v.w / 2);
+        const canZoom = !sameSpot && v.w > MIN_W * 1.5;
+        const size = Math.min(40, 24 + Math.log2(c.items.length) * 4);
+        const names = c.items.slice(0, 6).map((b) => `${b.name} ${b.year}`).join(', ') + (c.items.length > 6 ? ', …' : '');
+        return `<button type="button" class="bm-mk bm-mk--cluster${isSel ? ' is-sel' : ''}" style="left:${l}%;top:${t}%;--s:${size}px"
+          ${canZoom ? `data-cluster="${lon},${lat}"` : `data-battle="${(isSel ? this.sel : first.id) ?? first.id}"`}
+          aria-label="${c.items.length} battles: ${esc(names)}${canZoom ? '. Zoom in' : ''}" title="${esc(names)}">${c.items.length}</button>`;
+      }
+      let label = '';
+      if (v.w <= 40) {
+        const lw = first.name.length * 6.5 + 12;
+        const clash = placed.some(([x, y, w]) => c.x + 12 < x + w && x < c.x + 12 + lw && Math.abs(y - c.y) < 16);
+        if (!clash || isSel) {
+          placed.push([c.x + 12, c.y, lw]);
+          label = `<span class="bm-mk__label" style="left:${l}%;top:${t}%">${esc(first.name)}</span>`;
+        }
+      }
+      return `<button type="button" class="bm-mk${isSel ? ' is-sel' : ''}${first.hypothetical ? ' is-hyp' : ''}" style="left:${l}%;top:${t}%;--war:${this.wars.get(first.war)!.color}"
+        data-battle="${first.id}" aria-label="${esc(first.name)}, ${first.year}" title="${esc(first.name)}, ${first.year}"></button>${label}`;
+    }).join('');
+    markers.innerHTML = html;
+    note.textContent = `${inView.length} battles in view · ${v.w > 30 ? 'click a number to zoom in' : 'drag to pan, scroll to zoom'}`;
+  }
+
+  private riverLabels() {
+    const v = this.view;
+    if (v.w > 150) return '';
+    const placed: [number, number, number][] = [];
+    let out = '';
+    let n = 0;
+    for (const r of this.labels.anchors) {
+      if (v.w > RIVER_MAXW[r[4]]) continue;
+      const l = ((r[1] - v.x0) / v.w) * 100;
+      const t = ((v.y0 - r[2]) / (v.w / 2)) * 100;
+      if (l < 3 || l > 97 || t < 3 || t > 97) continue;
+      if (placed.some((p) => Math.abs(p[0] - l) < 8 && Math.abs(p[1] - t) < 4.5)) continue;
+      if (placed.some((p) => p[2] === r[0] && Math.hypot(p[0] - l, (p[1] - t) / 2) < 22)) continue;
+      placed.push([l, t, r[0]]);
+      const lake = r[5] === 1;
+      const tr = lake && r[4] >= 2 ? 'translate(12px,-50%)' : `translate(-50%,-50%) rotate(${r[3]}deg)`;
+      out += `<span class="bm-river${lake ? ' is-lake' : ''}${r[4] < 2 ? ' is-big' : ''}" style="left:${l}%;top:${t}%;transform:${tr}">${esc(this.labels.names[r[0]])}</span>`;
+      if (++n >= 60) break;
+    }
+    return out;
+  }
+
+  private renderTimeline(all: Battle[]) {
+    const { track, from, to, fromOut, toOut, tlTitle, tlHint } = this.el;
+    const r = this.range();
+    const w = this.war ? this.wars.get(this.war)! : null;
+    tlTitle.textContent = w ? `${w.name}, ${w.start}–${w.end}` : 'All history';
+    tlHint.textContent = w ? 'Drawn to scale. Pick a tick to open the battle.' : 'Each war gets room for its battles, not its years.';
+    const sorted = all.slice().sort((a, b) => a.start.localeCompare(b.start));
+    let xOf: (b: Battle) => number;
+    let axis = '';
+    if (!w) {
+      // proportional to battle count, so the 17th century and 1943 both get room
+      const groups = this.data.wars.map((wr) => ({ wr, bs: sorted.filter((b) => b.war === wr.id) })).filter((g) => g.bs.length);
+      const tot = groups.reduce((a, g) => a + g.bs.length + 1.5, 0);
+      const X = new Map<string, number>();
+      let acc = 0;
+      for (const g of groups) {
+        const a = (acc / tot) * 100;
+        const wd = ((g.bs.length + 1.5) / tot) * 100;
+        g.bs.forEach((b, i) => X.set(b.id, a + ((i + 0.75) / (g.bs.length + 1.5)) * wd));
+        axis += `<div class="bm-seg" style="left:${a}%;width:${wd}%;--war:${g.wr.color}" title="${esc(g.wr.name)}"><span>${esc(g.wr.short)}</span></div>`;
+        acc += g.bs.length + 1.5;
+      }
+      xOf = (b) => X.get(b.id)!;
+    } else {
+      const span = r.hi - r.lo;
+      xOf = (b) => 1 + ((yearFrac(b.start) - r.lo) / span) * 98;
+      const step = span > 60 ? 10 : span > 20 ? 5 : span > 8 ? 2 : 1;
+      for (let y = Math.ceil(r.lo / step) * step; y <= r.hi; y += step) {
+        axis += `<div class="bm-year" style="left:${1 + ((y - r.lo) / span) * 98}%"><span>${y}</span></div>`;
+      }
+    }
+    const sel = this.sel ? this.byId.get(this.sel) : null;
+    const ticks = sorted.map((b) => {
+      const inR = b.year >= this.y0 && b.year < this.y1;
+      const h = Math.min(56, 14 + Math.sqrt(b.n) * 5);
+      return `<button type="button" class="bm-tick${inR ? '' : ' is-out'}${b.id === this.sel ? ' is-sel' : ''}" data-battle="${b.id}"
+        style="left:${xOf(b)}%;--h:${h}px;--war:${this.wars.get(b.war)!.color}" aria-label="${esc(b.name)}, ${b.year}, ${b.n} scenarios" title="${esc(b.name)} ${b.year} · ${b.n} scen."></button>`;
+    }).join('');
+    const flag = sel && all.includes(sel)
+      ? `<span class="bm-flag" style="left:${xOf(sel)}%" data-right="${xOf(sel) > 80}">${esc(sel.name)} ${sel.year}</span>`
+      : '';
+    track.innerHTML = `<div class="bm-axis">${axis}</div>${ticks}${flag}`;
+    for (const [inp, val] of [[from, this.y0], [to, this.y1]] as [HTMLInputElement, number][]) {
+      inp.min = String(r.lo);
+      inp.max = String(r.hi);
+      inp.value = String(val);
+    }
+    fromOut.textContent = String(this.y0);
+    toOut.textContent = String(this.y1 - 1);
+  }
+
+  private renderPanel() {
+    const { panel } = this.el;
+    const b = this.sel ? this.byId.get(this.sel) : null;
+    if (!b) {
+      panel.innerHTML = `<div class="bm-empty"><h2 class="bm-h">No battle selected</h2>
+        <p>Pick a pin on the map, a tick on the timeline or a search result to see which scenarios of which games are set there.</p>
+        <p class="bm-fine">Only scenarios whose battle could be identified are shown. Hypothetical battles have a hollow pin.</p></div>`;
+      return;
+    }
+    const war = this.wars.get(b.war)!;
+    const near = this.battles.filter((o) => o.id !== b.id && Math.abs(o.lat - b.lat) < 0.15 && Math.abs(o.lon - b.lon) < 0.15);
+    const filtered = this.games.size ? b.games.filter((g) => this.games.has(g[0])) : b.games;
+    const others = b.games.length - filtered.length;
+    const games = filtered.map(([gid, rows]) => {
+      const g = this.data.games[gid];
+      const open = this.expanded.has(`${b.id}|${gid}`);
+      const shown = open ? rows : rows.slice(0, PAGE);
+      return `<section class="bm-game">
+        <div class="bm-game__head"><h3>${esc(g?.title ?? gid)}</h3><span class="bm-fine">${esc(g?.series ?? '')} · ${rows.length} scen.</span></div>
+        <ul class="bm-scen">${shown.map((r) => `<li><span class="bm-scen__title">${esc(r[1])}</span>
+          <span class="bm-fine">${[fmtDay(r[2]), r[3], r[4] == null ? '' : `${r[4]} turns`].filter(Boolean).map(esc).join(' · ')}</span></li>`).join('')}</ul>
+        ${rows.length > shown.length ? `<button type="button" class="bm-link" data-more="${esc(`${b.id}|${gid}`)}">Show all ${rows.length}</button>` : ''}
+      </section>`;
+    }).join('');
+    panel.innerHTML = `
+      <div class="bm-sel">
+        <button type="button" class="bm-close" data-close aria-label="Close">×</button>
+        <p class="bm-sel__war"><span class="bm-dot" style="--war:${war.color}"></span>${esc(war.name)} · ${fmtRange(b.start, b.end)}</p>
+        <h2 class="bm-sel__name">${esc(b.name)}</h2>
+        <p class="bm-sel__place">${esc(b.place)}${b.hypothetical ? ' · <em>hypothetical</em>' : ''}${b.naval ? ' · at sea' : ''}</p>
+        <div class="bm-stats"><div><b>${b.games.length}</b><span>${b.games.length === 1 ? 'game' : 'games'}</span></div><div><b>${b.n}</b><span>scenarios</span></div></div>
+      </div>
+      ${near.length ? `<div class="bm-near"><p class="bm-fine">Same ground, another time</p>${near.map((o) => `<button type="button" data-battle="${o.id}">${esc(o.name)} ${o.year}</button>`).join('')}</div>` : ''}
+      ${games}
+      ${others ? `<p class="bm-fine">Also in ${others} more ${others === 1 ? 'game' : 'games'} outside your game filter.</p>` : ''}
+      <p class="bm-note">Browse only. The free <a href="/picker/">WDS Scenario Picker</a> finds and launches these scenarios in the games you own.</p>`;
+  }
+}

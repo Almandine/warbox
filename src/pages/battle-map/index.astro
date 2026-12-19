@@ -1,0 +1,764 @@
+---
+/**
+ * Battle Map — every WDS scenario whose battle could be identified, on a world map and a
+ * timeline. Browse only: nothing here launches a game.
+ *
+ * The data and the map layers are static files in public/battle-map/, written by the WDS repo's
+ * tools/battle_map/export_site.py (never edited by hand here). The page is a shell; the client
+ * script (src/scripts/battle-map.ts) fetches the data and draws everything.
+ */
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Battle Map"
+  description="Every Wargame Design Studio scenario we could tie to a real battle, on a world map and a timeline. Filter by war, years and game."
+>
+  <div class="bm" data-battle-map data-base="/battle-map/">
+    <div class="bm-top">
+      <div class="bm-top__title">
+        <h1 class="bm-title">Battle Map</h1>
+        <p class="bm-fine" data-count aria-live="polite"></p>
+      </div>
+      <div class="bm-search">
+        <label class="bm-search__box">
+          <span class="visually-hidden">Search battles, places or games</span>
+          <input type="search" placeholder="Search battles, places or games" autocomplete="off" data-search />
+        </label>
+        <ul class="bm-results" data-results hidden></ul>
+      </div>
+    </div>
+    <p class="bm-status" data-status>Loading the battle map…</p>
+
+    <div class="bm-grid">
+      <aside class="bm-side" data-tree aria-label="Game filter"></aside>
+
+      <div class="bm-main">
+        <nav class="bm-chips" data-chips aria-label="Wars and eras"></nav>
+
+        <div class="bm-map" data-map tabindex="0" aria-label="World map of battles. Drag or use the arrow keys to pan, scroll or + and − to zoom.">
+          <div class="bm-rivers" data-rivers aria-hidden="true"></div>
+          <div class="bm-markers" data-markers></div>
+          <div class="bm-presets" data-presets></div>
+          <div class="bm-zoom">
+            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+          </div>
+          <p class="bm-mapnote" data-note></p>
+        </div>
+
+        <section class="bm-tl" aria-label="Timeline">
+          <div class="bm-tl__head">
+            <h2 class="bm-h2" data-tl-title></h2>
+            <span class="bm-fine" data-tl-hint></span>
+          </div>
+          <div class="bm-track" data-track></div>
+          <div class="bm-range">
+            <span class="bm-range__label">Years</span>
+            <label>From <input type="range" data-from /> <output data-from-out></output></label>
+            <label>To <input type="range" data-to /> <output data-to-out></output></label>
+            <button type="button" class="bm-btn" data-reset>Reset</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="bm-panel" data-panel aria-live="polite"></aside>
+    </div>
+
+    <p class="bm-credit">
+      Map data: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Battle locations were
+      placed by hand and may be approximate.
+    </p>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/battle-map.ts';
+</script>
+
+<style is:global>
+  .bm {
+    --bm-line: var(--wg-border);
+    max-width: 112rem;
+    margin-inline: auto;
+    padding: 1.25rem clamp(0.75rem, 2vw, 1.5rem) 2rem;
+  }
+  .bm-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .bm-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--wg-ink);
+  }
+  .bm-fine {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--wg-muted);
+  }
+  .bm-status {
+    margin: 0 0 0.75rem;
+    color: var(--wg-muted);
+  }
+  .bm-status:empty {
+    display: none;
+  }
+  .bm-h,
+  .bm-h2 {
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wg-muted);
+  }
+  .bm-h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--wg-ink);
+  }
+  .bm-link {
+    border: none;
+    background: none;
+    padding: 0.25rem;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--wg-accent);
+    cursor: pointer;
+  }
+  .bm-link:hover {
+    color: var(--wg-accent-strong);
+    text-decoration: underline;
+  }
+  .bm-btn {
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--wg-border);
+    border-radius: var(--radius);
+    background: var(--wg-bg);
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--wg-text);
+    cursor: pointer;
+  }
+  .bm-btn:hover {
+    background: var(--wg-surface);
+  }
+  .bm-dot {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-right: 0.4rem;
+    border-radius: 2px;
+    background: var(--war);
+    vertical-align: baseline;
+  }
+
+  /* search */
+  .bm-search {
+    position: relative;
+    flex: 0 1 26rem;
+  }
+  .bm-search__box input {
+    width: 100%;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--wg-border);
+    border-radius: var(--radius);
+    background: var(--wg-bg);
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--wg-text);
+  }
+  .bm-results {
+    position: absolute;
+    z-index: 20;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    border: 1px solid var(--wg-border);
+    border-radius: var(--radius);
+    background: var(--wg-bg);
+    box-shadow: 0 6px 20px rgb(from var(--wg-ink) r g b / 0.15);
+  }
+  .bm-results button {
+    display: block;
+    width: 100%;
+    padding: 0.4rem 0.5rem;
+    border: none;
+    border-radius: var(--radius);
+    background: none;
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    color: var(--wg-text);
+    cursor: pointer;
+  }
+  .bm-results button:hover {
+    background: var(--wg-surface);
+  }
+  .bm-results li.bm-fine {
+    padding: 0.4rem 0.5rem;
+  }
+
+  /* layout */
+  .bm-grid {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr) 24rem;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 1280px) {
+    .bm-grid {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+    .bm-panel {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 760px) {
+    .bm-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bm-side {
+      max-height: 16rem;
+    }
+  }
+
+  /* games tree */
+  .bm-side {
+    max-height: 48rem;
+    overflow-y: auto;
+    padding: 0.75rem;
+    border: 1px solid var(--wg-border);
+    border-radius: var(--radius-lg);
+    background: var(--wg-surface);
+  }
+  .bm-side__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .bm-side > .bm-fine {
+    margin-bottom: 0.5rem;
+  }
+  .bm-tree__head {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0;
+  }
+  .bm-tree__head label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-grow: 1;
+    cursor: pointer;
+  }
+  .bm-tree__toggle {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: none;
+    background: none;
+    color: var(--wg-muted);
+    cursor: pointer;
+  }
+  .bm-tree__name {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--wg-highlight);
+  }
+  .bm-tree__count {
+    font-size: 0.75rem;
+    color: var(--wg-faint);
+    white-space: nowrap;
+  }
+  .bm-tree__game {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 0.2rem 0 0.2rem 2rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .bm-side input[type='checkbox'] {
+    accent-color: var(--wg-accent);
+    margin: 0.15rem 0 0;
+  }
+
+  /* war chips */
+  .bm-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  .bm-chips {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+  .bm-chip {
+    flex-shrink: 0;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--wg-border);
+    border-bottom: 4px solid var(--war, var(--wg-ink));
+    border-radius: var(--radius);
+    background: var(--wg-bg);
+    font: inherit;
+    text-align: left;
+    color: var(--wg-text);
+    cursor: pointer;
+  }
+  .bm-chip[aria-pressed='true'] {
+    background: var(--wg-ink);
+    border-color: var(--wg-ink);
+    border-bottom-color: var(--war, var(--wg-ink));
+    color: var(--wg-on-accent);
+  }
+  .bm-chip__name {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .bm-chip__years {
+    display: block;
+    font-size: 0.72rem;
+    opacity: 0.8;
+  }
+
+  /* map */
+  .bm-map {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    border: 1px solid var(--wg-border);
+    border-radius: var(--radius-lg);
+    background: var(--wg-water);
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+  .bm-map.is-dragging {
+    cursor: grabbing;
+  }
+  .bm-map:focus-visible {
+    outline: 2px solid var(--wg-highlight);
+    outline-offset: 2px;
+  }
+  .bm-layer {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+  .bm-rivers,
+  .bm-markers {
+    position: absolute;
+    inset: 0;
+  }
+  .bm-rivers {
+    pointer-events: none;
+  }
+  .bm-markers {
+    pointer-events: none;
+  }
+  .bm-river {
+    position: absolute;
+    font-style: italic;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--wg-water-ink);
+    text-shadow:
+      0 0 3px var(--wg-land),
+      0 0 3px var(--wg-land),
+      0 0 2px var(--wg-land);
+    white-space: nowrap;
+  }
+  .bm-river.is-big {
+    font-size: 12px;
+  }
+  .bm-river.is-lake {
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .bm-mk {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--wg-bg);
+    border-radius: 50%;
+    background: var(--war);
+    box-shadow: 0 1px 3px rgb(from var(--wg-ink) r g b / 0.4);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .bm-mk.is-hyp {
+    background: var(--wg-bg);
+    border: 3px solid var(--war);
+  }
+  .bm-mk--cluster {
+    width: var(--s);
+    height: var(--s);
+    background: var(--wg-ink);
+    color: var(--wg-on-accent);
+    font: 600 12px var(--font-sans);
+  }
+  .bm-mk:hover {
+    z-index: 2;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  .bm-mk.is-sel {
+    z-index: 3;
+    box-shadow: 0 0 0 3px var(--wg-alert);
+  }
+  .bm-mk__label {
+    position: absolute;
+    transform: translate(12px, -50%);
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: rgb(from var(--wg-bg) r g b / 0.88);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--wg-ink);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .bm-presets,
+  .bm-zoom {
+    position: absolute;
+    top: 0.6rem;
+    display: flex;
+    border: 1px solid var(--wg-border);
+    border-radius: var(--radius);
+    background: var(--wg-bg);
+    overflow: hidden;
+  }
+  .bm-presets {
+    left: 0.6rem;
+    flex-wrap: wrap;
+    max-width: calc(100% - 5rem);
+  }
+  .bm-presets button {
+    height: 2rem;
+    padding: 0 0.65rem;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--wg-text);
+    cursor: pointer;
+  }
+  .bm-presets button[aria-pressed='true'] {
+    background: var(--wg-accent);
+    color: var(--wg-on-accent);
+  }
+  .bm-presets button[data-fit] {
+    border-left: 1px solid var(--wg-border);
+    font-weight: 600;
+    color: var(--wg-accent);
+  }
+  .bm-zoom {
+    right: 0.6rem;
+    flex-direction: column;
+  }
+  .bm-zoom button {
+    width: 2.4rem;
+    height: 2.4rem;
+    border: none;
+    background: none;
+    font-size: 1.25rem;
+    color: var(--wg-text);
+    cursor: pointer;
+  }
+  .bm-zoom button + button {
+    border-top: 1px solid var(--wg-border);
+  }
+  .bm-presets button:not([aria-pressed='true']):hover,
+  .bm-zoom button:hover {
+    background: var(--wg-surface);
+  }
+  .bm-mapnote {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    margin: 0;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius);
+    background: rgb(from var(--wg-bg) r g b / 0.9);
+    font-size: 0.75rem;
+    color: var(--wg-muted);
+  }
+
+  /* timeline */
+  .bm-tl {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--wg-border);
+    border-radius: var(--radius-lg);
+    background: var(--wg-surface);
+  }
+  .bm-tl__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .bm-track {
+    position: relative;
+    height: 6.5rem;
+    margin-top: 0.5rem;
+  }
+  .bm-axis {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.4rem;
+    border-top: 2px solid var(--wg-ink);
+  }
+  .bm-seg,
+  .bm-year {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid var(--wg-border);
+  }
+  .bm-seg span,
+  .bm-year span {
+    position: absolute;
+    left: 3px;
+    right: 1px;
+    top: 3px;
+    overflow: hidden;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--war, var(--wg-muted));
+  }
+  .bm-tick {
+    position: absolute;
+    bottom: 1.4rem;
+    width: 3px;
+    height: var(--h);
+    padding: 0;
+    transform: translateX(-50%);
+    border: none;
+    border-radius: 2px 2px 0 0;
+    background: var(--war);
+    cursor: pointer;
+  }
+  .bm-tick::before {
+    /* a wider hit area than the 3px bar */
+    content: '';
+    position: absolute;
+    inset: 0 -3px;
+  }
+  .bm-tick.is-out {
+    opacity: 0.25;
+  }
+  .bm-tick:hover {
+    width: 5px;
+  }
+  .bm-tick.is-sel {
+    width: 5px;
+    background: var(--wg-alert);
+  }
+  .bm-flag {
+    position: absolute;
+    top: 0;
+    transform: translateX(-4px);
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--wg-alert);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--wg-on-accent);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .bm-flag[data-right='true'] {
+    transform: translateX(calc(-100% + 4px));
+  }
+  .bm-range {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--wg-border);
+    font-size: 0.85rem;
+  }
+  .bm-range__label {
+    font-weight: 600;
+  }
+  .bm-range label {
+    display: flex;
+    flex: 1 1 12rem;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--wg-muted);
+  }
+  .bm-range input {
+    flex-grow: 1;
+    accent-color: var(--wg-accent);
+  }
+  .bm-range output {
+    width: 2.6rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--wg-text);
+  }
+
+  /* selected battle */
+  .bm-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 60rem;
+    overflow-y: auto;
+    padding: 1rem 1.1rem 1.25rem;
+    border: 1px solid var(--wg-border);
+    border-radius: var(--radius-lg);
+    background: var(--wg-bg);
+  }
+  .bm-empty p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+  }
+  .bm-sel {
+    position: relative;
+  }
+  .bm-close {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.4rem;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    background: none;
+    font-size: 1.3rem;
+    color: var(--wg-muted);
+    cursor: pointer;
+  }
+  .bm-sel__war {
+    margin: 0 0 0.3rem;
+    font-size: 0.8rem;
+    color: var(--wg-muted);
+  }
+  .bm-sel__name {
+    margin: 0;
+    padding-right: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1.1;
+    color: var(--wg-ink);
+  }
+  .bm-sel__place {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--wg-muted);
+  }
+  .bm-stats {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+  .bm-stats div {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    background: var(--wg-surface);
+  }
+  .bm-stats b {
+    display: block;
+    font-size: 1.35rem;
+    color: var(--wg-ink);
+  }
+  .bm-stats span {
+    font-size: 0.75rem;
+    color: var(--wg-muted);
+  }
+  .bm-near {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px dashed var(--wg-border);
+    border-radius: var(--radius);
+  }
+  .bm-near .bm-fine {
+    flex-basis: 100%;
+  }
+  .bm-near button {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--wg-border);
+    border-radius: 999px;
+    background: var(--wg-surface);
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--wg-text);
+    cursor: pointer;
+  }
+  .bm-game__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 2px solid var(--wg-ink);
+  }
+  .bm-game__head h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--wg-ink);
+  }
+  .bm-scen {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bm-scen li {
+    padding: 0.4rem 0.15rem;
+    border-bottom: 1px solid var(--wg-border);
+    font-size: 0.85rem;
+  }
+  .bm-scen li:last-child {
+    border-bottom: none;
+  }
+  .bm-scen__title {
+    display: block;
+  }
+  .bm-note {
+    margin: 0;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    background: var(--wg-surface);
+    font-size: 0.85rem;
+  }
+  .bm-credit {
+    margin: 1rem 0 0;
+    font-size: 0.75rem;
+    color: var(--wg-faint);
+  }
+</style>

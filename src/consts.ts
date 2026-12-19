@@ -50,6 +50,7 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Scenario Picker', href: '/picker/' },
+  { label: 'Battle Map', href: '/battle-map/' },
   { label: 'Links', href: '/links/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
