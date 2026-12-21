@@ -721,6 +721,27 @@ import Base from '../../layouts/Base.astro';
     font-size: 0.75rem;
     color: var(--wg-muted);
   }
+  .bm-wiki {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.75rem;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+  }
+  .bm-wiki .bm-fine {
+    flex-basis: 100%;
+  }
+  .bm-wiki a {
+    color: var(--wg-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .bm-wiki a::after {
+    content: ' ↗';
+    font-size: 0.75em;
+    color: var(--wg-muted);
+  }
   .bm-near {
     display: flex;
     flex-wrap: wrap;

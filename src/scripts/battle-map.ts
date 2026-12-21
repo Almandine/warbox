@@ -15,7 +15,7 @@ type Row = [number, string, string, string | null, number | null, string | null]
 interface War { id: string; name: string; short: string; start: number; end: number; color: string }
 interface Battle {
   id: string; name: string; place: string; lat: number; lon: number; start: string; end: string;
-  war: string; naval: boolean; hypothetical: boolean; games: [string, Row[]][];
+  war: string; naval: boolean; hypothetical: boolean; wikipedia?: string[]; games: [string, Row[]][];
   year: number; n: number; hay: string;
 }
 interface Game { title: string; series: string; is_demo: boolean; is_mod: boolean }
@@ -612,6 +612,14 @@ class BattleMap {
         ${rows.length > shown.length ? `<button type="button" class="bm-link" data-more="${esc(`${b.id}|${gid}`)}">Show all ${rows.length}</button>` : ''}
       </section>`;
     }).join('');
+    // Wikipedia: the battle's own article first, then the campaign / war it was part of
+    const wiki = (b.wikipedia ?? []).filter((u) => u.startsWith('https://en.wikipedia.org/wiki/'));
+    const wikiTitle = (u: string) => {
+      try { return decodeURIComponent(u.slice(30)).replace(/_/g, ' '); } catch { return u.slice(30).replace(/_/g, ' '); }
+    };
+    const wikiHtml = wiki.length
+      ? `<div class="bm-wiki"><span class="bm-fine">Wikipedia</span>${wiki.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(wikiTitle(u))}</a>`).join('')}</div>`
+      : '';
     panel.innerHTML = `
       <div class="bm-sel">
         <button type="button" class="bm-close" data-close aria-label="Close">×</button>
@@ -619,6 +627,7 @@ class BattleMap {
         <h2 class="bm-sel__name">${esc(b.name)}</h2>
         <p class="bm-sel__place">${esc(b.place)}${b.hypothetical ? ' · <em>hypothetical</em>' : ''}${b.naval ? ' · at sea' : ''}</p>
         <div class="bm-stats"><div><b>${b.games.length}</b><span>${b.games.length === 1 ? 'game' : 'games'}</span></div><div><b>${b.n}</b><span>scenarios</span></div></div>
+        ${wikiHtml}
       </div>
       ${near.length ? `<div class="bm-near"><p class="bm-fine">Same ground, another time</p>${near.map((o) => `<button type="button" data-battle="${o.id}">${esc(o.name)} ${o.year}</button>`).join('')}</div>` : ''}
       ${games}
