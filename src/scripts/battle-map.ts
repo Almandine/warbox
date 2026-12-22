@@ -11,6 +11,8 @@
  * Its height in degrees follows the map box's own shape: w * ar, where ar = box height / width.
  */
 
+import { SERIES_ICONS } from './battle-map-icons';
+
 type Row = [number, string, string, string | null, number | null, string | null];
 /** A phase, campaign or theatre of a bigger war ("Swedish phase", "Eastern Front"); may be split further. */
 interface Phase { id: string; name: string; start: number; end: number; phases?: Phase[] }
@@ -87,6 +89,11 @@ const phasePath = (x: { phases?: Phase[] }, id: string | null): Phase[] => {
   return [];
 };
 
+/** The series' icon, drawn from the sprite the constructor puts in the page. Empty for an unknown series. */
+const iconId = (series: string) => `bm-i-${series.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+const seriesIcon = (series: string | null | undefined) =>
+  series && SERIES_ICONS[series] ? `<svg class="bm-ico" viewBox="0 0 512 512" aria-hidden="true"><use href="#${iconId(series)}"/></svg>` : '';
+
 class BattleMap {
   private wars: Map<string, War>;
   private battles: Battle[];
@@ -140,6 +147,8 @@ class BattleMap {
       tlTitle: q('tl-title'), tlHint: q('tl-hint'), track: q('track'), from: q('from'), to: q('to'),
       fromOut: q('from-out'), toOut: q('to-out'), panel: q('panel'),
     };
+    root.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${
+      Object.entries(SERIES_ICONS).map(([s, d]) => `<symbol id="${iconId(s)}" viewBox="0 0 512 512">${d}</symbol>`).join('')}</svg>`);
     this.layers = ['base', 'r1', 'r2', 'r3'].map((n) => {
       const img = document.createElement('img');
       img.src = `${base}map-${n}.svg`;
@@ -254,6 +263,17 @@ class BattleMap {
   /** …and inside the year range: the map shows these. */
   private visible(list: Battle[]) {
     return list.filter((b) => b.year >= this.y0 && b.year < this.y1);
+  }
+
+  /** The series a battle's pin stands for: the one with most scenarios there, among the picked games if any. */
+  private seriesOf(b: Battle): string | null {
+    const n = new Map<string, number>();
+    for (const [gid, rows] of b.games) {
+      const s = this.data.games[gid]?.series;
+      if (s && (!this.games.size || this.games.has(gid))) n.set(s, (n.get(s) ?? 0) + rows.length);
+    }
+    const rank = (s: string) => SERIES_ORDER.indexOf(s);
+    return [...n].sort((x, y) => y[1] - x[1] || rank(x[0]) - rank(y[0]))[0]?.[0] ?? null;
   }
 
   private range() {
@@ -481,7 +501,7 @@ class BattleMap {
       return `<div class="bm-tree__series">
         <div class="bm-tree__head">
           <button type="button" class="bm-tree__toggle" data-open="${esc(s)}" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${esc(s)}">${open ? '▾' : '▸'}</button>
-          <label><input type="checkbox" data-series="${esc(s)}" ${on && on === ids.length ? 'checked' : ''} ${on && on < ids.length ? 'data-mixed' : ''}> <span class="bm-tree__name">${esc(s)}</span></label>
+          <label><input type="checkbox" data-series="${esc(s)}" ${on && on === ids.length ? 'checked' : ''} ${on && on < ids.length ? 'data-mixed' : ''}> ${seriesIcon(s)}<span class="bm-tree__name">${esc(s)}</span></label>
           <span class="bm-tree__count">${on ? `${on} of ${ids.length}` : ids.length}</span>
         </div>${rows}</div>`;
     }).join('');
@@ -618,23 +638,29 @@ class BattleMap {
         const lon = v.x0 + (l / 100) * v.w;
         const lat = v.y0 - (t / 100) * this.vh(v.w);
         const canZoom = !sameSpot && v.w > MIN_W * 1.5;
-        const size = Math.min(40, 24 + Math.log2(c.items.length) * 4);
+        // a group of one series' battles carries its icon above the number
+        const series = this.seriesOf(first);
+        const icon = c.items.every((b) => this.seriesOf(b) === series) ? seriesIcon(series) : '';
+        const size = Math.max(icon ? 32 : 0, Math.min(40, 24 + Math.log2(c.items.length) * 4));
         const names = c.items.slice(0, 6).map((b) => `${b.name} ${b.year}`).join(', ') + (c.items.length > 6 ? ', …' : '');
-        return `<button type="button" class="bm-mk bm-mk--cluster${isSel ? ' is-sel' : ''}" style="left:${l}%;top:${t}%;--s:${size}px"
+        return `<button type="button" class="bm-mk bm-mk--cluster${icon ? ' has-ico' : ''}${isSel ? ' is-sel' : ''}" style="left:${l}%;top:${t}%;--s:${size}px"
           ${canZoom ? `data-cluster="${lon},${lat}"` : `data-battle="${(isSel ? this.sel : first.id) ?? first.id}"`}
-          aria-label="${c.items.length} battles: ${esc(names)}${canZoom ? '. Zoom in' : ''}" title="${esc(names)}">${c.items.length}</button>`;
+          aria-label="${c.items.length} battles: ${esc(names)}${canZoom ? '. Zoom in' : ''}" title="${esc(names)}">${icon}<span>${c.items.length}</span></button>`;
       }
       let label = '';
       if (v.w <= 40) {
         const lw = (first.name.length + 5) * 6.5 + 12; // name, a space and the year
-        const clash = placed.some(([x, y, w]) => c.x + 12 < x + w && x < c.x + 12 + lw && Math.abs(y - c.y) < 16);
+        const clash = placed.some(([x, y, w]) => c.x + 16 < x + w && x < c.x + 16 + lw && Math.abs(y - c.y) < 16)
+          || cl.some((o) => o !== c && o.x + 13 > c.x + 16 && o.x - 13 < c.x + 16 + lw && Math.abs(o.y - c.y) < 21); // another pin in the way
         if (!clash || isSel) {
-          placed.push([c.x + 12, c.y, lw]);
+          placed.push([c.x + 16, c.y, lw]);
           label = `<button type="button" class="bm-mk__label" style="left:${l}%;top:${t}%" data-battle="${first.id}" tabindex="-1">${esc(first.name)} <span class="bm-mk__year">${first.year}</span></button>`;
         }
       }
+      const series = this.seriesOf(first);
+      const tip = `${first.name}, ${first.year}${series ? ` (${series})` : ''}`;
       return `<button type="button" class="bm-mk${isSel ? ' is-sel' : ''}${first.hypothetical ? ' is-hyp' : ''}" style="left:${l}%;top:${t}%;--war:${this.wars.get(first.war)!.color}"
-        data-battle="${first.id}" aria-label="${esc(first.name)}, ${first.year}" title="${esc(first.name)}, ${first.year}"></button>${label}`;
+        data-battle="${first.id}" aria-label="${esc(tip)}" title="${esc(tip)}">${seriesIcon(series)}</button>${label}`;
     }).join('');
     markers.innerHTML = html;
     note.textContent = `${inView.length} battles in view · ${v.w > 30 ? 'click a number to zoom in' : 'drag to pan, scroll to zoom'}`;
@@ -720,7 +746,10 @@ class BattleMap {
     if (!b) {
       panel.innerHTML = `<div class="bm-empty"><h2 class="bm-h">No battle selected</h2>
         <p>Pick a pin on the map, a tick on the timeline or a search result to see which scenarios of which games are set there.</p>
-        <p class="bm-fine">Only scenarios whose battle could be identified are shown. Hypothetical battles have a hollow pin.</p></div>`;
+        <p class="bm-fine">Only scenarios whose battle could be identified are shown. Hypothetical battles have a hollow pin.</p>
+        <h2 class="bm-h">Pins</h2>
+        <p class="bm-fine">The icon is the game series with the most scenarios there, the colour is the war.</p>
+        <ul class="bm-legend">${SERIES_ORDER.filter((s) => SERIES_ICONS[s]).map((s) => `<li>${seriesIcon(s)}${esc(s)}</li>`).join('')}</ul></div>`;
       return;
     }
     const war = this.wars.get(b.war)!;
@@ -733,7 +762,7 @@ class BattleMap {
       const open = this.expanded.has(`${b.id}|${gid}`);
       const shown = open ? rows : rows.slice(0, PAGE);
       return `<section class="bm-game">
-        <div class="bm-game__head"><h3>${esc(g?.title ?? gid)}</h3><span class="bm-fine">${esc(g?.series ?? '')} · ${rows.length} scen.</span></div>
+        <div class="bm-game__head"><h3>${esc(g?.title ?? gid)}</h3><span class="bm-fine">${seriesIcon(g?.series)}${esc(g?.series ?? '')} · ${rows.length} scen.</span></div>
         <ul class="bm-scen">${shown.map((r) => `<li><span class="bm-scen__title">${esc(r[1])}</span>
           <span class="bm-fine">${[fmtDay(r[2]), r[3], r[4] == null ? '' : `${r[4]} turns`].filter(Boolean).map(esc).join(' · ')}</span></li>`).join('')}</ul>
         ${rows.length > shown.length ? `<button type="button" class="bm-link" data-more="${esc(`${b.id}|${gid}`)}">Show all ${rows.length}</button>` : ''}

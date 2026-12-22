@@ -72,7 +72,9 @@ import Base from '../../layouts/Base.astro';
 
     <p class="bm-credit">
       Map data: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Battle locations were
-      placed by hand and may be approximate.
+      placed by hand and may be approximate. Icons by Lorc, Delapouite, Skoll and Cathelineau from{' '}
+      <a href="https://game-icons.net/">game-icons.net</a>, adapted, under{' '}
+      <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
     </p>
   </div>
 </Base>
@@ -561,22 +563,41 @@ import Base from '../../layouts/Base.astro';
     font-weight: 600;
     letter-spacing: 0.08em;
   }
+  .bm-ico {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+    fill: currentColor;
+  }
   .bm-mk {
     position: absolute;
-    width: 16px;
-    height: 16px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    width: 26px;
+    height: 26px;
     padding: 0;
     transform: translate(-50%, -50%);
     border: 2px solid var(--wg-bg);
     border-radius: 50%;
     background: var(--war);
+    color: var(--wg-on-accent);
     box-shadow: 0 1px 3px rgb(from var(--wg-ink) r g b / 0.4);
     cursor: pointer;
     pointer-events: auto;
   }
   .bm-mk.is-hyp {
     background: var(--wg-bg);
-    border: 3px solid var(--war);
+    border-color: var(--war);
+    color: var(--war);
+  }
+  .bm-mk .bm-ico {
+    width: 18px;
+    height: 18px;
+  }
+  .bm-mk--cluster .bm-ico {
+    width: 15px;
+    height: 15px;
   }
   .bm-mk--cluster {
     width: var(--s);
@@ -584,6 +605,40 @@ import Base from '../../layouts/Base.astro';
     background: var(--wg-ink);
     color: var(--wg-on-accent);
     font: 600 12px var(--font-sans);
+  }
+  .bm-mk--cluster.has-ico {
+    font-size: 10px;
+    line-height: 1;
+  }
+  .bm-legend {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+  }
+  .bm-empty .bm-fine + .bm-h {
+    margin-top: 1.25rem;
+  }
+  .bm-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .bm-legend .bm-ico {
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--wg-ink);
+  }
+  .bm-game__head .bm-ico {
+    margin-right: 0.3rem;
+    vertical-align: -0.2em;
+  }
+  .bm-tree__head .bm-ico {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--wg-ink);
   }
   .bm-mk:hover {
     z-index: 2;
@@ -595,7 +650,7 @@ import Base from '../../layouts/Base.astro';
   }
   .bm-mk__label {
     position: absolute;
-    transform: translate(12px, -50%);
+    transform: translate(16px, -50%);
     padding: 1px 5px;
     border-radius: 3px;
     background: rgb(from var(--wg-bg) r g b / 0.88);
@@ -617,10 +672,10 @@ import Base from '../../layouts/Base.astro';
     text-decoration: underline;
   }
   .bm-mk::before {
-    /* a larger hit area than the 16px dot */
+    /* a larger hit area than the 26px pin */
     content: '';
     position: absolute;
-    inset: -7px;
+    inset: -4px;
     border-radius: 50%;
   }
   .bm-presets,
