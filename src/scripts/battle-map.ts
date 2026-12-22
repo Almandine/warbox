@@ -12,13 +12,13 @@
  */
 
 type Row = [number, string, string, string | null, number | null, string | null];
-/** A phase, campaign or theatre of a bigger war ("Swedish phase", "Eastern Front"). */
-interface Phase { id: string; name: string; start: number; end: number }
+/** A phase, campaign or theatre of a bigger war ("Swedish phase", "Eastern Front"); may be split further. */
+interface Phase { id: string; name: string; start: number; end: number; phases?: Phase[] }
 interface War { id: string; name: string; short: string; start: number; end: number; color: string; phases?: Phase[] }
 interface Battle {
   id: string; name: string; place: string; lat: number; lon: number; start: string; end: string;
   war: string; phase: string | null; naval: boolean; hypothetical: boolean; wikipedia?: string[]; games: [string, Row[]][];
-  year: number; n: number; hay: string;
+  year: number; n: number; hay: string; phases: string[];
 }
 interface Game { title: string; series: string; is_demo: boolean; is_mod: boolean }
 interface Data { generated: string; wars: War[]; games: Record<string, Game>; battles: Battle[] }
@@ -77,6 +77,16 @@ const RIVER_MAXW = [150, 90, 50, 25, 14];
 const MIN_W = 1.5;
 const PAGE = 12; // scenarios shown per game before "Show all"
 
+/** The phases leading to `id`, outermost first: [Eastern Front, Battle of Kursk]. Empty if not found. */
+const phasePath = (x: { phases?: Phase[] }, id: string | null): Phase[] => {
+  for (const p of x.phases ?? []) {
+    if (p.id === id) return [p];
+    const sub = phasePath(p, id);
+    if (sub.length) return [p, ...sub];
+  }
+  return [];
+};
+
 class BattleMap {
   private wars: Map<string, War>;
   private battles: Battle[];
@@ -84,6 +94,7 @@ class BattleMap {
   private view: View = { ...VIEWS.europe };
   private war: string | null = null;
   private phase: string | null = null;
+  /** Open rows of the Wars list: a war id, or "war/phase" for a phase that is split further. */
   private openWars = new Set<string>();
   private tab: 'wars' | 'games' = 'wars';
   /** Scenario and battle counts, keyed by war id and by "war/phase". */
@@ -106,11 +117,12 @@ class BattleMap {
     this.battles = data.battles.map((b) => ({
       ...b,
       year: +b.start.slice(0, 4),
+      phases: phasePath(this.wars.get(b.war)!, b.phase).map((p) => p.id),
       n: b.games.reduce((a, g) => a + g[1].length, 0),
       hay: fold(`${b.name} ${b.place} ${b.games.map((g) => data.games[g[0]]?.title ?? '').join(' ')}`),
     }));
     for (const b of this.battles) {
-      for (const k of b.phase ? [b.war, `${b.war}/${b.phase}`] : [b.war]) {
+      for (const k of [b.war, ...b.phases.map((p) => `${b.war}/${p}`)]) {
         const c = this.tally.get(k) ?? { n: 0, b: 0 };
         this.tally.set(k, { n: c.n + b.n, b: c.b + 1 });
       }
@@ -199,7 +211,7 @@ class BattleMap {
     if (id && !quiet) {
       const b = this.byId.get(id)!;
       // bring it into the filter and the view if it is outside them
-      if (this.war && (this.war !== b.war || (this.phase && this.phase !== b.phase))) {
+      if (this.war && (this.war !== b.war || (this.phase && !b.phases.includes(this.phase)))) {
         this.phase = null;
         if (this.war !== b.war) this.war = null;
         this.renderWars();
@@ -233,7 +245,7 @@ class BattleMap {
     return this.battles.filter(
       (b) =>
         (!this.war || b.war === this.war) &&
-        (!this.phase || b.phase === this.phase) &&
+        (!this.phase || b.phases.includes(this.phase)) &&
         (!this.games.size || b.games.some((g) => this.games.has(g[0]))) &&
         (!q || b.hay.includes(q)),
     );
@@ -248,14 +260,14 @@ class BattleMap {
     const w = this.picked();
     if (!w) return { lo: this.yMin, hi: this.yMax };
     // a what-if can lie outside the war's own years: keep it in reach
-    const ys = this.battles.filter((b) => b.war === this.war && (!this.phase || b.phase === this.phase)).map((b) => b.year);
+    const ys = this.battles.filter((b) => b.war === this.war && (!this.phase || b.phases.includes(this.phase))).map((b) => b.year);
     return { lo: Math.min(w.start, ...ys), hi: Math.max(w.end, ...ys) + 1 };
   }
 
   /** The war or phase the map is filtered to, if any. */
   private picked(): War | Phase | null {
     const w = this.war ? this.wars.get(this.war)! : null;
-    return w?.phases?.find((p) => p.id === this.phase) ?? w;
+    return (w && phasePath(w, this.phase).at(-1)) ?? w;
   }
 
   /** Filter to a war, one phase of it, or (null) all history. */
@@ -265,7 +277,7 @@ class BattleMap {
     // a war and a game selection override each other: a war shows every game's scenarios
     if (war) {
       this.games.clear();
-      this.openWars = new Set([war]);
+      this.openWars = new Set([war, ...phasePath(this.wars.get(war)!, phase).map((p) => `${war}/${p.id}`)]);
       this.renderTree();
     }
     const r = this.range();
@@ -519,11 +531,21 @@ class BattleMap {
     const html = list.map((w, i) => {
       const mine = this.war === w.id;
       const open = this.openWars.has(w.id);
-      const phases = w.phases ?? [];
+      const path = mine ? phasePath(w, this.phase).map((p) => p.id) : [];
+      const toggle = (key: string, name: string, isOpen: boolean) =>
+        `<button type="button" class="bm-wars__toggle" data-toggle="${key}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Collapse' : 'Expand'} ${esc(name)}">${isOpen ? '▾' : '▸'}</button>`;
+      const sub = (list: Phase[]): string => `<div class="bm-wars__sub">${list.map((p) => {
+        const key = `${w.id}/${p.id}`;
+        const cls = `bm-war--phase${p.phases ? ' is-group' : ''}${path.includes(p.id) && p.id !== this.phase ? ' is-parent' : ''}`;
+        const isOpen = this.openWars.has(key);
+        return `<div class="bm-wars__item">${p.phases ? toggle(key, p.name, isOpen) : ''}
+          ${row(p, key, `data-war="${w.id}" data-phase="${p.id}"`, cls, mine && this.phase === p.id)}
+          ${p.phases && isOpen ? sub(p.phases) : ''}</div>`;
+      }).join('')}</div>`;
       return `<div class="bm-wars__item${i && century(list[i - 1]) !== century(w) ? ' is-gap' : ''}" style="--war:${w.color}">
-        ${phases.length ? `<button type="button" class="bm-tree__toggle" data-toggle="${w.id}" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${esc(w.name)}">${open ? '▾' : '▸'}</button>` : ''}
-        ${row(w, w.id, `data-war="${w.id}"`, mine && this.phase ? 'is-parent' : '', mine && !this.phase)}
-        ${open ? phases.map((p) => row(p, `${w.id}/${p.id}`, `data-war="${w.id}" data-phase="${p.id}"`, 'bm-war--phase', mine && this.phase === p.id)).join('') : ''}
+        ${w.phases ? toggle(w.id, w.name, open) : ''}
+        ${row(w, w.id, `data-war="${w.id}"`, `${w.phases ? 'is-group' : ''}${mine && this.phase ? ' is-parent' : ''}`, mine && !this.phase)}
+        ${w.phases && open ? sub(w.phases) : ''}
       </div>`;
     }).join('');
     // the list is redrawn whole: put the keyboard focus back on the row it was on
@@ -702,7 +724,7 @@ class BattleMap {
       return;
     }
     const war = this.wars.get(b.war)!;
-    const phase = war.phases?.find((p) => p.id === b.phase);
+    const phase = phasePath(war, b.phase).map((p) => p.name).join(', ');
     const near = this.battles.filter((o) => o.id !== b.id && Math.abs(o.lat - b.lat) < 0.15 && Math.abs(o.lon - b.lon) < 0.15);
     const filtered = this.games.size ? b.games.filter((g) => this.games.has(g[0])) : b.games;
     const others = b.games.length - filtered.length;
@@ -728,7 +750,7 @@ class BattleMap {
     panel.innerHTML = `
       <div class="bm-sel">
         <button type="button" class="bm-close" data-close aria-label="Close">×</button>
-        <p class="bm-sel__war"><span class="bm-dot" style="--war:${war.color}"></span>${esc(war.name)}${phase ? `: ${esc(phase.name)}` : ''} · ${fmtRange(b.start, b.end)}</p>
+        <p class="bm-sel__war"><span class="bm-dot" style="--war:${war.color}"></span>${esc(war.name)}${phase ? `: ${esc(phase)}` : ''} · ${fmtRange(b.start, b.end)}</p>
         <h2 class="bm-sel__name">${esc(b.name)}</h2>
         <p class="bm-sel__place">${esc(b.place)}${b.hypothetical ? ' · <em>hypothetical</em>' : ''}${b.naval ? ' · at sea' : ''}</p>
         <div class="bm-stats"><div><b>${b.games.length}</b><span>${b.games.length === 1 ? 'game' : 'games'}</span></div><div><b>${b.n}</b><span>scenarios</span></div></div>

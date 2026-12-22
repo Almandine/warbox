@@ -324,13 +324,45 @@ import Base from '../../layouts/Base.astro';
   .bm-wars__item.is-gap {
     margin-top: 0.45rem;
   }
-  .bm-wars__item > .bm-tree__toggle {
+  .bm-wars__toggle {
     position: absolute;
-    left: 0;
-    top: 0;
-    height: 1.8rem;
+    z-index: 1;
+    left: 0.1rem;
+    top: 0.3rem;
+    width: 1.2rem;
+    height: 1.2rem;
     padding: 0;
-    font-size: 1rem;
+    border: 1px solid rgb(from var(--wg-ink) r g b / 0.3);
+    border-radius: var(--radius);
+    background: var(--wg-bg);
+    font-size: 1.15rem;
+    line-height: 0.9;
+    color: var(--wg-ink);
+    cursor: pointer;
+  }
+  .bm-wars__toggle:hover,
+  .bm-wars__toggle[aria-expanded='true'] {
+    border-color: var(--wg-ink);
+    background: var(--wg-ink);
+    color: var(--wg-on-accent);
+  }
+  /* the phases of an open war: one tinted block, edged in the war's colour */
+  .bm-wars__sub {
+    position: relative;
+    margin: 0.15rem 0 0.5rem;
+    border-radius: var(--radius);
+    background: rgb(from var(--war) r g b / 0.09);
+    box-shadow: inset 3px 0 0 var(--war);
+  }
+  .bm-wars__sub .bm-wars__toggle {
+    left: 0.2rem;
+    top: 0.2rem;
+  }
+  .bm-wars__sub .bm-wars__sub {
+    margin: 0 0 0.3rem;
+  }
+  .bm-wars__sub .bm-wars__sub .bm-war__name {
+    padding-left: 1.4rem;
   }
   .bm-war {
     display: flex;
@@ -357,6 +389,11 @@ import Base from '../../layouts/Base.astro';
   .bm-war--phase .bm-war__name {
     padding-left: 0.6rem;
   }
+  /* a war or theatre that opens into parts, against one that does not */
+  .bm-war.is-group {
+    font-weight: 700;
+    color: var(--wg-ink);
+  }
   .bm-war--all {
     font-weight: 600;
   }
@@ -369,7 +406,6 @@ import Base from '../../layouts/Base.astro';
   }
   .bm-war.is-parent {
     background: rgb(from var(--wg-ink) r g b / 0.1);
-    font-weight: 600;
   }
   .bm-war[aria-pressed='true'] {
     background: var(--wg-ink);
