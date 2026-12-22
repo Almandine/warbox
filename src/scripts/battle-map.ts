@@ -1,6 +1,6 @@
 /**
  * Battle Map — client side. Browse-only: every WDS scenario that could be tied to a real battle,
- * on a world map and a timeline, filtered by war, years and games.
+ * on a world map and a timeline, filtered by war (and its phases), years and games.
  *
  * Data (all static, under public/battle-map/, produced in the WDS repo by tools/battle_map/):
  *   battles.json  wars, games and battles with their scenarios
@@ -12,10 +12,12 @@
  */
 
 type Row = [number, string, string, string | null, number | null, string | null];
-interface War { id: string; name: string; short: string; start: number; end: number; color: string }
+/** A phase, campaign or theatre of a bigger war ("Swedish phase", "Eastern Front"). */
+interface Phase { id: string; name: string; start: number; end: number }
+interface War { id: string; name: string; short: string; start: number; end: number; color: string; phases?: Phase[] }
 interface Battle {
   id: string; name: string; place: string; lat: number; lon: number; start: string; end: string;
-  war: string; naval: boolean; hypothetical: boolean; wikipedia?: string[]; games: [string, Row[]][];
+  war: string; phase: string | null; naval: boolean; hypothetical: boolean; wikipedia?: string[]; games: [string, Row[]][];
   year: number; n: number; hay: string;
 }
 interface Game { title: string; series: string; is_demo: boolean; is_mod: boolean }
@@ -81,6 +83,11 @@ class BattleMap {
   private byId: Map<string, Battle>;
   private view: View = { ...VIEWS.europe };
   private war: string | null = null;
+  private phase: string | null = null;
+  private openWars = new Set<string>();
+  private tab: 'wars' | 'games' = 'wars';
+  /** Scenario and battle counts, keyed by war id and by "war/phase". */
+  private tally = new Map<string, { n: number; b: number }>();
   private y0: number;
   private y1: number;
   private yMin: number;
@@ -102,6 +109,12 @@ class BattleMap {
       n: b.games.reduce((a, g) => a + g[1].length, 0),
       hay: fold(`${b.name} ${b.place} ${b.games.map((g) => data.games[g[0]]?.title ?? '').join(' ')}`),
     }));
+    for (const b of this.battles) {
+      for (const k of b.phase ? [b.war, `${b.war}/${b.phase}`] : [b.war]) {
+        const c = this.tally.get(k) ?? { n: 0, b: 0 };
+        this.tally.set(k, { n: c.n + b.n, b: c.b + 1 });
+      }
+    }
     this.byId = new Map(this.battles.map((b) => [b.id, b]));
     this.yMin = Math.floor(Math.min(...this.battles.map((b) => b.year)) / 10) * 10;
     this.yMax = Math.ceil((Math.max(...this.battles.map((b) => b.year)) + 1) / 10) * 10;
@@ -110,7 +123,7 @@ class BattleMap {
 
     const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(`[data-${s}]`)!;
     this.el = {
-      status: q('status'), search: q('search'), results: q('results'), tree: q('tree'), chips: q('chips'),
+      status: q('status'), search: q('search'), results: q('results'), tree: q('tree'), warList: q('wars'), tabs: q('tabs'),
       map: q('map'), markers: q('markers'), rivers: q('rivers'), presets: q('presets'), note: q('note'),
       tlTitle: q('tl-title'), tlHint: q('tl-hint'), track: q('track'), from: q('from'), to: q('to'),
       fromOut: q('from-out'), toOut: q('to-out'), panel: q('panel'),
@@ -132,6 +145,8 @@ class BattleMap {
     }
     this.wire();
     this.renderTree();
+    this.renderWars();
+    this.renderTabs();
     this.render();
     this.el.status.textContent = '';
   }
@@ -184,7 +199,11 @@ class BattleMap {
     if (id && !quiet) {
       const b = this.byId.get(id)!;
       // bring it into the filter and the view if it is outside them
-      if (this.war && this.war !== b.war) this.war = null;
+      if (this.war && (this.war !== b.war || (this.phase && this.phase !== b.phase))) {
+        this.phase = null;
+        if (this.war !== b.war) this.war = null;
+        this.renderWars();
+      }
       if (b.year < this.y0) this.y0 = Math.floor(b.year / 10) * 10;
       if (b.year >= this.y1) this.y1 = b.year + 1;
       const p = this.pos(b);
@@ -214,6 +233,7 @@ class BattleMap {
     return this.battles.filter(
       (b) =>
         (!this.war || b.war === this.war) &&
+        (!this.phase || b.phase === this.phase) &&
         (!this.games.size || b.games.some((g) => this.games.has(g[0]))) &&
         (!q || b.hay.includes(q)),
     );
@@ -225,14 +245,42 @@ class BattleMap {
   }
 
   private range() {
+    const w = this.picked();
+    if (!w) return { lo: this.yMin, hi: this.yMax };
+    // a what-if can lie outside the war's own years: keep it in reach
+    const ys = this.battles.filter((b) => b.war === this.war && (!this.phase || b.phase === this.phase)).map((b) => b.year);
+    return { lo: Math.min(w.start, ...ys), hi: Math.max(w.end, ...ys) + 1 };
+  }
+
+  /** The war or phase the map is filtered to, if any. */
+  private picked(): War | Phase | null {
     const w = this.war ? this.wars.get(this.war)! : null;
-    return w ? { lo: w.start, hi: w.end + 1 } : { lo: this.yMin, hi: this.yMax };
+    return w?.phases?.find((p) => p.id === this.phase) ?? w;
+  }
+
+  /** Filter to a war, one phase of it, or (null) all history. */
+  private pickWar(war: string | null, phase: string | null = null) {
+    this.war = war;
+    this.phase = phase;
+    // a war and a game selection override each other: a war shows every game's scenarios
+    if (war) {
+      this.games.clear();
+      this.openWars = new Set([war]);
+      this.renderTree();
+    }
+    const r = this.range();
+    this.y0 = r.lo;
+    this.y1 = r.hi;
+    this.renderWars();
+    this.renderTabs();
+    this.fitTo(this.visible(this.base()));
+    this.schedule();
   }
 
   // ------------------------------------------------------------ events
 
   private wire() {
-    const { map, search, results, chips, presets, tree, track, from, to, panel } = this.el;
+    const { map, search, results, warList, tabs, presets, tree, track, from, to, panel } = this.el;
     // pan
     let drag: { x: number; y: number; v: View; W: number; moved: boolean } | null = null;
     map.addEventListener('pointerdown', (e) => {
@@ -301,17 +349,29 @@ class BattleMap {
     });
 
     // wars
-    chips.addEventListener('click', (e) => {
+    warList.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
       if (!btn) return;
-      this.war = btn.dataset.war || null;
-      // a war and a game selection override each other: a war shows every game's scenarios
-      if (this.war) { this.games.clear(); this.renderTree(); }
-      const r = this.range();
-      this.y0 = r.lo;
-      this.y1 = r.hi;
-      this.fitTo(this.visible(this.base()));
-      this.schedule();
+      const { toggle, war, phase } = btn.dataset;
+      if (toggle) {
+        if (!this.openWars.delete(toggle)) this.openWars.add(toggle);
+        this.renderWars();
+      } else if (phase) this.pickWar(war!, this.war === war && this.phase === phase ? null : phase);
+      else this.pickWar(war && !(this.war === war && !this.phase) ? war : null);
+    });
+
+    // Wars | Games
+    const showTab = (tab: string | undefined) => {
+      if (tab !== 'wars' && tab !== 'games') return;
+      this.tab = tab;
+      this.renderTabs();
+    };
+    tabs.addEventListener('click', (e) => showTab((e.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.tab));
+    tabs.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      showTab(this.tab === 'wars' ? 'games' : 'wars');
+      tabs.querySelector<HTMLButtonElement>('[aria-selected="true"]')!.focus();
     });
 
     // games tree
@@ -327,6 +387,7 @@ class BattleMap {
       }
       this.dropWar();
       this.renderTree();
+      this.renderTabs();
       this.schedule();
     });
     tree.addEventListener('click', (e) => {
@@ -339,6 +400,7 @@ class BattleMap {
         else this.openSeries.add(s);
       }
       this.renderTree();
+      this.renderTabs();
       this.schedule();
     });
 
@@ -383,8 +445,10 @@ class BattleMap {
   private dropWar() {
     if (!this.war || !this.games.size) return;
     this.war = null;
+    this.phase = null;
     this.y0 = this.yMin;
     this.y1 = this.yMax;
+    this.renderWars();
   }
 
   private gamesOf(series: string) {
@@ -421,22 +485,61 @@ class BattleMap {
     const nScen = vis.reduce((a, b) => a + b.n, 0);
     this.root.querySelector('[data-count]')!.textContent =
       `${vis.length.toLocaleString('en')} of ${this.battles.length.toLocaleString('en')} battles · ${nScen.toLocaleString('en')} scenarios`;
-    this.renderChips();
     this.renderResults(all);
     this.renderMap(vis);
     this.renderTimeline(all);
     this.renderPanel();
   }
 
-  private renderChips() {
-    const counts = new Map<string, number>();
-    this.battles.forEach((b) => counts.set(b.war, (counts.get(b.war) ?? 0) + 1));
-    const chip = (id: string, name: string, years: string, color: string | null) =>
-      `<button type="button" class="bm-chip" data-war="${id}" aria-pressed="${(this.war ?? '') === id}" ${color ? `style="--war:${color}"` : ''}>
-        <span class="bm-chip__name">${esc(name)}</span><span class="bm-chip__years">${years}</span></button>`;
-    this.el.chips.innerHTML =
-      chip('', 'All history', `${this.yMin}–${this.yMax}`, null) +
-      this.data.wars.filter((w) => counts.get(w.id)).map((w) => chip(w.id, w.short, `${w.start}–${w.end}`, w.color)).join('');
+  private renderTabs() {
+    this.el.tabs.querySelectorAll<HTMLButtonElement>('button').forEach((b) => {
+      const on = b.dataset.tab === this.tab;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (b.dataset.tab === 'games') b.textContent = this.games.size ? `Games (${this.games.size})` : 'Games';
+    });
+    this.el.warList.hidden = this.tab !== 'wars';
+    this.el.tree.hidden = this.tab !== 'games';
+  }
+
+  /** The wars in time order: years, a circle whose area follows the scenario count, name, count. */
+  private renderWars() {
+    const list = this.data.wars.filter((w) => this.tally.has(w.id)).sort((a, b) => a.start - b.start || a.end - b.end);
+    const max = Math.max(...list.map((w) => this.tally.get(w.id)!.n));
+    const num = (n: number) => n.toLocaleString('en');
+    const years = (x: { start: number; end: number }) => (x.start === x.end ? `${x.start}` : `${x.start}–${x.end}`);
+    const row = (x: War | Phase, key: string, attrs: string, cls: string, on: boolean) => {
+      const c = this.tally.get(key) ?? { n: 0, b: 0 };
+      const tip = `${x.name}, ${years(x)}: ${num(c.n)} ${c.n === 1 ? 'scenario' : 'scenarios'}, ${num(c.b)} ${c.b === 1 ? 'battle' : 'battles'}`;
+      return `<button type="button" class="bm-war ${cls}" ${attrs} aria-pressed="${on}" title="${esc(tip)}">
+        <span class="bm-war__years">${years(x)}</span><span class="bm-war__dot"><i style="--d:${(5 + Math.sqrt(c.n / max) * 17).toFixed(1)}px"></i></span>
+        <span class="bm-war__name">${esc(x.name)}</span><span class="bm-war__n">${num(c.n)}</span></button>`;
+    };
+    const century = (w: War) => Math.floor((w.start + 6) / 100);
+    const html = list.map((w, i) => {
+      const mine = this.war === w.id;
+      const open = this.openWars.has(w.id);
+      const phases = w.phases ?? [];
+      return `<div class="bm-wars__item${i && century(list[i - 1]) !== century(w) ? ' is-gap' : ''}" style="--war:${w.color}">
+        ${phases.length ? `<button type="button" class="bm-tree__toggle" data-toggle="${w.id}" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${esc(w.name)}">${open ? '▾' : '▸'}</button>` : ''}
+        ${row(w, w.id, `data-war="${w.id}"`, mine && this.phase ? 'is-parent' : '', mine && !this.phase)}
+        ${open ? phases.map((p) => row(p, `${w.id}/${p.id}`, `data-war="${w.id}" data-phase="${p.id}"`, 'bm-war--phase', mine && this.phase === p.id)).join('') : ''}
+      </div>`;
+    }).join('');
+    // the list is redrawn whole: put the keyboard focus back on the row it was on
+    const { warList } = this.el;
+    const f = warList.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset : null;
+    const total = this.battles.reduce((a, b) => a + b.n, 0);
+    warList.innerHTML = `<div class="bm-wars__head bm-fine"><span>Years</span><span>Scenarios</span></div>
+      <button type="button" class="bm-war bm-war--all" data-war="" aria-pressed="${!this.war}">
+        <span class="bm-war__years">${this.battles[0].year}–${this.battles[this.battles.length - 1].year}</span>
+        <span class="bm-war__name">All history</span><span class="bm-war__n">${num(total)}</span></button>
+      <div class="bm-wars">${html}</div>`;
+    if (f) {
+      [...warList.querySelectorAll<HTMLButtonElement>('button')]
+        .find((b) => b.dataset.toggle === f.toggle && b.dataset.war === f.war && b.dataset.phase === f.phase)
+        ?.focus({ preventScroll: true });
+    }
   }
 
   private renderResults(all: Battle[]) {
@@ -540,8 +643,9 @@ class BattleMap {
   private renderTimeline(all: Battle[]) {
     const { track, from, to, fromOut, toOut, tlTitle, tlHint } = this.el;
     const r = this.range();
-    const w = this.war ? this.wars.get(this.war)! : null;
-    tlTitle.textContent = w ? `${w.name}, ${w.start}–${w.end}` : 'All history';
+    const w = this.picked();
+    const war = this.war ? this.wars.get(this.war)! : null;
+    tlTitle.textContent = w ? `${w === war ? '' : `${war!.name}: `}${w.name}, ${w.start === w.end ? w.start : `${w.start}–${w.end}`}` : 'All history';
     tlHint.textContent = w ? 'Drawn to scale. Pick a tick to open the battle.' : 'Each war gets room for its battles, not its years.';
     const sorted = all.slice().sort((a, b) => a.start.localeCompare(b.start));
     let xOf: (b: Battle) => number;
@@ -598,6 +702,7 @@ class BattleMap {
       return;
     }
     const war = this.wars.get(b.war)!;
+    const phase = war.phases?.find((p) => p.id === b.phase);
     const near = this.battles.filter((o) => o.id !== b.id && Math.abs(o.lat - b.lat) < 0.15 && Math.abs(o.lon - b.lon) < 0.15);
     const filtered = this.games.size ? b.games.filter((g) => this.games.has(g[0])) : b.games;
     const others = b.games.length - filtered.length;
@@ -623,7 +728,7 @@ class BattleMap {
     panel.innerHTML = `
       <div class="bm-sel">
         <button type="button" class="bm-close" data-close aria-label="Close">×</button>
-        <p class="bm-sel__war"><span class="bm-dot" style="--war:${war.color}"></span>${esc(war.name)} · ${fmtRange(b.start, b.end)}</p>
+        <p class="bm-sel__war"><span class="bm-dot" style="--war:${war.color}"></span>${esc(war.name)}${phase ? `: ${esc(phase.name)}` : ''} · ${fmtRange(b.start, b.end)}</p>
         <h2 class="bm-sel__name">${esc(b.name)}</h2>
         <p class="bm-sel__place">${esc(b.place)}${b.hypothetical ? ' · <em>hypothetical</em>' : ''}${b.naval ? ' · at sea' : ''}</p>
         <div class="bm-stats"><div><b>${b.games.length}</b><span>${b.games.length === 1 ? 'game' : 'games'}</span></div><div><b>${b.n}</b><span>scenarios</span></div></div>
