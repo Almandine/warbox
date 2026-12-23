@@ -42,9 +42,11 @@ import Base from '../../layouts/Base.astro';
 
       <div class="bm-main">
         <div class="bm-map" data-map tabindex="0" aria-label="World map of battles. Drag or use the arrow keys to pan, scroll or + and − to zoom.">
-          <div class="bm-rivers" data-seas aria-hidden="true"></div>
-          <div class="bm-rivers" data-rivers aria-hidden="true"></div>
-          <div class="bm-markers" data-markers></div>
+          <div class="bm-stage" data-stage>
+            <div class="bm-rivers" data-seas aria-hidden="true"></div>
+            <div class="bm-rivers" data-rivers aria-hidden="true"></div>
+            <div class="bm-markers" data-markers></div>
+          </div>
           <div class="bm-presets" data-presets></div>
           <div class="bm-zoom">
             <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
@@ -533,10 +535,15 @@ import Base from '../../layouts/Base.astro';
     max-width: none;
     pointer-events: none;
   }
+  .bm-stage,
   .bm-rivers,
   .bm-markers {
     position: absolute;
     inset: 0;
+  }
+  .bm-map.is-dragging .bm-stage {
+    /* its own layer, so a drag slides it without repainting; only then, because it makes zooming stutter */
+    will-change: transform;
   }
   .bm-rivers {
     pointer-events: none;

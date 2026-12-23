@@ -86,6 +86,20 @@ const RIVER_MAXW = [150, 90, 50, 25, 14];
 const BIG_LAKE_MAXW = 150;
 const MIN_W = 1.5;
 const PAGE = 12; // scenarios shown per game before "Show all"
+/** How far beyond the map box pins are drawn, as a share of it: what a drag can slide into view before a redraw. */
+const MARGIN = 0.25;
+/** The widest view, in degrees, at which each map layer shows (base, then the river layers). */
+const LAYER_MAXW = [Infinity, 120, 60, 28];
+/**
+ * What a change makes stale. Each redraw does only its own part, because rebuilding everything on every
+ * pointer move is what made the map slow:
+ *   list   the war, games or search filter: everything
+ *   years  the year range: count, map, which ticks are faded
+ *   sel    the selected battle: map, ticks, panel
+ *   view   pan or zoom: the map only
+ *   panel  the detail panel only
+ */
+type Part = 'list' | 'years' | 'sel' | 'view' | 'panel';
 
 /** The phases leading to `id`, outermost first: [Eastern Front, Battle of Kursk]. Empty if not found. */
 const phasePath = (x: { phases?: Phase[] }, id: string | null): Phase[] => {
@@ -124,8 +138,18 @@ class BattleMap {
   private sel: string | null = null;
   private expanded = new Set<string>();
   private frame = 0;
+  private stale = new Set<Part>(['list']);
+  /** Battles passing the filters, and those also inside the year range; refreshed by render(). */
+  private all: Battle[] = [];
+  private vis: Battle[] = [];
+  /** The view the map was last drawn for; while dragging, the drawing is slid from there. */
+  private drawn: View | null = null;
+  private dragging = false;
+  private ticks = new Map<string, HTMLElement>();
+  private tickX: (b: Battle) => number = () => 0;
+  private seriesMemo = new Map<Battle, string | null>();
   private el: Record<string, HTMLElement>;
-  private layers: HTMLImageElement[];
+  private layers: { img: HTMLImageElement; src: string }[];
 
   constructor(private root: HTMLElement, base: string, private data: Data, private labels: Labels) {
     this.wars = new Map(data.wars.map((w) => [w.id, w]));
@@ -151,7 +175,7 @@ class BattleMap {
     const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(`[data-${s}]`)!;
     this.el = {
       status: q('status'), search: q('search'), results: q('results'), tree: q('tree'), warList: q('wars'), tabs: q('tabs'),
-      map: q('map'), markers: q('markers'), rivers: q('rivers'), presets: q('presets'), seas: q('seas'), note: q('note'),
+      map: q('map'), stage: q('stage'), markers: q('markers'), rivers: q('rivers'), presets: q('presets'), seas: q('seas'), note: q('note'),
       tlTitle: q('tl-title'), tlHint: q('tl-hint'), track: q('track'), from: q('from'), to: q('to'),
       fromOut: q('from-out'), toOut: q('to-out'), panel: q('panel'),
     };
@@ -159,13 +183,12 @@ class BattleMap {
       Object.entries(SERIES_ICONS).map(([s, d]) => `<symbol id="${iconId(s)}" viewBox="0 0 512 512">${d}</symbol>`).join('')}</svg>`);
     this.layers = ['base', 'r1', 'r2', 'r3'].map((n) => {
       const img = document.createElement('img');
-      img.src = `${base}map-${n}.svg`;
       img.alt = '';
       img.className = 'bm-layer';
       img.draggable = false;
       img.decoding = 'async';
-      this.el.map.insertBefore(img, this.el.seas);
-      return img;
+      this.el.stage.insertBefore(img, this.el.seas);
+      return { img, src: `${base}map-${n}.svg` }; // fetched once the view comes near needing it
     });
 
     const fromUrl = new URLSearchParams(location.search).get('battle');
@@ -182,7 +205,8 @@ class BattleMap {
 
   // ------------------------------------------------------------ state helpers
 
-  private schedule() {
+  private schedule(...parts: Part[]) {
+    for (const p of parts) this.stale.add(p);
     if (!this.frame) this.frame = requestAnimationFrame(() => { this.frame = 0; this.render(); });
   }
 
@@ -196,7 +220,7 @@ class BattleMap {
     const x0 = Math.max(-180, Math.min(180 - w, v.x0));
     const y0 = Math.min(90, Math.max(-90 + this.vh(w), v.y0));
     this.view = { x0, y0, w };
-    this.schedule();
+    this.schedule('view');
   }
 
   private zoom(f: number, lon?: number, lat?: number) {
@@ -241,7 +265,7 @@ class BattleMap {
         this.setView({ x0: b.lon - v.w / 2, y0: b.lat + this.vh(v.w) / 2, w: v.w });
       }
     }
-    this.schedule();
+    this.schedule('sel', 'years');
     if (id && !quiet) {
       // In the narrow layouts the panel sits under the map: show it.
       requestAnimationFrame(() => {
@@ -275,6 +299,12 @@ class BattleMap {
 
   /** The series a battle's pin stands for: the one with most scenarios there, among the picked games if any. */
   private seriesOf(b: Battle): string | null {
+    let s = this.seriesMemo.get(b);
+    if (s === undefined) this.seriesMemo.set(b, (s = this.findSeries(b)));
+    return s;
+  }
+
+  private findSeries(b: Battle): string | null {
     const n = new Map<string, number>();
     for (const [gid, rows] of b.games) {
       const s = this.data.games[gid]?.series;
@@ -314,7 +344,7 @@ class BattleMap {
     this.renderWars();
     this.renderTabs();
     this.fitTo(this.visible(this.base()));
-    this.schedule();
+    this.schedule('list');
   }
 
   /** Back to the page as first opened: no filter, search or selected battle, all years, the starting view. */
@@ -334,6 +364,7 @@ class BattleMap {
     this.renderTree();
     this.renderTabs();
     this.setView(VIEWS.europe);
+    this.schedule('list');
   }
 
   // ------------------------------------------------------------ events
@@ -353,11 +384,16 @@ class BattleMap {
       const dy = e.clientY - drag.y;
       if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
       drag.moved = true;
+      this.dragging = true;
       map.classList.add('is-dragging');
       const k = drag.v.w / drag.W;
       this.setView({ x0: drag.v.x0 - dx * k, y0: drag.v.y0 + dy * k, w: drag.v.w });
     });
-    const end = () => { drag = null; map.classList.remove('is-dragging'); };
+    const end = () => {
+      drag = null;
+      map.classList.remove('is-dragging');
+      if (this.dragging) { this.dragging = false; this.schedule('view'); } // draw it properly where it came to rest
+    };
     map.addEventListener('pointerup', end);
     map.addEventListener('pointercancel', end);
     // wheel zoom around the cursor
@@ -396,10 +432,10 @@ class BattleMap {
       '<button type="button" data-reset-map title="Clear every filter and go back to the starting view">Reset map</button>';
 
     // search: filters the map and lists matching battles
-    search.addEventListener('input', () => { this.q = (search as HTMLInputElement).value; this.schedule(); });
+    search.addEventListener('input', () => { this.q = (search as HTMLInputElement).value; this.schedule('list'); });
     search.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') results.querySelector<HTMLButtonElement>('button')?.click();
-      if (e.key === 'Escape') { (search as HTMLInputElement).value = ''; this.q = ''; this.schedule(); }
+      if (e.key === 'Escape') { (search as HTMLInputElement).value = ''; this.q = ''; this.schedule('list'); }
     });
     results.addEventListener('click', (e) => {
       const id = (e.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.battle;
@@ -449,7 +485,7 @@ class BattleMap {
       this.dropWar();
       this.renderTree();
       this.renderTabs();
-      this.schedule();
+      this.schedule('list');
     });
     tree.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
@@ -462,7 +498,7 @@ class BattleMap {
       }
       this.renderTree();
       this.renderTabs();
-      this.schedule();
+      this.schedule('list');
     });
 
     // timeline
@@ -470,13 +506,13 @@ class BattleMap {
       const id = (e.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.battle;
       if (id) this.select(id);
     });
-    from.addEventListener('input', () => { this.y0 = Math.min(+(from as HTMLInputElement).value, this.y1 - 1); this.schedule(); });
-    to.addEventListener('input', () => { this.y1 = Math.max(+(to as HTMLInputElement).value, this.y0 + 1); this.schedule(); });
+    from.addEventListener('input', () => { this.y0 = Math.min(+(from as HTMLInputElement).value, this.y1 - 1); this.schedule('years'); });
+    to.addEventListener('input', () => { this.y1 = Math.max(+(to as HTMLInputElement).value, this.y0 + 1); this.schedule('years'); });
     this.root.querySelector('[data-reset]')!.addEventListener('click', () => {
       const r = this.range();
       this.y0 = r.lo;
       this.y1 = r.hi;
-      this.schedule();
+      this.schedule('years');
     });
 
     // panel
@@ -486,7 +522,7 @@ class BattleMap {
       if (btn.dataset.battle) this.select(btn.dataset.battle);
       else if (btn.dataset.more) {
         this.expanded.add(btn.dataset.more);
-        this.schedule();
+        this.schedule('panel');
       } else if (btn.dataset.close !== undefined) this.select(null);
     });
 
@@ -494,7 +530,7 @@ class BattleMap {
     const measure = () => {
       const ar = map.clientWidth ? map.clientHeight / map.clientWidth : 0.5;
       if (Math.abs(ar - this.ar) > 0.001) { this.ar = ar; this.setView(this.view); }
-      this.schedule();
+      this.schedule('view');
     };
     measure();
     new ResizeObserver(measure).observe(map);
@@ -541,15 +577,36 @@ class BattleMap {
   }
 
   private render() {
-    const all = this.base();
-    const vis = this.visible(all);
-    const nScen = vis.reduce((a, b) => a + b.n, 0);
-    this.root.querySelector('[data-count]')!.textContent =
-      `${vis.length.toLocaleString('en')} of ${this.battles.length.toLocaleString('en')} battles · ${nScen.toLocaleString('en')} scenarios`;
-    this.renderResults(all);
-    this.renderMap(vis);
-    this.renderTimeline(all);
-    this.renderPanel();
+    const { stale } = this;
+    const has = (...parts: Part[]) => parts.some((p) => stale.has(p));
+    if (has('list')) {
+      this.all = this.base();
+      this.seriesMemo.clear();
+      this.renderResults(this.all);
+      this.renderTimeline(this.all);
+    }
+    if (has('list', 'years')) {
+      this.vis = this.visible(this.all);
+      const nScen = this.vis.reduce((a, b) => a + b.n, 0);
+      this.root.querySelector('[data-count]')!.textContent =
+        `${this.vis.length.toLocaleString('en')} of ${this.battles.length.toLocaleString('en')} battles · ${nScen.toLocaleString('en')} scenarios`;
+    }
+    if (has('list', 'years', 'sel')) this.markTimeline();
+    if (has('list', 'years', 'sel') || !this.slide()) this.renderMap(this.vis);
+    if (has('list', 'sel', 'panel')) this.renderPanel();
+    stale.clear();
+  }
+
+  /** While dragging, move the map as drawn instead of redrawing it. False when a redraw is due. */
+  private slide(): boolean {
+    const { view: v, drawn: d } = this;
+    if (!this.dragging || !d || d.w !== v.w) return false;
+    const x = (d.x0 - v.x0) / v.w;
+    const y = (v.y0 - d.y0) / this.vh(v.w);
+    if (Math.abs(x) > MARGIN || Math.abs(y) > MARGIN) return false;
+    const { map, stage } = this.el;
+    stage.style.transform = `translate(${x * map.clientWidth}px,${y * map.clientHeight}px)`;
+    return true;
   }
 
   private renderTabs() {
@@ -634,21 +691,27 @@ class BattleMap {
     const H = map.clientHeight || W / 2;
     // layers
     const style = `width:${(360 / v.w) * 100}%;left:${(-(v.x0 + 180) / v.w) * 100}%;top:${(-(90 - v.y0) / this.vh(v.w)) * 100}%`;
-    const show = [true, v.w <= 120, v.w <= 60, v.w <= 28];
-    this.layers.forEach((img, i) => { img.setAttribute('style', style); img.hidden = !show[i]; });
+    this.layers.forEach(({ img, src }, i) => {
+      if (v.w <= LAYER_MAXW[i] * 1.6 && !img.hasAttribute('src')) img.src = src;
+      img.hidden = v.w > LAYER_MAXW[i];
+      if (!img.hidden) img.setAttribute('style', style);
+    });
+    this.el.stage.style.transform = '';
+    this.drawn = v;
     presets.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => {
       const p = VIEWS[b.dataset.view!];
       b.setAttribute('aria-pressed', String(Math.abs(Math.min(p.w, this.maxW()) - v.w) < 0.01 && Math.abs(p.x0 - v.x0) < 0.01));
     });
 
-    // markers: greedy pixel clustering of what is in view
+    // markers: greedy pixel clustering of what is in view, and of the margin a drag can bring in
     const R = 16;
-    const inView = vis
+    const m = MARGIN * 100;
+    const near = vis
       .map((b) => ({ b, ...this.pos(b) }))
-      .filter((p) => p.l > -1 && p.l < 101 && p.t > -1 && p.t < 101)
+      .filter((p) => p.l > -m && p.l < 100 + m && p.t > -m && p.t < 100 + m)
       .sort((a, b) => (b.b.id === this.sel ? 1 : 0) - (a.b.id === this.sel ? 1 : 0) || b.b.n - a.b.n);
     const cl: { x: number; y: number; items: Battle[] }[] = [];
-    for (const p of inView) {
+    for (const p of near) {
       const x = (p.l / 100) * W;
       const y = (p.t / 100) * H;
       const c = cl.find((c) => Math.hypot(c.x - x, c.y - y) < R * 2.2);
@@ -692,7 +755,8 @@ class BattleMap {
         data-battle="${first.id}" aria-label="${esc(tip)}" title="${esc(tip)}">${seriesIcon(series)}</button>${label}`;
     }).join('');
     markers.innerHTML = html;
-    note.textContent = `${inView.length} battles in view · ${v.w > 30 ? 'click a number to zoom in' : 'drag to pan, scroll to zoom'}`;
+    const inView = near.filter((p) => p.l > -1 && p.l < 101 && p.t > -1 && p.t < 101).length;
+    note.textContent = `${inView} battles in view · ${v.w > 30 ? 'click a number to zoom in' : 'drag to pan, scroll to zoom'}`;
   }
 
   /** Names on the water: oceans and seas first, then lakes and rivers where they keep clear of them. */
@@ -750,7 +814,7 @@ class BattleMap {
   }
 
   private renderTimeline(all: Battle[]) {
-    const { track, from, to, fromOut, toOut, tlTitle, tlHint } = this.el;
+    const { track, tlTitle, tlHint } = this.el;
     const r = this.range();
     const w = this.picked();
     const war = this.war ? this.wars.get(this.war)! : null;
@@ -781,17 +845,31 @@ class BattleMap {
         axis += `<div class="bm-year" style="left:${1 + ((y - r.lo) / span) * 98}%"><span>${y}</span></div>`;
       }
     }
-    const sel = this.sel ? this.byId.get(this.sel) : null;
     const ticks = sorted.map((b) => {
-      const inR = b.year >= this.y0 && b.year < this.y1;
       const h = Math.min(56, 14 + Math.sqrt(b.n) * 5);
-      return `<button type="button" class="bm-tick${inR ? '' : ' is-out'}${b.id === this.sel ? ' is-sel' : ''}" data-battle="${b.id}"
+      return `<button type="button" class="bm-tick" data-battle="${b.id}"
         style="left:${xOf(b)}%;--h:${h}px;--war:${this.wars.get(b.war)!.color}" aria-label="${esc(b.name)}, ${b.year}, ${b.n} scenarios" title="${esc(b.name)} ${b.year} · ${b.n} scen."></button>`;
     }).join('');
-    const flag = sel && all.includes(sel)
-      ? `<span class="bm-flag" style="left:${xOf(sel)}%" data-right="${xOf(sel) > 80}">${esc(sel.name)} ${sel.year}</span>`
-      : '';
-    track.innerHTML = `<div class="bm-axis">${axis}</div>${ticks}${flag}`;
+    track.innerHTML = `<div class="bm-axis">${axis}</div>${ticks}`;
+    this.tickX = xOf;
+    this.ticks = new Map([...track.querySelectorAll<HTMLElement>('.bm-tick')].map((t) => [t.dataset.battle!, t]));
+  }
+
+  /** The year range and the selected battle, marked on the ticks already drawn. */
+  private markTimeline() {
+    const { track, from, to, fromOut, toOut } = this.el;
+    const r = this.range();
+    for (const b of this.all) {
+      const { classList } = this.ticks.get(b.id)!;
+      classList.toggle('is-out', b.year < this.y0 || b.year >= this.y1);
+      classList.toggle('is-sel', b.id === this.sel);
+    }
+    track.querySelector('.bm-flag')?.remove();
+    const sel = this.sel ? this.byId.get(this.sel)! : null;
+    if (sel && this.ticks.has(sel.id)) {
+      const x = this.tickX(sel);
+      track.insertAdjacentHTML('beforeend', `<span class="bm-flag" style="left:${x}%" data-right="${x > 80}">${esc(sel.name)} ${sel.year}</span>`);
+    }
     for (const [inp, val] of [[from, this.y0], [to, this.y1]] as [HTMLInputElement, number][]) {
       inp.min = String(r.lo);
       inp.max = String(r.hi);
