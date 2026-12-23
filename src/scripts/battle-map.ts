@@ -4,7 +4,7 @@
  *
  * Data (all static, under public/battle-map/, produced in the WDS repo by tools/battle_map/):
  *   battles.json  wars, games and battles with their scenarios
- *   labels.json   river and lake label anchors
+ *   labels.json   river, lake and sea label anchors
  *   map-*.svg     the map: a base layer plus three river layers that appear as you zoom in
  *
  * Map space is equirectangular: a view is {x0 (west lon), y0 (north lat), w (degrees wide)}.
@@ -24,7 +24,13 @@ interface Battle {
 }
 interface Game { title: string; series: string; is_demo: boolean; is_mod: boolean }
 interface Data { generated: string; wars: War[]; games: Record<string, Game>; battles: Battle[] }
-interface Labels { names: string[]; anchors: [number, number, number, number, number, number][] }
+interface Labels {
+  names: string[];
+  /** [name index, lon, lat, angle, tier, is lake], the ones to place first in front. */
+  anchors: [number, number, number, number, number, number][];
+  /** [name, widest view in degrees on a 1000 px map, points (best first)] */
+  seas?: [string, number, [number, number][]][];
+}
 interface View { x0: number; y0: number; w: number }
 
 const root = document.querySelector<HTMLElement>('[data-battle-map]');
@@ -76,6 +82,8 @@ const VIEWS: Record<string, View & { label: string }> = {
   pacific: { x0: 100, y0: 50, w: 100, label: 'Asia-Pacific' },
 };
 const RIVER_MAXW = [150, 90, 50, 25, 14];
+/** The great lakes of the world are named from further out than a river of their tier. */
+const BIG_LAKE_MAXW = 150;
 const MIN_W = 1.5;
 const PAGE = 12; // scenarios shown per game before "Show all"
 
@@ -143,7 +151,7 @@ class BattleMap {
     const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(`[data-${s}]`)!;
     this.el = {
       status: q('status'), search: q('search'), results: q('results'), tree: q('tree'), warList: q('wars'), tabs: q('tabs'),
-      map: q('map'), markers: q('markers'), rivers: q('rivers'), presets: q('presets'), note: q('note'),
+      map: q('map'), markers: q('markers'), rivers: q('rivers'), presets: q('presets'), seas: q('seas'), note: q('note'),
       tlTitle: q('tl-title'), tlHint: q('tl-hint'), track: q('track'), from: q('from'), to: q('to'),
       fromOut: q('from-out'), toOut: q('to-out'), panel: q('panel'),
     };
@@ -156,7 +164,7 @@ class BattleMap {
       img.className = 'bm-layer';
       img.draggable = false;
       img.decoding = 'async';
-      this.el.map.insertBefore(img, this.el.rivers);
+      this.el.map.insertBefore(img, this.el.seas);
       return img;
     });
 
@@ -309,6 +317,25 @@ class BattleMap {
     this.schedule();
   }
 
+  /** Back to the page as first opened: no filter, search or selected battle, all years, the starting view. */
+  private reset() {
+    this.war = null;
+    this.phase = null;
+    this.openWars.clear();
+    this.games.clear();
+    this.openSeries.clear();
+    this.expanded.clear();
+    this.q = '';
+    (this.el.search as HTMLInputElement).value = '';
+    this.y0 = this.yMin;
+    this.y1 = this.yMax;
+    this.select(null);
+    this.renderWars();
+    this.renderTree();
+    this.renderTabs();
+    this.setView(VIEWS.europe);
+  }
+
   // ------------------------------------------------------------ events
 
   private wire() {
@@ -356,6 +383,7 @@ class BattleMap {
       if (btn.dataset.zoom === 'in') this.zoom(1 / 1.8);
       else if (btn.dataset.zoom === 'out') this.zoom(1.8);
       else if (btn.dataset.fit !== undefined) this.fitTo(this.visible(this.base()));
+      else if (btn.dataset.resetMap !== undefined) this.reset();
       else if (btn.dataset.view) this.setView(VIEWS[btn.dataset.view]);
       else if (btn.dataset.cluster) {
         const [lon, lat] = btn.dataset.cluster.split(',').map(Number);
@@ -364,7 +392,8 @@ class BattleMap {
     });
     presets.innerHTML =
       Object.entries(VIEWS).map(([k, v]) => `<button type="button" data-view="${k}">${esc(v.label)}</button>`).join('') +
-      '<button type="button" data-fit>Fit to filter</button>';
+      '<button type="button" data-fit>Fit to filter</button>' +
+      '<button type="button" data-reset-map title="Clear every filter and go back to the starting view">Reset map</button>';
 
     // search: filters the map and lists matching battles
     search.addEventListener('input', () => { this.q = (search as HTMLInputElement).value; this.schedule(); });
@@ -600,14 +629,13 @@ class BattleMap {
 
   private renderMap(vis: Battle[]) {
     const v = this.view;
-    const { map, markers, rivers, presets, note } = this.el;
+    const { map, markers, presets, note } = this.el;
     const W = map.clientWidth || 800;
     const H = map.clientHeight || W / 2;
     // layers
     const style = `width:${(360 / v.w) * 100}%;left:${(-(v.x0 + 180) / v.w) * 100}%;top:${(-(90 - v.y0) / this.vh(v.w)) * 100}%`;
     const show = [true, v.w <= 120, v.w <= 60, v.w <= 28];
     this.layers.forEach((img, i) => { img.setAttribute('style', style); img.hidden = !show[i]; });
-    rivers.innerHTML = this.riverLabels();
     presets.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => {
       const p = VIEWS[b.dataset.view!];
       b.setAttribute('aria-pressed', String(Math.abs(Math.min(p.w, this.maxW()) - v.w) < 0.01 && Math.abs(p.x0 - v.x0) < 0.01));
@@ -627,6 +655,7 @@ class BattleMap {
       if (c) c.items.push(p.b);
       else cl.push({ x, y, items: [p.b] });
     }
+    this.renderWater(W, H, cl);
     const placed: [number, number, number][] = [];
     const html = cl.map((c) => {
       const l = (c.x / W) * 100;
@@ -666,26 +695,58 @@ class BattleMap {
     note.textContent = `${inView.length} battles in view · ${v.w > 30 ? 'click a number to zoom in' : 'drag to pan, scroll to zoom'}`;
   }
 
-  private riverLabels() {
+  /** Names on the water: oceans and seas first, then lakes and rivers where they keep clear of them. */
+  private renderWater(W: number, H: number, pins: { x: number; y: number }[]) {
     const v = this.view;
-    if (v.w > 150) return '';
+    const { seas, rivers } = this.el;
+    const at = (lon: number, lat: number) => [((lon - v.x0) / v.w) * 100, ((v.y0 - lat) / this.vh(v.w)) * 100];
+    // seas: [centre x, centre y, half width, half height] in px
+    const boxes: [number, number, number, number][] = [];
+    let html = '';
+    for (const [name, maxw, points] of this.labels.seas ?? []) {
+      if ((v.w * 1000) / W > maxw) continue;
+      const ocean = maxw >= 999;
+      const hw = (name.length * (ocean ? 11 : maxw >= 100 ? 8.5 : 7.5)) / 2 + 4;
+      const own: [number, number][] = [];
+      // the spot with the fewest pins on it, a little above or below its point if need be
+      const spots = points.flatMap(([lon, lat]) => {
+        const [l, t] = at(lon, lat);
+        return [0, -14, 14].map((dy) => {
+          const x = (l / 100) * W;
+          const y = (t / 100) * H + dy;
+          return { x, y, hidden: pins.filter((p) => Math.abs(p.x - x) < hw + 12 && Math.abs(p.y - y) < 22).length };
+        });
+      }).sort((p, q) => p.hidden - q.hidden);
+      for (const { x, y } of spots) {
+        // whole name in view, and below the row of view buttons
+        if (x < hw || x > W - hw || y < 56 || y > H - 12) continue;
+        if (own.some((p) => Math.hypot(p[0] - x, p[1] - y) < 420)) continue;
+        if (boxes.some((b) => Math.abs(b[0] - x) < b[2] + hw && Math.abs(b[1] - y) < b[3] + 10)) continue;
+        boxes.push([x, y, hw, 10]);
+        own.push([x, y]);
+        html += `<span class="bm-sea${ocean ? ' is-ocean' : maxw >= 100 ? ' is-big' : ''}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px">${esc(name)}</span>`;
+      }
+    }
+    seas.innerHTML = html;
+
     const placed: [number, number, number][] = [];
     let out = '';
     let n = 0;
     for (const r of this.labels.anchors) {
-      if (v.w > RIVER_MAXW[r[4]]) continue;
-      const l = ((r[1] - v.x0) / v.w) * 100;
-      const t = ((v.y0 - r[2]) / this.vh(v.w)) * 100;
+      const lake = r[5] === 1;
+      if (v.w > (lake && r[4] < 2 ? BIG_LAKE_MAXW : RIVER_MAXW[r[4]])) continue;
+      const [l, t] = at(r[1], r[2]);
       if (l < 3 || l > 97 || t < 3 || t > 97) continue;
       if (placed.some((p) => Math.abs(p[0] - l) < 8 && Math.abs(p[1] - t) < 4.5)) continue;
       if (placed.some((p) => p[2] === r[0] && Math.hypot(p[0] - l, (p[1] - t) / 2) < 22)) continue;
+      const name = this.labels.names[r[0]];
+      if (boxes.some((b) => Math.abs(b[0] - (l / 100) * W) < b[2] + name.length * 3.5 && Math.abs(b[1] - (t / 100) * H) < b[3] + 8)) continue;
       placed.push([l, t, r[0]]);
-      const lake = r[5] === 1;
       const tr = lake && r[4] >= 2 ? 'translate(12px,-50%)' : `translate(-50%,-50%) rotate(${r[3]}deg)`;
-      out += `<span class="bm-river${lake ? ' is-lake' : ''}${r[4] < 2 ? ' is-big' : ''}" style="left:${l}%;top:${t}%;transform:${tr}">${esc(this.labels.names[r[0]])}</span>`;
+      out += `<span class="bm-river${lake ? ' is-lake' : ''}${r[4] < 2 ? ' is-big' : ''}" style="left:${l}%;top:${t}%;transform:${tr}">${esc(name)}</span>`;
       if (++n >= 60) break;
     }
-    return out;
+    rivers.innerHTML = out;
   }
 
   private renderTimeline(all: Battle[]) {

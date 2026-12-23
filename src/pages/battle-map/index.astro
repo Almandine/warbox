@@ -42,6 +42,7 @@ import Base from '../../layouts/Base.astro';
 
       <div class="bm-main">
         <div class="bm-map" data-map tabindex="0" aria-label="World map of battles. Drag or use the arrow keys to pan, scroll or + and − to zoom.">
+          <div class="bm-rivers" data-seas aria-hidden="true"></div>
           <div class="bm-rivers" data-rivers aria-hidden="true"></div>
           <div class="bm-markers" data-markers></div>
           <div class="bm-presets" data-presets></div>
@@ -62,7 +63,7 @@ import Base from '../../layouts/Base.astro';
             <span class="bm-range__label">Years</span>
             <label>From <input type="range" data-from /> <output data-from-out></output></label>
             <label>To <input type="range" data-to /> <output data-to-out></output></label>
-            <button type="button" class="bm-btn" data-reset>Reset</button>
+            <button type="button" class="bm-btn" data-reset>Reset years</button>
           </div>
         </section>
       </div>
@@ -563,6 +564,28 @@ import Base from '../../layouts/Base.astro';
     font-weight: 600;
     letter-spacing: 0.08em;
   }
+  .bm-sea {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-style: italic;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--wg-water-ink);
+    text-shadow:
+      0 0 3px var(--wg-water),
+      0 0 3px var(--wg-water),
+      0 0 2px var(--wg-water);
+    white-space: nowrap;
+  }
+  .bm-sea.is-big {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+  .bm-sea.is-ocean {
+    font-size: 15px;
+    letter-spacing: 0.2em;
+  }
   .bm-ico {
     flex: none;
     width: 1.1em;
@@ -706,6 +729,9 @@ import Base from '../../layouts/Base.astro';
   .bm-presets button[aria-pressed='true'] {
     background: var(--wg-accent);
     color: var(--wg-on-accent);
+  }
+  .bm-presets button[data-reset-map] {
+    border-left: 1px solid var(--wg-border);
   }
   .bm-presets button[data-fit] {
     border-left: 1px solid var(--wg-border);
