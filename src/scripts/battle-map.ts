@@ -4,6 +4,7 @@
  *
  * Data (all static, under public/battle-map/, produced in the WDS repo by tools/battle_map/):
  *   battles.json  wars, games and battles with their scenarios
+ *   descriptions/ one file per game: scenario number -> its description, fetched when one is opened
  *   labels.json   river, lake and sea label anchors
  *   map-*.svg     the map: a base layer plus three river layers that appear as you zoom in
  *
@@ -22,7 +23,9 @@ interface Battle {
   war: string; phase: string | null; naval: boolean; hypothetical: boolean; wikipedia?: string[]; games: [string, Row[]][];
   year: number; n: number; hay: string; phases: string[];
 }
-interface Game { title: string; series: string; is_demo: boolean; is_mod: boolean }
+interface Game { title: string; series: string; is_demo: boolean; is_mod: boolean; descriptions?: string | null }
+/** A game's scenario descriptions by scenario number, or where fetching them stands. */
+type Texts = Record<string, string> | 'loading' | 'failed';
 interface Data { generated: string; wars: War[]; games: Record<string, Game>; battles: Battle[] }
 interface Labels {
   names: string[];
@@ -137,6 +140,9 @@ class BattleMap {
   private q = '';
   private sel: string | null = null;
   private expanded = new Set<string>();
+  /** The scenario whose description is open, as "game id|number". */
+  private scen: string | null = null;
+  private texts = new Map<string, Texts>();
   private frame = 0;
   private stale = new Set<Part>(['list']);
   /** Battles passing the filters, and those also inside the year range; refreshed by render(). */
@@ -151,7 +157,7 @@ class BattleMap {
   private el: Record<string, HTMLElement>;
   private layers: { img: HTMLImageElement; src: string }[];
 
-  constructor(private root: HTMLElement, base: string, private data: Data, private labels: Labels) {
+  constructor(private root: HTMLElement, private dir: string, private data: Data, private labels: Labels) {
     this.wars = new Map(data.wars.map((w) => [w.id, w]));
     this.battles = data.battles.map((b) => ({
       ...b,
@@ -188,7 +194,7 @@ class BattleMap {
       img.draggable = false;
       img.decoding = 'async';
       this.el.stage.insertBefore(img, this.el.seas);
-      return { img, src: `${base}map-${n}.svg` }; // fetched once the view comes near needing it
+      return { img, src: `${dir}map-${n}.svg` }; // fetched once the view comes near needing it
     });
 
     const fromUrl = new URLSearchParams(location.search).get('battle');
@@ -244,6 +250,7 @@ class BattleMap {
   }
 
   private select(id: string | null, quiet = false) {
+    if (id !== this.sel) this.scen = null;
     this.sel = id;
     const url = new URL(location.href);
     if (id) url.searchParams.set('battle', id);
@@ -523,7 +530,8 @@ class BattleMap {
       else if (btn.dataset.more) {
         this.expanded.add(btn.dataset.more);
         this.schedule('panel');
-      } else if (btn.dataset.close !== undefined) this.select(null);
+      } else if (btn.dataset.scen) this.toggleScenario(btn.dataset.scen);
+      else if (btn.dataset.close !== undefined) this.select(null);
     });
 
     // The map box's shape sets how many degrees of latitude are in view.
@@ -879,6 +887,52 @@ class BattleMap {
     toOut.textContent = String(this.y1 - 1);
   }
 
+  /** Open a scenario's description, or close it if it is the open one. */
+  private toggleScenario(key: string) {
+    this.scen = this.scen === key ? null : key;
+    if (this.scen) void this.loadTexts(key.slice(0, key.lastIndexOf('|')));
+    this.showScenario();
+  }
+
+  /** Fetch a game's descriptions once; a failed fetch is tried again the next time one is opened. */
+  private async loadTexts(gid: string) {
+    const known = this.texts.get(gid);
+    if (known && known !== 'failed') return;
+    const file = this.data.games[gid]?.descriptions;
+    this.texts.set(gid, file ? 'loading' : {});
+    if (!file) return;
+    try {
+      const r = await fetch(`${this.dir}descriptions/${file}`);
+      if (!r.ok) throw new Error(String(r.status));
+      this.texts.set(gid, await r.json());
+    } catch {
+      this.texts.set(gid, 'failed');
+    }
+    this.showScenario();
+  }
+
+  /** Bring the scenario rows in line with `scen` in place, so the clicked row keeps the focus. */
+  private showScenario() {
+    for (const btn of this.el.panel.querySelectorAll<HTMLElement>('[data-scen]')) {
+      const key = btn.dataset.scen!;
+      btn.setAttribute('aria-expanded', String(key === this.scen));
+      btn.parentElement!.querySelector('.bm-scen__text')?.remove();
+      btn.insertAdjacentHTML('afterend', this.scenarioText(key));
+    }
+  }
+
+  /** The description under a scenario row; empty unless that scenario is the open one. */
+  private scenarioText(key: string) {
+    if (key !== this.scen) return '';
+    const cut = key.lastIndexOf('|');
+    const texts = this.texts.get(key.slice(0, cut));
+    const note = (s: string) => `<p class="bm-scen__text bm-fine">${s}</p>`;
+    if (!texts || texts === 'loading') return note('Loading the description…');
+    if (texts === 'failed') return note('The description could not be loaded.');
+    const text = texts[key.slice(cut + 1)];
+    return text ? `<p class="bm-scen__text">${esc(text)}</p>` : note('This scenario has no description.');
+  }
+
   private renderPanel() {
     const { panel } = this.el;
     const b = this.sel ? this.byId.get(this.sel) : null;
@@ -902,8 +956,11 @@ class BattleMap {
       const shown = open ? rows : rows.slice(0, PAGE);
       return `<section class="bm-game">
         <div class="bm-game__head"><h3>${esc(g?.title ?? gid)}</h3><span class="bm-fine">${seriesIcon(g?.series)}${esc(g?.series ?? '')} · ${rows.length} scen.</span></div>
-        <ul class="bm-scen">${shown.map((r) => `<li><span class="bm-scen__title">${esc(r[1])}</span>
-          <span class="bm-fine">${[fmtDay(r[2]), r[3], r[4] == null ? '' : `${r[4]} turns`].filter(Boolean).map(esc).join(' · ')}</span></li>`).join('')}</ul>
+        <ul class="bm-scen">${shown.map((r) => {
+          const key = `${gid}|${r[0]}`;
+          return `<li><button type="button" class="bm-scen__row" data-scen="${esc(key)}" aria-expanded="${key === this.scen}"><span class="bm-scen__title">${esc(r[1])}</span>
+          <span class="bm-fine">${[fmtDay(r[2]), r[3], r[4] == null ? '' : `${r[4]} turns`].filter(Boolean).map(esc).join(' · ')}</span></button>${this.scenarioText(key)}</li>`;
+        }).join('')}</ul>
         ${rows.length > shown.length ? `<button type="button" class="bm-link" data-more="${esc(`${b.id}|${gid}`)}">Show all ${rows.length}</button>` : ''}
       </section>`;
     }).join('');
@@ -925,6 +982,7 @@ class BattleMap {
         ${wikiHtml}
       </div>
       ${near.length ? `<div class="bm-near"><p class="bm-fine">Same ground, another time</p>${near.map((o) => `<button type="button" data-battle="${o.id}">${esc(o.name)} ${o.year}</button>`).join('')}</div>` : ''}
+      ${games ? '<p class="bm-fine">Pick a scenario to read its description.</p>' : ''}
       ${games}
       ${others ? `<p class="bm-fine">Also in ${others} more ${others === 1 ? 'game' : 'games'} outside your game filter.</p>` : ''}
       <p class="bm-note">Browse only. The free <a href="/picker/">WDS Scenario Picker</a> finds and launches these scenarios in the games you own.</p>`;
