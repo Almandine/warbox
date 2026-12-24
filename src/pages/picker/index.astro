@@ -14,6 +14,7 @@ import ReleaseDownload from '../../components/ReleaseDownload.astro';
 import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
 import {
   PICKER,
+  PICKER_BETA,
   PICKER_GAMES,
   SCREENSHOT_SLOTS,
   coverOf,
@@ -116,6 +117,11 @@ const faq = [
         <ReleaseDownload release={PICKER} label="Download the Picker" />
         <a class="btn btn--ghost" href="#install">How to install</a>
       </div>
+      {PICKER_BETA && (
+        <p class="hero__beta">
+          Want to try the next version early? <a href="#beta">Beta {PICKER_BETA.version} is open for testing</a>.
+        </p>
+      )}
       <p class="meta hero__fine">
         Unofficial, fan-made. Not affiliated with or endorsed by Wargame Design Studio. Windows may warn
         about an unsigned program the first time — see <a href="#install">Install</a>.
@@ -216,6 +222,31 @@ const faq = [
       </div>
     </div>
   </section>
+
+  {PICKER_BETA && (
+    <section class="wrap section" id="beta">
+      <h2 class="section-title"><Icon name="target" size="1em" class="ic" /> Beta {PICKER_BETA.version}</h2>
+      <div class="section-rule"></div>
+      <div class="prose beta">
+        <p>
+          A test version for anyone who wants to look at what comes next. It is not the official release:
+          that is still {PICKER.version}, and the Picker does not announce betas.
+        </p>
+        <ul>
+          {PICKER_BETA.highlights.map((line) => <li>{line}</li>)}
+        </ul>
+        <p>
+          It installs like the official version. To keep that one as well, unzip the beta into a different
+          folder and run one of them at a time. Both use the same settings and play log.
+        </p>
+        <p>
+          Found a problem? <a href={PICKER.feedbackHref}>Send feedback</a> and mention that you use the beta.
+          When a newer official version is out, the beta shows the usual update button.
+        </p>
+      </div>
+      <ReleaseDownload release={PICKER_BETA} label="Download beta" />
+    </section>
+  )}
 
   <section class="wrap section" id="games">
     <h2 class="section-title"><Icon name="books" size="1em" class="ic" /> Supported games</h2>
@@ -339,6 +370,14 @@ const faq = [
     align-items: center;
     gap: 1rem;
     margin-top: 2rem;
+  }
+
+  .hero__beta {
+    margin-top: 1.25rem;
+  }
+
+  .beta {
+    margin-block: 1.75rem;
   }
 
   .hero__fine {

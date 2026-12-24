@@ -243,6 +243,14 @@ Cloudflare Web Analytics (free, cookie-less) — page views. Picker download cou
 3. Run the supported-games sync if the pack set changed
 4. Commit + push → the site and the in-app notice both show the new version
 
+**A Picker beta** *(2026-12-24)* - on the site for whoever wants it, announced to nobody in the app:
+1. Upload the zip as above, but as a **pre-release** (`gh release create ... --prerelease`)
+2. Fill in `src/data/picker-beta.json` (version, released, zip_url, zip_bytes, highlights); `/picker/`
+   then shows the Beta section. `latest.json` and the supported-games list are **not** touched
+3. When it becomes official unchanged: clear the GitHub pre-release flag and mark it latest, then do
+   steps 2-4 of a Picker release. If anything changed, it is a new, higher version instead
+4. Either way, set `picker-beta.json` to `null` when the beta is over; the section disappears
+
 **A new game companion** (unchanged):
 1. Drop the `.xlsx` into the downloads folder, screenshots into the images folder
 2. Add one entry to the games data file

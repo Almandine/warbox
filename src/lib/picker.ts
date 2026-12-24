@@ -14,6 +14,7 @@
  * game's product handle on the WDS store (a mod points at its base game).
  */
 import latest from '../../public/picker/latest.json';
+import betaFile from '../data/picker-beta.json';
 import gamesFile from '../data/picker-games.json';
 import storeLinks from '../data/picker-store-links.json';
 import { WDS_URL } from '../consts';
@@ -51,6 +52,32 @@ export const PICKER = {
   /** Baked into future Picker builds' "Send feedback" link. Never change it. */
   feedbackHref: '/contact/?about=picker',
 } as const;
+
+interface BetaJson {
+  version: string;
+  released: string;
+  zip_url: string;
+  zip_bytes: number;
+  highlights: string[];
+}
+
+const betaFeed = betaFile as BetaJson | null;
+
+/**
+ * A test version offered on /picker/#beta, or undefined when
+ * src/data/picker-beta.json holds just `null`. No Picker build reads that file,
+ * so nobody is told about a beta in the app; only latest.json does that.
+ */
+export const PICKER_BETA = betaFeed
+  ? {
+      version: betaFeed.version,
+      released: new Date(`${betaFeed.released}T00:00:00Z`),
+      downloadHref: betaFeed.zip_url,
+      size: formatSize(betaFeed.zip_bytes),
+      platform: PICKER.platform,
+      highlights: betaFeed.highlights,
+    }
+  : undefined;
 
 export interface PickerGame {
   id: string;
