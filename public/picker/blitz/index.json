@@ -5,560 +5,560 @@
   "games": {
    "Civil War Battles - Campaign Antietam.json": {
     "file": "civil-war-battles-campaign-antietam.json",
-    "sha256": "8297bcb1802edefe16c28e413eedbd5156d742e255cee0ebc12958b99db55c89",
+    "sha256": "199255e245ea49cd2a56ae99f05d1aecc337cbcfeb0c8f1fe0746f9b0a6b68b3",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Atlanta.json": {
     "file": "civil-war-battles-campaign-atlanta.json",
-    "sha256": "fbcf71c46265bb24eec40502bd3b45daf7dc7cd71eda9e6abf34afd70848379d",
+    "sha256": "c121b8d016a674c1da188f0e8788d1811914f308eb54dd594ed82d12ed5aa48d",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Chancellorsville.json": {
     "file": "civil-war-battles-campaign-chancellorsville.json",
-    "sha256": "9e07f8a8424d8fc5093d4f0c34d7359a8c299bd4165916e90e9e9c5efe49bdcb",
+    "sha256": "b4da74233b188818562ef30c1dc61fdfd014ee9e04548765392f73a6078ba093",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Chickamauga.json": {
     "file": "civil-war-battles-campaign-chickamauga.json",
-    "sha256": "e3cc3be5613e681c677b12683fdca46e5c7be212188cafacb63406351ccff8b2",
+    "sha256": "3ac1066cf36687d9d8a6a4207e72a243e30ac34326fcb7f4b5f3cadb654ebc0c",
     "fetched": "2026-12-23"
    },
    "Civil War Battles - Campaign Corinth.json": {
     "file": "civil-war-battles-campaign-corinth.json",
-    "sha256": "10c09dcd3605d2100fff2231e68c242cd470e5e8eb2066fb8cb2ee9208c95437",
+    "sha256": "7bed18bd2f7e7019c457927a7e6bc15f237653e54182e6917cc3f94cdb31ed51",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Franklin.json": {
     "file": "civil-war-battles-campaign-franklin.json",
-    "sha256": "58eb2f7e3e54b1a9b7aa09ec586025b871b6c5a527fb321239ca482a67b4be3f",
+    "sha256": "29d4332a59c05a240f7335b93712aba4da55324a7f550b0a76930e5a7d49bfe4",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Gettysburg.json": {
     "file": "civil-war-battles-campaign-gettysburg.json",
-    "sha256": "336aea469991603a02b70d6bb40f714ab0ce1d2c5537b6748ac19e77f990783b",
+    "sha256": "0ca6c6015b4d90251f4ff13756e1cdf9d6736c9389b8a6fc0d371d4e0c716c7a",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Overland.json": {
     "file": "civil-war-battles-campaign-overland.json",
-    "sha256": "2b18cfcaf33ad48b5d2c1e47ef9f19cdc98e84e40f7bd7bdb93f11c60e45220e",
+    "sha256": "a242c91782a882a9303d0c01dcf107062348b91357777da4db183b595686ea51",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Ozark.json": {
     "file": "civil-war-battles-campaign-ozark.json",
-    "sha256": "fc4f9c2b298b995dab92c356a20318ec4774acbb5617affd91c23a37ef40d9c1",
+    "sha256": "c6650d33817dc932a41375e6b06b31cf04fb90d6b77631e794a870dfe81897cd",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Peninsula.json": {
     "file": "civil-war-battles-campaign-peninsula.json",
-    "sha256": "50eba710b073817ec33f4e2006e6d98564e79a0dd4d8cc177f9d8da1bd209cd0",
+    "sha256": "433562c6494c514bbeb4b9313e0861fbafeebbf03d58814b686398ab8084c2f3",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Petersburg.json": {
     "file": "civil-war-battles-campaign-petersburg.json",
-    "sha256": "46e28cc019e2c9c93e0d6e9585fac20896aa8e569b20fdba92a77459763a0129",
+    "sha256": "287a4ee6e5d585971ce05a8b45eba0b73ea3c078ac0213a8d9d1577f99f96503",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Shenandoah.json": {
     "file": "civil-war-battles-campaign-shenandoah.json",
-    "sha256": "4fd01ea20d180264524438d015fe3ef6551ee6f8dc1f9e384e04bdaf630238c4",
+    "sha256": "03352daa8de322d0a27dc7eeec8ee31bab4a797c222e4645026eca17c0d0734f",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Shiloh.json": {
     "file": "civil-war-battles-campaign-shiloh.json",
-    "sha256": "8d0fa2dbb7e831898ddfdfd7aad10611d4ec0911b3c48571f45e9d0453445568",
+    "sha256": "f3097a52cd1ea60aee4a968803cdac1628bebf521b07e246b06d689406af4407",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Campaign Vicksburg.json": {
     "file": "civil-war-battles-campaign-vicksburg.json",
-    "sha256": "b5189c5e2834389a8c52b1d582b717ca41381b5b8b3db8d17144698e343c40f2",
+    "sha256": "c035d2778e9968d4848926229b5f53c0cace381d21f6b893e3b5f30fb7285337",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Civil War Battles Demo.json": {
     "file": "civil-war-battles-civil-war-battles-demo.json",
-    "sha256": "aaffa469bfff6fd6c7bb080ef00b3870f6cc25d333f650ccd2f1faeea252ccfe",
+    "sha256": "3700b544f2f3498489136c666fe4fa4f7e5552d7448de306023348e73546b90a",
     "fetched": "2026-12-11"
    },
    "Civil War Battles - Forgotten Campaigns.json": {
     "file": "civil-war-battles-forgotten-campaigns.json",
-    "sha256": "c1324994b81d14dd42ec5e89b2f2d26eaeb6654b8869946686df29d6426fe423",
+    "sha256": "2d049900f33e4fd807a274148d297c933ef76ccca90c282dfd73b9fcead82bdd",
     "fetched": "2026-12-11"
    },
    "First World War Campaigns - East Prussia '14.json": {
     "file": "first-world-war-campaigns-east-prussia-14.json",
-    "sha256": "d3361d8b5614a28afa1db02307cf991a51b6983ac051fdf7384c1f82cac85430",
+    "sha256": "cd3cefe832456c9d9eba7132cebc8f6f8ef32297f064bf72c732aa7aef203e99",
     "fetched": "2026-12-11"
    },
    "First World War Campaigns - France '14.json": {
     "file": "first-world-war-campaigns-france-14.json",
-    "sha256": "b27ae263bbcee1feaa4d40b250fbccbc3ea574bb695313e7a9365c8aa28e80a2",
+    "sha256": "6d9f08eeab6e38fd0d13181b6481d1d9a7f8d765724ddd33b5eac9b72e361288",
     "fetched": "2026-12-11"
    },
    "First World War Campaigns - Serbia '14.json": {
     "file": "first-world-war-campaigns-serbia-14.json",
-    "sha256": "1224e37d25d8740b9307e3f1a422c0c321c92c11f5bd124fa5665f22c4e620c6",
+    "sha256": "25e5ea9edf17f473eb458edf2b7ac17ff5096322c763f1cb06504a7e825eda07",
     "fetched": "2026-12-11"
    },
    "Modern Campaigns - Danube Front '85.json": {
     "file": "modern-campaigns-danube-front-85.json",
-    "sha256": "2fab82281b69652aafcf976a7e60f6ab8b17b9cb5f15ca718f55b62481987c36",
+    "sha256": "de830207e962e3c7d4eff308c283ef3721f2ce3c05bc064c29c2cebed082968a",
     "fetched": "2026-12-11"
    },
    "Modern Campaigns - Fulda Gap '85.json": {
     "file": "modern-campaigns-fulda-gap-85.json",
-    "sha256": "665b796ce730aaeee1534166b58c36f000389efd60f16d0f301f85d4d9141b20",
+    "sha256": "a54f7246e0886a185b1ae7f796b808b5dbd0f78b3df14d3ff0a14feb95ef652a",
     "fetched": "2026-12-11"
    },
    "Modern Campaigns - Korea '85.json": {
     "file": "modern-campaigns-korea-85.json",
-    "sha256": "d8346b50c7b49cea1799a0a9742ea776689823453ebd694cf186b22724098a47",
+    "sha256": "f91362899e1145999012d18045a2e98c0460178123ebe42d30e46a013599b8bb",
     "fetched": "2026-12-11"
    },
    "Modern Campaigns - Middle East '67.json": {
     "file": "modern-campaigns-middle-east-67.json",
-    "sha256": "1a9f25d1879094b49901c2e29e5a4f1c1edb183d727bba6436411adfb74a9378",
+    "sha256": "0004d83b3de19c641dfa68048e1d4591f4d677209e07528edb3bd97f55958bde",
     "fetched": "2026-12-11"
    },
    "Modern Campaigns - North German Plain '85.json": {
     "file": "modern-campaigns-north-german-plain-85.json",
-    "sha256": "cd4a2885cbcdc333f92732d77ac54623cbcdcb7d027a42421f589c0a371182e4",
+    "sha256": "d02e62cfb85a81452a87d7219d241fc023674a17690e9deff3be4b8028a83098",
     "fetched": "2026-12-11"
    },
    "Modern Campaigns - Quang Tri '72.json": {
     "file": "modern-campaigns-quang-tri-72.json",
-    "sha256": "626725adef35e13c04d638d842bf95984e4a904a8d5fe92739ddf1dad5c5b94f",
+    "sha256": "0398c5211166cd7c9d791acc10ce6c2ebc0fb995471baabac2eb48321b5512b9",
     "fetched": "2026-12-23"
    },
    "Musket & Pike - American Revolutionary War.json": {
     "file": "musket-pike-american-revolutionary-war.json",
-    "sha256": "ee1312477f6cfeebf41416cd10589a9079860f9afc482b2672b8d9e09f136d0b",
+    "sha256": "8c240c831ee02aa68a16d9b290e60845f7c354131a0a74fe4b328dfbb2ee31b4",
     "fetched": "2026-12-23"
    },
    "Musket & Pike - Great Northern War.json": {
     "file": "musket-pike-great-northern-war.json",
-    "sha256": "87b3a9551d29c156c8b56fb7c71baa65ebfae6e996b8bbe39d35f33e01f84795",
+    "sha256": "0045cdf40cafb9aee0247d2061848bf5bf3284f9b6f4645059343767187220c8",
     "fetched": "2026-12-23"
    },
    "Musket & Pike - Renaissance.json": {
     "file": "musket-pike-renaissance.json",
-    "sha256": "765c593a78908fa26afc31dace433ad4bbf4fb0a561ca7a4f3f6a7abc4298381",
+    "sha256": "9fa9ab00887a990e49043ffbcd545259591c110d852baafcad9e7d5bf9f576cf",
     "fetched": "2026-12-11"
    },
    "Musket & Pike - Seven Years War.json": {
     "file": "musket-pike-seven-years-war.json",
-    "sha256": "9f911fe3af9ee3f4bb0395f400cdaa105df8c43a11a586fb9c76fbe8eb3e7ae0",
+    "sha256": "1934d9fe863c5d5ef1d9ddf3385e7b3765747cbde14aadde20eff542447ff691",
     "fetched": "2026-12-23"
    },
    "Musket & Pike - Thirty Years War.json": {
     "file": "musket-pike-thirty-years-war.json",
-    "sha256": "0dae13c835d38dc7c18549776acc483eae227053b1765a0a5bf4ba6027b8749b",
+    "sha256": "b5c7b60c464a5789f0094614612b7529fed2a222a063604b88307b563f2a450e",
     "fetched": "2026-12-23"
    },
    "Musket & Pike - Vienna 1683.json": {
     "file": "musket-pike-vienna-1683.json",
-    "sha256": "14787d0c12db4832882950466c6d305f6a7ee84db8490b89159fae4afcb80d28",
+    "sha256": "e5c334c946adc5c8a41625b7a5bf6c72d47c666dd69ed98ba2b384980cb63a4c",
     "fetched": "2026-12-11"
    },
    "Musket & Pike - War of the Austrian Succession.json": {
     "file": "musket-pike-war-of-the-austrian-succession.json",
-    "sha256": "ea6dd21b1b4a32ec3a7b47e7a0eac77b593715a2c3cb3de1d23bae3617cfd16a",
+    "sha256": "e9d72c07f9576492545226c2a77461398f55b39ee1b579c932a4cc5e3927c898",
     "fetched": "2026-12-23"
    },
    "Napoleonic Battles - Bonaparte's Peninsular War.json": {
     "file": "napoleonic-battles-bonaparte-s-peninsular-war.json",
-    "sha256": "f27d48462b4496af1d9364740c49e2ac8a317e583fc5cea39e4f55380f07092a",
+    "sha256": "4f8be526bb0adc899d24485e1624dfdf2d7844e9f71f9ca079e830601aa8e6d9",
     "fetched": "2026-12-11"
    },
    "Napoleonic Battles - Campaign 1814.json": {
     "file": "napoleonic-battles-campaign-1814.json",
-    "sha256": "21c5376a2a7ac58816e7235c8f525641a312464bd500cabc064721f6724c6bd0",
+    "sha256": "3a4cbd50752ff2510617eb5eb60ec4c16ca17ae3bd4b7da5fc2c4462663c0707",
     "fetched": "2026-12-11"
    },
    "Napoleonic Battles - Campaign Austerlitz.json": {
     "file": "napoleonic-battles-campaign-austerlitz.json",
-    "sha256": "d7d488f3e64ecf8c756d38e857c062ed613e4810386adc0ba057a9d1c8ec19c2",
+    "sha256": "0b0611911caac8dd3ee0342a1da44e2b23d7c0980c0751ebd0bca96337ddf42e",
     "fetched": "2026-12-23"
    },
    "Napoleonic Battles - Campaign Bautzen.json": {
     "file": "napoleonic-battles-campaign-bautzen.json",
-    "sha256": "f3158b669264efba83be4ed9966fb646f2bc8f51332ebc41b9f6668430dab953",
+    "sha256": "d8a7d7f3ba19f7360b6d0df373164d756f20a03d22be3a10b0401cb8c1bc87d8",
     "fetched": "2026-12-23"
    },
    "Napoleonic Battles - Campaign Eckmuhl.json": {
     "file": "napoleonic-battles-campaign-eckmuhl.json",
-    "sha256": "0d25a1cbcd622092d3df6111dad3ba22bdba007ccd5b89a455e3bdd1fe0926fd",
+    "sha256": "db8025aa1c50c82e0d803e7080d42002136e18afe2994367a01229ee2ccedfd3",
     "fetched": "2026-12-23"
    },
    "Napoleonic Battles - Campaign Eylau-Friedland.json": {
     "file": "napoleonic-battles-campaign-eylau-friedland.json",
-    "sha256": "9b4513e7f7417d33ee73b1f137e54e14cc9e55565a0147b0fe940011afbd2389",
+    "sha256": "c0a4e9b73f7152ea464d29dfd249bcd89ae125dcf6cc9e02044becdc294984c8",
     "fetched": "2026-12-11"
    },
    "Napoleonic Battles - Campaign Jena-Auerstedt.json": {
     "file": "napoleonic-battles-campaign-jena-auerstedt.json",
-    "sha256": "c4078f54206837a3f64dbc81192a07e83a17e9f129aca15c92d71774d0a84a57",
+    "sha256": "dc646b04bdbfa9d17a36441ac86771fcd6ddb25003f72aa37c9f3fcf15d6eff9",
     "fetched": "2026-12-11"
    },
    "Napoleonic Battles - Campaign Leipzig.json": {
     "file": "napoleonic-battles-campaign-leipzig.json",
-    "sha256": "a6679c1632b480067d0b7a5f1b262610cdddc2169a0881271900cfc16d8041e2",
+    "sha256": "4caa2ad784bc73ee5e72244e510c8df4b2d59583d00b4de73b9d322f8aac3c2e",
     "fetched": "2026-12-23"
    },
    "Napoleonic Battles - Campaign Marengo.json": {
     "file": "napoleonic-battles-campaign-marengo.json",
-    "sha256": "5fac3aba971152588f56ba50f0981f0e7052ea0d2f64fca754451ef1cbe8f32d",
+    "sha256": "eb9012ec15e89d3fd390aa8244d0df4bd245b4b73770ade8dc0b3800cee75399",
     "fetched": "2026-12-11"
    },
    "Napoleonic Battles - Campaign Wagram.json": {
     "file": "napoleonic-battles-campaign-wagram.json",
-    "sha256": "514e3be9e5c88be13b8ae9c67e9207d6a3e07649a4758bbcbb553d44cb5e6807",
+    "sha256": "5cf71e494dd55fea6af8dfc9efbc3f94241f3d14b427ea53f76446a5c181b800",
     "fetched": "2026-12-23"
    },
    "Napoleonic Battles - Campaign Waterloo.json": {
     "file": "napoleonic-battles-campaign-waterloo.json",
-    "sha256": "1e9097e326420582573d76c2974ca68937d9b00898161bafd49710e309978de0",
+    "sha256": "ca43b4f43a6a2105dd975d64cf359a853712385cd91520f29cf68600ad3a5385",
     "fetched": "2026-12-23"
    },
    "Napoleonic Battles - Napoleon's Russian Campaign.json": {
     "file": "napoleonic-battles-napoleon-s-russian-campaign.json",
-    "sha256": "f25b0985f2d41cc829c007ffbdfde173a9f5cf0a020d9f12c73e47c2b8b916d8",
+    "sha256": "3a3757e29dc4f2089bd5aa33fee854e66f615983eaf8efec5d056fd859518c79",
     "fetched": "2026-12-11"
    },
    "Napoleonic Battles - Republican Bayonets on the Rhine.json": {
     "file": "napoleonic-battles-republican-bayonets-on-the-rhine.json",
-    "sha256": "51a611a16a523d245d09012f7d03c3aabecae2c37f1f9ee7b88ad4be9f7cfa20",
+    "sha256": "ab83c81f3a5180cba882e27a097661f6ac9100cf8b318b1ed0afd05415b98c2f",
     "fetched": "2026-12-23"
    },
    "Napoleonic Battles - The Final Struggle.json": {
     "file": "napoleonic-battles-the-final-struggle.json",
-    "sha256": "191ec43d8ff170f75690b827a0cb4d5111b926f218c80385bf65931d22fb33f7",
+    "sha256": "631aea9e8d044da9b784fdc4f9e7dfd9a62574c7ab4fccd8d2c3e041d4858ac6",
     "fetched": "2026-12-11"
    },
    "Napoleonic Battles - Wellington's Peninsular War.json": {
     "file": "napoleonic-battles-wellington-s-peninsular-war.json",
-    "sha256": "a35820470889a59ab866d8e63b865fe12261748fe3147c15e73551544d66c6f1",
+    "sha256": "48ab28c85d3af3bd21ab8494eff5cf555a7fb894227b5e4803768ecca3f99c9e",
     "fetched": "2026-12-11"
    },
    "Naval Campaigns - Guadalcanal Naval Battles.json": {
     "file": "naval-campaigns-guadalcanal-naval-battles.json",
-    "sha256": "7035bee4da63ef67f09ad9247bf2ddf3b932f6e78de5d3e9298623affa8edfb4",
+    "sha256": "29550173439c0cd36835931d74d70baa0dae1efa3d9001356779c4e171ee6e0d",
     "fetched": "2026-12-11"
    },
    "Naval Campaigns - Jutland.json": {
     "file": "naval-campaigns-jutland.json",
-    "sha256": "24c1b53651e99d92fefd84d6079a2304c1dd2341a83a46936dffe3656beb48c8",
+    "sha256": "d18e0ea28db2dde8f2d7ac3a764afa914ccc8983672d2f42e4ca95790a55dea3",
     "fetched": "2026-12-11"
    },
    "Naval Campaigns - Midway.json": {
     "file": "naval-campaigns-midway.json",
-    "sha256": "6e5bff0ef5ea5bed98d86966fd5287bf688bfee78c96044118824c802b9c1e2e",
+    "sha256": "f15260349b295afc95c0808a80d9bee8808975d039e33611394bdbafa4051f8b",
     "fetched": "2026-12-23"
    },
    "Naval Campaigns - Tsushima.json": {
     "file": "naval-campaigns-tsushima.json",
-    "sha256": "2b3cb213c9fa44662693eb1bf1b0a14091d7126aaae4587950b1f9901b75b060",
+    "sha256": "d03f52396d9d961fedfa379b35fe5d7c0eb59164f53c20779c7e310e301bd839",
     "fetched": "2026-12-23"
    },
    "Naval Campaigns - Wolfpack.json": {
     "file": "naval-campaigns-wolfpack.json",
-    "sha256": "b4d0b225a7571f5d1897f00feeb0fbd15578ad53a525cb79368f73dcb44ac0b2",
+    "sha256": "412e0a45847696aa1d33d56bf87801f8aae120bced7fa5f3c65fa74d9fcb9f4b",
     "fetched": "2026-12-23"
    },
    "Panzer Battles - Battles of Kursk - Southern Flank.json": {
     "file": "panzer-battles-battles-of-kursk-southern-flank.json",
-    "sha256": "d8cfc0ba01b34f380eb8032ae88dcd924ba8974fb98d2da3390376c45f15118d",
+    "sha256": "55e6d2c41be05b2e611ad51024483a61935d42e4ec9e22406d2332b2d00fb255",
     "fetched": "2026-12-23"
    },
    "Panzer Battles - Battles of Normandy.json": {
     "file": "panzer-battles-battles-of-normandy.json",
-    "sha256": "6d5c69e340ea0c9f4dc8b3f15862994175fc2ff5ea889f7b62d8ba29316f994d",
+    "sha256": "4947b113f316879954b470322512d8dab60160d9c7cf7d89449e4f015dd6573b",
     "fetched": "2026-12-11"
    },
    "Panzer Battles - Battles of North Africa 1941.json": {
     "file": "panzer-battles-battles-of-north-africa-1941.json",
-    "sha256": "10755c19a58c2d63e69257e109b789383f0e81339c8b8cd775daa9992ba5acd0",
+    "sha256": "225c04ab299664fff15884ebb1cec7d0b6c859f41aa97a4f1f44e760fb892202",
     "fetched": "2026-12-23"
    },
    "Panzer Battles - Panzer Battles Demo.json": {
     "file": "panzer-battles-panzer-battles-demo.json",
-    "sha256": "9aa3c06fdeb8b9509497070b4cc0b0f5ab097c0db624d01ed738966830b87ea3",
+    "sha256": "15e873b473b3141f7bb664dfaec106ef16825cd8c11d262ba831bdee35ec3884",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Budapest '45 Gold.json": {
     "file": "panzer-campaigns-budapest-45-gold.json",
-    "sha256": "06e6d8231db7c16fa26a0b4753221db1f1be9f8d4101f0b71f5f74b6d0a7207b",
+    "sha256": "5fd759eab833db64d60262710ac76b8fc91a205af2428f273e1208cfcc3d70da",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Bulge '44 Gold.json": {
     "file": "panzer-campaigns-bulge-44-gold.json",
-    "sha256": "3b8ec4fa7e250fd75519ed7db54e7e7584f7f333a37d438f1e39d56f800fa0ad",
+    "sha256": "639e693eda99176ae40d1cc3a128b79280d91e17cd446408f4ea55abaf537391",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Donbas '43.json": {
     "file": "panzer-campaigns-donbas-43.json",
-    "sha256": "9096c3e62543157d12335e2e30a7338165b29e15a82584e9517a4a646f971b2e",
+    "sha256": "e467a259732c96ca0d20fbd54a85aecf284c112381dc62caa812fd7120877694",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - El Alamein '42 Gold.json": {
     "file": "panzer-campaigns-el-alamein-42-gold.json",
-    "sha256": "1c2c8be2a05d9ae430c2aa1e39f4582eecb94b2727bedf3ae1e49dbe55ac9b23",
+    "sha256": "c9fdcc131dfd552a5a7a195a2e5f6d7c031e62209d3cb574d2aeedc675fe9868",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - France '40 Gold.json": {
     "file": "panzer-campaigns-france-40-gold.json",
-    "sha256": "959c93758df15cfd8e1031c4de373656920fd69df4305d5499fb51da8ffa7456",
+    "sha256": "ce788b0f1c0d253cc29d330f9abeb70dc359f6cbe5404b84f7593b57baf4acab",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Japan '45.json": {
     "file": "panzer-campaigns-japan-45.json",
-    "sha256": "b928b00699b840d00cc7319fe4e4ba157b800cd66d2592e515b023b4cdf44c25",
+    "sha256": "2fd92f67b69991df6311f0e4a41182b5a9b17da02b9b4680e72a3485b949d16a",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Japan '46.json": {
     "file": "panzer-campaigns-japan-46.json",
-    "sha256": "6f2dc58d738490e2b20d04c5791f1b0c535facf729138534182ce464cadabfe8",
+    "sha256": "58a2b4c361ee4eed94734c958c066c31fd2554ed7de4a097be4112e714436bcb",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Kharkov '42 Gold.json": {
     "file": "panzer-campaigns-kharkov-42-gold.json",
-    "sha256": "b82c4ece824cdcadb03b13eec1f491a61c05e42639013f243936f07bd6f998f7",
+    "sha256": "dfe714c983bf9fad52e19960c55c4dbc866b443500d6ed846953996b12720746",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Kharkov '43 Gold.json": {
     "file": "panzer-campaigns-kharkov-43-gold.json",
-    "sha256": "528e43ebed110a9469ba37c24bfb8c1ca799af19f0d7af17d48405f3c457a411",
+    "sha256": "af4c1377de8590c5137ac0c66214beb9c933ccc041c2e36be69f319afbe8a6c9",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Kiev '43.json": {
     "file": "panzer-campaigns-kiev-43.json",
-    "sha256": "0959b3bdbe0c87b7aef13e9836370ed42cfbf3de3517d57c7f24f4e0530c242e",
+    "sha256": "c57553f9c70800dabf9fbb543ec213479314fe85122784049006b5e93d25a4fa",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Korsun '44 Gold.json": {
     "file": "panzer-campaigns-korsun-44-gold.json",
-    "sha256": "9439a7eb7efcbaf7697024b1ce02afda3b076d8a9dc019af8e5bb0001e0cf3e9",
+    "sha256": "4b86099d94ad2f587713e9c63a82ec0df166aaeca5fd2b3d8b2984e7c71a6233",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Kursk '43 Gold.json": {
     "file": "panzer-campaigns-kursk-43-gold.json",
-    "sha256": "3a1d154b712b9d2753aec1c65fa099228ec0faa3c587ce682bc87e95a4dfd7fe",
+    "sha256": "975f06aaafb352d3e55208522e7aedead476e8650c3b01f701cf0a8b379d7f46",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Market-Garden '44 Gold.json": {
     "file": "panzer-campaigns-market-garden-44-gold.json",
-    "sha256": "d8533e9d4dd26bf1719a8e369f1d2d447c43597b65825b267e79358409f9b916",
+    "sha256": "67c61c30c1944c6a9100cb73ce14cf6cea52a104c11386275ec882802d722685",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Minsk '44 Gold.json": {
     "file": "panzer-campaigns-minsk-44-gold.json",
-    "sha256": "c45eeaea7b8d15dd8ef1009663533a3829ac48d2d76c9abe73d1a921a6aa3887",
+    "sha256": "997eaf2572521fcdb35d3694eda25bfab48c4f73144fffb7f533de47d0641fb4",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Mius '43.json": {
     "file": "panzer-campaigns-mius-43.json",
-    "sha256": "31c30d7f3c4f2d28b73bac3044d14cb6e919cc68476839308017a171d1c617a2",
+    "sha256": "b6e4910bacd30aa9a852f56e2763d1ec71134462efb3b5690ccd9dd3f4493222",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Moscow '41 Gold.json": {
     "file": "panzer-campaigns-moscow-41-gold.json",
-    "sha256": "794e4523c97a47b4ef7c3d0c50c68eb5b296512e26c74203a7a29fa8eb1741ee",
+    "sha256": "3e8285cffec16d378ad7fbd5f94c71b3440618387c774196e7569fc08483e850",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Moscow '42 Gold.json": {
     "file": "panzer-campaigns-moscow-42-gold.json",
-    "sha256": "0dcb0f9b5cbd117bcbd06430ec464b0e86dd92c19dfbdef0093d5c4ef11ca539",
+    "sha256": "71210630aa8c197ce788a1421745f1e37a697c0c888825b95a28ab43a8dbe4b9",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Normandy '44 Gold.json": {
     "file": "panzer-campaigns-normandy-44-gold.json",
-    "sha256": "e50679cbac6ffd974c6df3a142234bad24fc96e483260dc87f8e8c8da18ae07a",
+    "sha256": "b3d92a8d04d70d2e85b1b56cb8d3950ac67a2a5d8d995ae809ce7c1d0f619eb8",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Orel '43.json": {
     "file": "panzer-campaigns-orel-43.json",
-    "sha256": "a66d124625c7f9a90854c44cd854d2c8a9cbf58a4798749c81c01592fca4f2f1",
+    "sha256": "0d5165e8ae283528b304074c09376c6bf1846c7fa3ab74ef4c5e92f55f43d4f5",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Philippines '44.json": {
     "file": "panzer-campaigns-philippines-44.json",
-    "sha256": "3050fcfadf4012fbd05b091b588dfa779155f6f5bbc24af28a5c9a1f19822c71",
+    "sha256": "6283c718444de2a6d4d121509e29df29b115800e13272e80f2489d83411fee74",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Poland '39.json": {
     "file": "panzer-campaigns-poland-39.json",
-    "sha256": "7b59f686d4646d88c26ca1e4fecc0b1948e17e53fae9fe51821323847139d1b1",
+    "sha256": "0b55331854119b13cabac2ed97e05ddbefd1676cf58ae29447a5b1f0b8ddf9e6",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Rumyantsev '43.json": {
     "file": "panzer-campaigns-rumyantsev-43.json",
-    "sha256": "0e67eb38e41b48f1c634e352df006e73ad7ea88df4c444d4c38fc8716f8a956f",
+    "sha256": "265b11a5b07e74e7f94659aa130077949e430c1e00d79345ce467273278a6237",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Rzhev '42 Gold.json": {
     "file": "panzer-campaigns-rzhev-42-gold.json",
-    "sha256": "ce1e16c90b4592c4fb8b15fc50f6bf3450341a513cff841bc1b2ee3f2a9c4b82",
+    "sha256": "3de80404226555b31999307287ed8f693ffcd6fc25392f089a8f2a0d0dd2e667",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Salerno '43 Gold.json": {
     "file": "panzer-campaigns-salerno-43-gold.json",
-    "sha256": "17cfa9d8968b413c4624c1b2cab9db7c216cfe71d0b87d371a33e6b3fdf490b3",
+    "sha256": "0fae24201836f0ed038086fe9399fa8f2132fabe61aab8aac6a9aca4f9175a1b",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Scheldt '44.json": {
     "file": "panzer-campaigns-scheldt-44.json",
-    "sha256": "6974bfd7699190eaab428d1e0b16194eee659038fa8be731e74f82d680725853",
+    "sha256": "71bf2591ceeb1e32137267b30eeb85488b9baea69fe46cb41bba0b4df56d03d6",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Sealion '40 Gold.json": {
     "file": "panzer-campaigns-sealion-40-gold.json",
-    "sha256": "6746d9edd8a4ba3c0fcdc27c2ebcdd469ddef42e66b5d447c6ed47e8326f49f1",
+    "sha256": "f9f99875b654f799a63f686325561879ac6ea4e34bf8a598406437126b5e07b8",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Sicily '43 Gold.json": {
     "file": "panzer-campaigns-sicily-43-gold.json",
-    "sha256": "8420c6952f9db954b7bf4a3121f56ed4a6e25d07b0c640993d19be26949d64ea",
+    "sha256": "0060fb8708872164ad760050750a53c3036bed89f7e99afa576369f901fafe4a",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Smolensk '41 Gold.json": {
     "file": "panzer-campaigns-smolensk-41-gold.json",
-    "sha256": "1179bd2c5d632e87d778493f0ce5a0eee3387b0210597e48285ba1f13d741065",
+    "sha256": "5fcccf834f99f02baccaafa3b4130612164a4b373139c35cf52eb2bb3479df94",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Smolensk '43.json": {
     "file": "panzer-campaigns-smolensk-43.json",
-    "sha256": "6ce8f6b11573dda49c0d8f0df5ebab6065f032e90f42b0b35a2edd3c67d1af4b",
+    "sha256": "75101f399808d30048bfc2805d11f3c415126bd4060cc06397435647b4a41502",
     "fetched": "2026-12-11"
    },
    "Panzer Campaigns - Spring Awakening '45.json": {
     "file": "panzer-campaigns-spring-awakening-45.json",
-    "sha256": "b8c0723711a7c4dac29ec913360087d3124fe209ff84c290791c7a092386672d",
+    "sha256": "0d4bd0eeea105fd3f9f555e09e769bc13b21b84b65f1c000318961cc8a89bfdc",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Stalingrad '42 Gold.json": {
     "file": "panzer-campaigns-stalingrad-42-gold.json",
-    "sha256": "c8ee463d4c07f25c53827a9965592bb477b7451298456cda1d5b447edbed2322",
+    "sha256": "46002504cc26714be181d5f7bcd815b1db57143631e165fd45442a2a0dc7ffa0",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Tobruk '41 Gold.json": {
     "file": "panzer-campaigns-tobruk-41-gold.json",
-    "sha256": "8997994db3d7e514b4b2f1818e829fcf5d8ff9704695f8e53f84f5aad9a7d0cf",
+    "sha256": "057f5bb67013cba7c694583efd2bd6c6c590c1c4684af6b4f059d85a3024ccf6",
     "fetched": "2026-12-23"
    },
    "Panzer Campaigns - Tunisia '43 Gold.json": {
     "file": "panzer-campaigns-tunisia-43-gold.json",
-    "sha256": "dd089a5c5233a0640dc6b0cba7df20afe4cd675c89ec83c8f3691ae0814188d7",
+    "sha256": "2d0a7a09ba50f9ff7d6245e9555cdecee757e171aca43755d0ee124c1ec6c877",
     "fetched": "2026-12-11"
    },
    "Squad Battles - Advance of the Reich.json": {
     "file": "squad-battles-advance-of-the-reich.json",
-    "sha256": "7f39080faf980a47d8e99e556a064ef513ad8bd5ea750f61c7acfe031b016437",
+    "sha256": "df21f875fe876ebe408fee1f8490b0afb14fa267ddeced5e75d46c0f3bef1f3c",
     "fetched": "2026-12-23"
    },
    "Squad Battles - Dien Bien Phu.json": {
     "file": "squad-battles-dien-bien-phu.json",
-    "sha256": "fbcb67e6edac7764b3343f8ebb5f67ac7fce33efd0fcca27890a5cb8792338e3",
+    "sha256": "a2bd2d1b3e195a15e333c133a15bcba1e710afde08c27138f11c2b8ed6994dd6",
     "fetched": "2026-12-23"
    },
    "Squad Battles - Eagles Strike.json": {
     "file": "squad-battles-eagles-strike.json",
-    "sha256": "1899549904e9cea8bc32df7f17c28e7fbcd5f23c8d8dd9ea11194f83dc89aae3",
+    "sha256": "aef955a9ba2bad4d0fd120e4e2de6d931c81549ba410ec157953db598650fceb",
     "fetched": "2026-12-23"
    },
    "Squad Battles - Falklands.json": {
     "file": "squad-battles-falklands.json",
-    "sha256": "e7da035f41820a535b35e39f681082090878afd3cafdc944b238d7d557fc7941",
+    "sha256": "824f7664c41e1583b700a3d7f88e4b3952c2c1ba6be211b8d8e6760985149243",
     "fetched": "2026-12-23"
    },
    "Squad Battles - First World War.json": {
     "file": "squad-battles-first-world-war.json",
-    "sha256": "36553e377f560f03c3fd3844925028ab01ba96c7e21b113f74ae49cbe383eccf",
+    "sha256": "8e0755d333b7b7ac76f553c3fc6a861c2e46cf97c031f2b4eb48c104a738cf1a",
     "fetched": "2026-12-23"
    },
    "Squad Battles - Grenada.json": {
     "file": "squad-battles-grenada.json",
-    "sha256": "829c7d39ed5cd258636a166db87dfb4415968d5ba63c216f1c3ebedba9a07151",
+    "sha256": "c7e7eeef90d8d5879b5b04aa768b6e87aff6aa3763179ee07e1efad00506950f",
     "fetched": "2026-12-11"
    },
    "Squad Battles - Modern War.json": {
     "file": "squad-battles-modern-war.json",
-    "sha256": "f581aafbae43c8d4772e20edd4c70ed6e1433ecbd678a4ac0796a8a7af51f93e",
+    "sha256": "6b3f37b65e8e3b80fd8f91aa9832f88cf1432184a1ba5634f8122430d0851eb8",
     "fetched": "2026-12-11"
    },
    "Squad Battles - Pacific War.json": {
     "file": "squad-battles-pacific-war.json",
-    "sha256": "53dc5cde1bf677d8c23872bfa699f14d979ae54bf99444b3dab12e7d027d71d0",
+    "sha256": "3851f2258442b26c3e16c554781ecaef85186f1e7304ea2e66b963fdb6da108a",
     "fetched": "2026-12-23"
    },
    "Squad Battles - Red Victory.json": {
     "file": "squad-battles-red-victory.json",
-    "sha256": "e2d6d35e13e0f14fa0c4cd3fb79767cfae7e5a3532be46e07e64a6157f663d63",
+    "sha256": "3d3863198ad64def57e089a566bde6fdb308faf2a67d8210b696d7aecf8467bb",
     "fetched": "2026-12-11"
    },
    "Squad Battles - SBWW2 West Front.json": {
     "file": "squad-battles-sbww2-west-front.json",
-    "sha256": "fa3b9fecdf38cd117a97873f9132a5dbbe295f8e9d2a25d33bd410ae74248dcd",
+    "sha256": "f4346fcdafd09aa1b19be4305f66f218d64a943060e1166f066d5f98ec01528d",
     "fetched": "2026-12-23"
    },
    "Squad Battles - Soviet-Afghan War.json": {
     "file": "squad-battles-soviet-afghan-war.json",
-    "sha256": "8eeb1653b4bc4b089db0a524c420b0e96973a7f9336a9618a4d4086f8d688945",
+    "sha256": "c07c612a8b0e75b50ef7d6733b850560798c39a43950baa84f4a95450e1f6b45",
     "fetched": "2026-12-23"
    },
    "Squad Battles - Spanish Civil War.json": {
     "file": "squad-battles-spanish-civil-war.json",
-    "sha256": "ff8e3185443adf57d6f3135ddeb2005016a8cba0f5c087c88e758d1b18561e98",
+    "sha256": "0900d16a612d436fc72a261a1cc57a87c25b4b1066f12ef1b43c7dcf95b23813",
     "fetched": "2026-12-23"
    },
    "Squad Battles - The Korean War.json": {
     "file": "squad-battles-the-korean-war.json",
-    "sha256": "510a16890fb9cd3194e1bec618f8228e434a4144c24f4435562a45f3efac410d",
+    "sha256": "79d90335e1f38a28a76f853b64805c635e2933bccda9ca95c3ee0adfd8df1100",
     "fetched": "2026-12-23"
    },
    "Squad Battles - The Proud and the Few.json": {
     "file": "squad-battles-the-proud-and-the-few.json",
-    "sha256": "3d1e6c4a70a238b8c84cf43f63297ed6521f21c5eec8e3dd8e248492f5ff873e",
+    "sha256": "a46d40268dc88764b624faeff336625f2138cb064c4cf88c246e087013666203",
     "fetched": "2026-12-23"
    },
    "Squad Battles - Tour of Duty.json": {
     "file": "squad-battles-tour-of-duty.json",
-    "sha256": "f01cffafc89cddfe76825e18a03456fabecc1dd512da54c1e9a94c2807d00b88",
+    "sha256": "9cba7287bc69f2e37a7fc9d6e8f1121db6dde9715334f30d3a015aebbd413cb0",
     "fetched": "2026-12-23"
    },
    "Squad Battles - Vietnam.json": {
     "file": "squad-battles-vietnam.json",
-    "sha256": "a2ecfd9c8c8e5bff0c6e7a4f4f536ee328c0e39e224651d65587d81c8614a2cb",
+    "sha256": "d76a7bbbb93dc8af6c75084fba613f2ec0283ed705829694566fcdade0d2748a",
     "fetched": "2026-12-23"
    },
    "Squad Battles - Winter War.json": {
     "file": "squad-battles-winter-war.json",
-    "sha256": "142622f43459011328fa33d2e521bee4ad35091357e539a8d7caf7bda125cf51",
+    "sha256": "b99736f7e376c8cbb7568a5d56e2a9cc225b4696180147f66c8499593f5c0450",
     "fetched": "2026-12-23"
    },
    "Strategic War - The First Blitzkrieg.json": {
     "file": "strategic-war-the-first-blitzkrieg.json",
-    "sha256": "1def6a387e387e3ec46f41df0a4d80eb222c76a060df1211056bc19bdbde68d9",
+    "sha256": "01311d8d20cbbf53498af864fdf6d60a913dba8238a81550e05562e13a4f3c2e",
     "fetched": "2026-12-23"
    },
    "Strategic War - War on the Southern Front.json": {
     "file": "strategic-war-war-on-the-southern-front.json",
-    "sha256": "abe621cb5e017ecdb8c5f06bc8b2f12bb6a65175882caeda0d71d813e7a1238e",
+    "sha256": "39293b1eda88e7fbbaa94182b2521bc6a9ffc689422f13ca122ed9c3e26028bf",
     "fetched": "2026-12-11"
    },
    "Sword & Siege - Age of Longbow Volume I.json": {
     "file": "sword-siege-age-of-longbow-volume-i.json",
-    "sha256": "b0995e258d7daadada4a6758ab20327cad3df67eb2c79fa08b8601b78dd5cecd",
+    "sha256": "3285ed8afe3abd0b9012b2ffea83e52b4ef41c770014448162c7510238316bc9",
     "fetched": "2026-12-11"
    },
    "Sword & Siege - Crusades Book I.json": {
     "file": "sword-siege-crusades-book-i.json",
-    "sha256": "d197fd33b3e2437f264ad12a5dd7205ec7784401edce54c8cd748a04c4e5fdf8",
+    "sha256": "114d9dbfb0577d14abd3adf795959c569132adc9aa89cd91031ee3d2426f9133",
     "fetched": "2026-12-23"
    },
    "Sword & Siege - Crusades Book II.json": {
     "file": "sword-siege-crusades-book-ii.json",
-    "sha256": "8d161131be0fe828ab158171d11bda8b033352ed2aefd031a71f6c9521a6ace9",
+    "sha256": "562e09e25ca5e277d7e9d0e4b2963b4e29f4fe09e113636d678a3f4e76e51597",
     "fetched": "2026-12-11"
    }
   }
  },
- "signature": "lam+QlVUVR54dH14S2PsMH1c+O4t59w0nf/kiDEaybdEKV5Zc00mVNp70wFnoPWBrMNYXMVL9hcD519jhd8TAA=="
+ "signature": "Mm5k8teSEwbkRbhO+LToBnF2017/LEfSPKorT3e5bPXox7T+OrjWRiMumHWRC1gO6/o6qPcdZJrCW+0Z4sldAg=="
 }
