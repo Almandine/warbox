@@ -3,7 +3,7 @@
   "game_json": "Napoleonic Battles - Campaign Eckmuhl.json",
   "faction_a": "French",
   "faction_b": "Allied",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "1": {
       "file_name": "00_started",
@@ -25,8 +25,8 @@
       "rating": "7.53 (10)",
       "games_played": 14,
       "draws": 2,
-      "wins_a": 8,
-      "wins_b": 4,
+      "wins_a": 4,
+      "wins_b": 8,
       "balance_gap_pct": 33.3,
       "balance_rating": "imbalanced",
       "sample_size_flag": "ok"
@@ -103,8 +103,8 @@
       "rating": "7.1 (6)",
       "games_played": 13,
       "draws": 1,
-      "wins_a": 10,
-      "wins_b": 2,
+      "wins_a": 2,
+      "wins_b": 10,
       "balance_gap_pct": 66.7,
       "balance_rating": "imbalanced",
       "sample_size_flag": "ok"
@@ -142,8 +142,8 @@
       "rating": "5.3 (1)",
       "games_played": 4,
       "draws": 0,
-      "wins_a": 4,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 4,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -259,8 +259,8 @@
       "rating": "8.2 (1)",
       "games_played": 3,
       "draws": 0,
-      "wins_a": 2,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 2,
       "balance_gap_pct": 33.3,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -298,8 +298,8 @@
       "rating": "8.43 (6)",
       "games_played": 9,
       "draws": 2,
-      "wins_a": 5,
-      "wins_b": 2,
+      "wins_a": 2,
+      "wins_b": 5,
       "balance_gap_pct": 42.9,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

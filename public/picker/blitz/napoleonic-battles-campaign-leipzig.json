@@ -3,7 +3,7 @@
   "game_json": "Napoleonic Battles - Campaign Leipzig.json",
   "faction_a": "French",
   "faction_b": "Allied",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "149": {
       "file_name": "000_Getting_Started-1_Solo",
@@ -38,8 +38,8 @@
       "rating": "8.07 (25)",
       "games_played": 20,
       "draws": 1,
-      "wins_a": 11,
-      "wins_b": 8,
+      "wins_a": 8,
+      "wins_b": 11,
       "balance_gap_pct": 15.8,
       "balance_rating": "lean",
       "sample_size_flag": "ok"

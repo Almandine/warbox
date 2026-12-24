@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - Donbas '43.json",
   "faction_a": "Soviet",
   "faction_b": "Axis",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "6": {
       "file_name": "#43_0717_01_Izyum_Barvenkovo",
@@ -428,8 +428,8 @@
       "rating": "3.7 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -454,8 +454,8 @@
       "rating": "3.23 (3)",
       "games_played": 2,
       "draws": 0,
-      "wins_a": 2,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 2,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

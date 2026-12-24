@@ -3,7 +3,7 @@
   "game_json": "Musket & Pike - Great Northern War.json",
   "faction_a": "Sweden",
   "faction_b": "Northern Alliance",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "2": {
       "file_name": "001.Humlebaek",
@@ -38,8 +38,8 @@
       "rating": "5.63 (3)",
       "games_played": 3,
       "draws": 0,
-      "wins_a": 2,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 2,
       "balance_gap_pct": 33.3,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -142,8 +142,8 @@
       "rating": "9.03 (4)",
       "games_played": 4,
       "draws": 1,
-      "wins_a": 3,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 3,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -155,8 +155,8 @@
       "rating": "0 (0)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -181,8 +181,8 @@
       "rating": "7.6 (1)",
       "games_played": 2,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 2,
+      "wins_a": 2,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -714,8 +714,8 @@
       "rating": "0 (0)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

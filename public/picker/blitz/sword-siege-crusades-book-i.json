@@ -3,7 +3,7 @@
   "game_json": "Sword & Siege - Crusades Book I.json",
   "faction_a": "Crusader Alliance",
   "faction_b": "Islamic Alliance",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "8": {
       "file_name": "006.Siege of Nicaea_a",
@@ -64,8 +64,8 @@
       "rating": "7.6 (1)",
       "games_played": 2,
       "draws": 0,
-      "wins_a": 2,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 2,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -610,8 +610,8 @@
       "rating": "0 (0)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

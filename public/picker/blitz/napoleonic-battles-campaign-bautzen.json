@@ -3,7 +3,7 @@
   "game_json": "Napoleonic Battles - Campaign Bautzen.json",
   "faction_a": "French",
   "faction_b": "Allied",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "60": {
       "file_name": "001_Mockern-H_HTH",
@@ -428,8 +428,8 @@
       "rating": "0 (0)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -441,8 +441,8 @@
       "rating": "0 (0)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -571,8 +571,8 @@
       "rating": "7 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - France '40 Gold.json",
   "faction_a": "Allied",
   "faction_b": "Axis",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "1": {
       "file_name": "#00_Started",
@@ -168,8 +168,8 @@
       "rating": "3.45 (2)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -779,8 +779,8 @@
       "rating": "10 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

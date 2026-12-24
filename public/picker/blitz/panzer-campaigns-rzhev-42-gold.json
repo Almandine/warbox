@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - Rzhev '42 Gold.json",
   "faction_a": "Soviet",
   "faction_b": "Axis",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "1": {
       "file_name": "#00_Started",
@@ -337,8 +337,8 @@
       "rating": "7.98 (5)",
       "games_played": 5,
       "draws": 0,
-      "wins_a": 3,
-      "wins_b": 2,
+      "wins_a": 2,
+      "wins_b": 3,
       "balance_gap_pct": 20.0,
       "balance_rating": "lean",
       "sample_size_flag": "small"
@@ -350,8 +350,8 @@
       "rating": "7.88 (8)",
       "games_played": 10,
       "draws": 0,
-      "wins_a": 7,
-      "wins_b": 3,
+      "wins_a": 3,
+      "wins_b": 7,
       "balance_gap_pct": 40.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "ok"
@@ -389,8 +389,8 @@
       "rating": "0 (0)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

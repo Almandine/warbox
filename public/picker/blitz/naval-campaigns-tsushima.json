@@ -3,7 +3,7 @@
   "game_json": "Naval Campaigns - Tsushima.json",
   "faction_a": "Japanese",
   "faction_b": "Russian",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "1": {
       "file_name": "#00 Getting Started",
@@ -25,8 +25,8 @@
       "rating": "7.6 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -38,8 +38,8 @@
       "rating": "7.3 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -51,8 +51,8 @@
       "rating": "0 (0)",
       "games_played": 3,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 3,
+      "wins_a": 3,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -90,8 +90,8 @@
       "rating": "0 (0)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

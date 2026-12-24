@@ -3,7 +3,7 @@
   "game_json": "Musket & Pike - American Revolutionary War.json",
   "faction_a": "Americans",
   "faction_b": "Crown",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "2": {
       "file_name": "001.Getting Started BL",
@@ -64,8 +64,8 @@
       "rating": "0 (0)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -77,8 +77,8 @@
       "rating": "2.05 (2)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -155,8 +155,8 @@
       "rating": "0 (0)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -285,8 +285,8 @@
       "rating": "3.75 (2)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -701,8 +701,8 @@
       "rating": "5.6 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -805,8 +805,8 @@
       "rating": "8.2 (2)",
       "games_played": 2,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 2,
+      "wins_a": 2,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -896,8 +896,8 @@
       "rating": "7.3 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

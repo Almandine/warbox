@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - Minsk '44 Gold.json",
   "faction_a": "Soviet",
   "faction_b": "Axis",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "1": {
       "file_name": "#00_Started",
@@ -519,8 +519,8 @@
       "rating": "2.5 (1)",
       "games_played": 2,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 2,
+      "wins_a": 2,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

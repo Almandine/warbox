@@ -3,7 +3,7 @@
   "game_json": "Civil War Battles - Campaign Chickamauga.json",
   "faction_a": "Union",
   "faction_b": "Confederate",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "2": {
       "file_name": "001 p_perryville (h)",
@@ -181,8 +181,8 @@
       "rating": "7.3 (1)",
       "games_played": 5,
       "draws": 0,
-      "wins_a": 3,
-      "wins_b": 2,
+      "wins_a": 2,
+      "wins_b": 3,
       "balance_gap_pct": 20.0,
       "balance_rating": "lean",
       "sample_size_flag": "small"

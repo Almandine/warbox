@@ -3,7 +3,7 @@
   "game_json": "Musket & Pike - Seven Years War.json",
   "faction_a": "Prussian",
   "faction_b": "Austrian",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "14": {
       "file_name": "013.Sandershausen-AI",
@@ -142,8 +142,8 @@
       "rating": "8.8 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -155,8 +155,8 @@
       "rating": "5.77 (3)",
       "games_played": 3,
       "draws": 0,
-      "wins_a": 2,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 2,
       "balance_gap_pct": 33.3,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -168,8 +168,8 @@
       "rating": "9.55 (2)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -272,8 +272,8 @@
       "rating": "0 (0)",
       "games_played": 2,
       "draws": 0,
-      "wins_a": 2,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 2,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -428,8 +428,8 @@
       "rating": "3.1 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -441,8 +441,8 @@
       "rating": "2.2 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -545,8 +545,8 @@
       "rating": "3.4 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -571,8 +571,8 @@
       "rating": "6.6 (2)",
       "games_played": 2,
       "draws": 0,
-      "wins_a": 2,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 2,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -610,8 +610,8 @@
       "rating": "7.23 (6)",
       "games_played": 4,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 3,
+      "wins_a": 3,
+      "wins_b": 1,
       "balance_gap_pct": 50.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - Normandy '44 Gold.json",
   "faction_a": "Allied",
   "faction_b": "Axis",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "1": {
       "file_name": "#00-Intro",
@@ -792,8 +792,8 @@
       "rating": "7.92 (5)",
       "games_played": 4,
       "draws": 1,
-      "wins_a": 0,
-      "wins_b": 3,
+      "wins_a": 3,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -870,8 +870,8 @@
       "rating": "7.1 (14)",
       "games_played": 15,
       "draws": 4,
-      "wins_a": 10,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 10,
       "balance_gap_pct": 81.8,
       "balance_rating": "imbalanced",
       "sample_size_flag": "ok"
@@ -883,8 +883,8 @@
       "rating": "7.1 (5)",
       "games_played": 5,
       "draws": 0,
-      "wins_a": 4,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 4,
       "balance_gap_pct": 60.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

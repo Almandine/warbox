@@ -3,7 +3,7 @@
   "game_json": "Modern Campaigns - Quang Tri '72.json",
   "faction_a": "Allied",
   "faction_b": "North Vietnamese",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "2": {
       "file_name": "#0330_02 DMZ_Attack",
@@ -25,8 +25,8 @@
       "rating": "7.9 (1)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

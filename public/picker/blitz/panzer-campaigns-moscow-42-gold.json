@@ -3,7 +3,7 @@
   "game_json": "Panzer Campaigns - Moscow '42 Gold.json",
   "faction_a": "Soviet",
   "faction_b": "Axis",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "1": {
       "file_name": "#00 Getting Started",
@@ -25,8 +25,8 @@
       "rating": "7.24 (11)",
       "games_played": 12,
       "draws": 1,
-      "wins_a": 2,
-      "wins_b": 9,
+      "wins_a": 9,
+      "wins_b": 2,
       "balance_gap_pct": 63.6,
       "balance_rating": "imbalanced",
       "sample_size_flag": "ok"
@@ -493,8 +493,8 @@
       "rating": "0 (0)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -532,8 +532,8 @@
       "rating": "5.72 (5)",
       "games_played": 7,
       "draws": 0,
-      "wins_a": 5,
-      "wins_b": 2,
+      "wins_a": 2,
+      "wins_b": 5,
       "balance_gap_pct": 42.9,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -558,8 +558,8 @@
       "rating": "5.03 (3)",
       "games_played": 3,
       "draws": 0,
-      "wins_a": 3,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 3,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -610,8 +610,8 @@
       "rating": "4.35 (2)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -623,8 +623,8 @@
       "rating": "6.13 (7)",
       "games_played": 5,
       "draws": 0,
-      "wins_a": 4,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 4,
       "balance_gap_pct": 60.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -649,8 +649,8 @@
       "rating": "4.26 (7)",
       "games_played": 4,
       "draws": 1,
-      "wins_a": 1,
-      "wins_b": 2,
+      "wins_a": 2,
+      "wins_b": 1,
       "balance_gap_pct": 33.3,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
@@ -675,8 +675,8 @@
       "rating": "7.2 (2)",
       "games_played": 2,
       "draws": 1,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

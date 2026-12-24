@@ -3,7 +3,7 @@
   "game_json": "Strategic War - The First Blitzkrieg.json",
   "faction_a": "Axis",
   "faction_b": "Allied",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "1": {
       "file_name": "#000-Started",
@@ -64,8 +64,8 @@
       "rating": "5.6 (2)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 1,
-      "wins_b": 0,
+      "wins_a": 0,
+      "wins_b": 1,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"

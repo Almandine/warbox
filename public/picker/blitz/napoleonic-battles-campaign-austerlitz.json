@@ -3,7 +3,7 @@
   "game_json": "Napoleonic Battles - Campaign Austerlitz.json",
   "faction_a": "French",
   "faction_b": "Allied",
-  "fetched": "2026-12-11",
+  "fetched": "2026-12-23",
   "scenarios": {
     "1": {
       "file_name": "!M15-#00_Started",
@@ -25,8 +25,8 @@
       "rating": "8.5 (4)",
       "games_played": 15,
       "draws": 1,
-      "wins_a": 6,
-      "wins_b": 8,
+      "wins_a": 8,
+      "wins_b": 6,
       "balance_gap_pct": 14.3,
       "balance_rating": "lean",
       "sample_size_flag": "ok"
@@ -38,8 +38,8 @@
       "rating": "3.75 (2)",
       "games_played": 1,
       "draws": 0,
-      "wins_a": 0,
-      "wins_b": 1,
+      "wins_a": 1,
+      "wins_b": 0,
       "balance_gap_pct": 100.0,
       "balance_rating": "imbalanced",
       "sample_size_flag": "small"
