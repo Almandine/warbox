@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2027-01-01",
   "games": [
     {
       "id": "Civil War Battles - Campaign Antietam",
@@ -762,6 +762,14 @@
       "cover": "squad-battles-advance-of-the-reich.png"
     },
     {
+      "id": "Squad Battles - Dien Bien Phu",
+      "series": "Squad Battles",
+      "title": "Dien Bien Phu",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "squad-battles-dien-bien-phu.png"
+    },
+    {
       "id": "Squad Battles - Eagles Strike",
       "series": "Squad Battles",
       "title": "Eagles Strike",
@@ -802,6 +810,14 @@
       "cover": "squad-battles-modern-war.png"
     },
     {
+      "id": "Squad Battles - Pacific War",
+      "series": "Squad Battles",
+      "title": "Pacific War",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "squad-battles-pacific-war.png"
+    },
+    {
       "id": "Squad Battles - Red Victory",
       "series": "Squad Battles",
       "title": "Red Victory",
@@ -819,6 +835,30 @@
       "cover": "squad-battles-sbww2-west-front.png"
     },
     {
+      "id": "Squad Battles - Soviet-Afghan War",
+      "series": "Squad Battles",
+      "title": "Soviet-Afghan War",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "squad-battles-soviet-afghan-war.png"
+    },
+    {
+      "id": "Squad Battles - Spanish Civil War",
+      "series": "Squad Battles",
+      "title": "Spanish Civil War",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "squad-battles-spanish-civil-war.png"
+    },
+    {
+      "id": "Squad Battles - The Korean War",
+      "series": "Squad Battles",
+      "title": "The Korean War",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "squad-battles-the-korean-war.png"
+    },
+    {
       "id": "Squad Battles - The Proud and the Few",
       "series": "Squad Battles",
       "title": "The Proud and the Few",
@@ -833,6 +873,14 @@
       "is_demo": false,
       "is_mod": false,
       "cover": "squad-battles-tour-of-duty.png"
+    },
+    {
+      "id": "Squad Battles - Vietnam",
+      "series": "Squad Battles",
+      "title": "Vietnam",
+      "is_demo": false,
+      "is_mod": false,
+      "cover": "squad-battles-vietnam.png"
     },
     {
       "id": "Squad Battles - Winter War",
